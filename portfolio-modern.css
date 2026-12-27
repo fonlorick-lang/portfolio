@@ -275,3 +275,45 @@ main > section.section:nth-of-type(even) { background: #eeeee5; }
 @media (max-width: 360px) {
   .pf-hero #portfolio-title { font-size: 15vw; }
 }
+
+/* The introduction follows the same rhythm at every viewport. */
+.pf-hero .pf-intro {
+  position: relative;
+  padding: clamp(6px, 1vw, 14px) 0 clamp(6px, 1vw, 14px) clamp(17px, 2.2vw, 31px);
+}
+.pf-hero .pf-intro::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 0;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #d7ed9f, #a5b88d55);
+}
+.pf-hero .pf-intro .pf-kicker {
+  margin: 0 0 .58em;
+  letter-spacing: .005em;
+  line-height: 1.24;
+  font-size: clamp(21px, 2.08vw, 31px) !important;
+  font-weight: 720;
+}
+.pf-hero .pf-intro .pf-lead {
+  margin: 0;
+  max-width: 30ch;
+  line-height: 1.36;
+  font-size: clamp(19px, 2vw, 29px) !important;
+}
+.pf-hero .pf-focus-areas {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .62em;
+  margin: clamp(16px, 1.8vw, 24px) 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #d7ed9f40;
+  color: #eef4e6;
+  font-size: clamp(15px, 1.3vw, 19px) !important;
+  font-weight: 650;
+  letter-spacing: .045em;
+  animation-delay: .27s;
+}
+.pf-focus-areas span { color: #c3d8a9; }
