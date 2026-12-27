@@ -1,0 +1,427 @@
+PS C:\WINDOWS\system32> $root = "H:\WEB\OSPanel\home\promkorp.local\public_html"
+>> $ajax = "$root\ajax\js_item_detail.php"
+>>
+>> $content = Get-Content -LiteralPath $ajax
+>>
+>> Write-Host "`n========== AJAX: строки 101-250 ==========" -ForegroundColor Cyan
+>>
+>> for ($i = 100; $i -lt [Math]::Min(250, $content.Count); $i++) {
+>>     "{0}: {1}" -f ($i + 1), $content[$i]
+>> }
+>>
+>> Write-Host "`n========== AJAX: строки 251-450 ==========" -ForegroundColor Cyan
+>>
+>> for ($i = 250; $i -lt [Math]::Min(450, $content.Count); $i++) {
+>>     "{0}: {1}" -f ($i + 1), $content[$i]
+>> }
+>>
+>> Write-Host "`n========== AJAX: формирование ответа ==========" -ForegroundColor Cyan
+>>
+>> Select-String -LiteralPath $ajax `
+>>     -Pattern 'echo|<script|include|require|UpdateSKU|json|JSON' |
+>>     ForEach-Object {
+>>         "{0}: {1}" -f $_.LineNumber, $_.Line.Trim()
+>>     }
+>>
+>> Write-Host "`n========== Поиск UpdateSKUInfoByProps ==========" -ForegroundColor Cyan
+>>
+>> $dirs = @(
+>>     "$root\bitrix\templates\aspro-allcorp3",
+>>     "$root\local",
+>>     "$root\ajax"
+>> )
+>>
+>> Get-ChildItem -LiteralPath $dirs -Recurse -File `
+>>     -Include "*.js","*.php" -ErrorAction SilentlyContinue |
+>>     Where-Object { $_.FullName -notmatch '\.(bak|backup|old)' } |
+>>     Select-String -Pattern 'UpdateSKUInfoByProps' |
+>>     ForEach-Object {
+>>         "{0}:{1}: {2}" -f $_.Path, $_.LineNumber, $_.Line.Trim()
+>>     }
+
+========== AJAX: строки 101–250 ==========
+101:         'PREVIEW_PICTURE',
+102:         'DETAIL_TEXT',
+103:         'DETAIL_PICTURE',
+104:         'DETAIL_PAGE_URL',
+105:         'PROPERTY_'.$arPost['ADD_PICT_PROP'],
+106:         'PROPERTY_HIT',
+107:         'PROPERTY_SALE_TEXT',
+108:     ]
+109: );
+110:
+111: if (
+112:     ($arElement['DETAIL_PICTURE'] && $arElement['PREVIEW_PICTURE'])
+113:     || (!$arElement['DETAIL_PICTURE'] && $arElement['PREVIEW_PICTURE'])
+114: ) {
+115:     $arElement['DETAIL_PICTURE'] = $arElement['PREVIEW_PICTURE'];
+116: }
+117: if ($arElement['PROPERTY_'.$arPost['ADD_PICT_PROP'].'_VALUE']) {
+118:     $arElement['PROPERTIES'][$arPost['ADD_PICT_PROP']]['PROPERTY_TYPE'] = 'F';
+119:     foreach ((array) $arElement['PROPERTY_'.$arPost['ADD_PICT_PROP'].'_VALUE'] as $value) {
+120:         $arElement['PROPERTIES'][$arPost['ADD_PICT_PROP']]['VALUE'][] = $value;
+121:     }
+122: }
+123:
+124: // site name postfix
+125: $arElement['POSTFIX'] = '';
+126: if (
+127:     $arSite
+128:     && TSolution::GetFrontParametrValue('HIDE_SITE_NAME_TITLE') == 'N'
+129: ) {
+130:     $arElement['POSTFIX'] = ' - '.$arSite['SITE_NAME'];
+131: }
+132:
+133: $obSKU->setLinkedPropFromArray($arLinkedProp);
+134: $obSKU->getItemsByProperty();
+135:
+136: $bChangeTitle = TSolution::GetFrontParametrValue($isDetail ? 'CHANGE_TITLE_ITEM_DETAIL' : 'CHANGE_TITLE_ITEM_LIST') == 'Y';
+137: $bCompactPriceView = (isset($arPost['PARAMS']['PRICE_VIEW_COMPACT']) && $arPost['PARAMS']['PRICE_VIEW_COMPACT'] == 'Y');
+138: $arAdditionalPriceParams = [];
+139: if($bCompactPriceView) {
+140:     $arAdditionalPriceParams = [
+141:         'PRICE_FONT' => 14,
+142:         'PRICEOLD_FONT' => 10,
+143:         'ECONOMY_FONT' => 9,
+144:     ];
+145: }
+146:
+147: $arItems = [];
+148: foreach ($obSKU->items as $arItem) {
+149:     if ($arElement['DETAIL_PAGE_URL']) {
+150:         $arItem['DETAIL_PAGE_URL'] = $arElement['DETAIL_PAGE_URL'];
+151:         if ($arPost['OID']) {
+152:             $arItem['DETAIL_PAGE_URL'] .= '?'.$arPost['OID'].'='.$arItem['ID'];
+153:         }
+154:     }
+155:
+156:     $arItem['PRICES_HTML'] = TSolution\Functions::showPrice(
+157:         array_merge(
+158:             (array) $arPost['PRICE_PARAMS'],
+159:             [
+160:                 'ITEM' => $arItem,
+161:                 'SHOW_SCHEMA' => false,
+162:                 'RETURN' => true,
+163:                 'CATALOG_IBLOCK_ID' => $arElement['IBLOCK_ID'],
+164:                 'ITEM_ID' => $arElement['ID'],
+165:             ],
+166:             $arAdditionalPriceParams
+167:         )
+168:     );
+169:     $arItem['BASKET_HTML'] = TSolution\Functions::showBasketButton(
+170:         array_merge(
+171:             (array) $arPost['BASKET_PARAMS'],
+172:             [
+173:                 'ITEM' => $arItem,
+174:                 'PARAMS' => $obSKU->config,
+175:                 'ORDER_BTN' => ($arItem['DISPLAY_PROPERTIES']['FORM_ORDER']['VALUE_XML_ID'] == 'YES'),
+176:                 'SHOW_COUNTER' => (isset($arPost['PARAMS']['SHOW_COUNTER']) && $arPost['PARAMS']['SHOW_COUNTER'] == 'Y'),
+177:                 'RETURN' => true,
+178:             ]
+179:         )
+180:     );
+181:
+182:     if ($isDetail) {
+183:         $pictureID = $arItem['DETAIL_PICTURE'] ?? $arItem['PREVIEW_PICTURE'];
+184:     } else {
+185:         $pictureID = $arItem['PREVIEW_PICTURE'] ?? $arItem['DETAIL_PICTURE'];
+186:     }
+187:
+188:     if ($pictureID) {
+189:         $arItem['PICTURE_SRC'] = CFile::GetPath($pictureID);
+190:     } else {
+191:         if ($arElement['PREVIEW_PICTURE']) {
+192:             $arItem['PREVIEW_PICTURE'] = $arElement['PREVIEW_PICTURE'];
+193:         } else {
+194:             if ($arPost['IMG_PARAMS']['NO_IMAGE']) {
+195:                 $arItem['NO_IMAGE'] = $arPost['IMG_PARAMS']['NO_IMAGE'];
+196:             }
+197:
+198:             $arItem['PICTURE_SRC'] = $arPost['IMG_PARAMS']['NO_IMAGE']['SRC'] ?? TSolution\Product\Image::noImagePath;
+199:         }
+200:     }
+201:
+202:     if ($arPost['PARAMS']['SHOW_GALLERY'] === 'Y') {
+203:         $arItem['GALLERY'] = TSolution\Functions::getSliderForItem([
+204:             'TYPE' => 'catalog_block',
+205:             'PROP_CODE' => $arPost['ADD_PICT_PROP'],
+206:             // 'ADD_DETAIL_SLIDER' => false,
+207:             'ITEM' => $arElement,
+208:             'PARAMS' => $arParams,
+209:         ]);
+210:
+211:         if ($pictureID) {
+212:             $arPicture = CFile::GetFileArray($pictureID);
+213:
+214:             $alt = $arPicture['DESCRIPTION'] ?: $arPicture['ALT'] ?: ($bChangeTitle ? $arItem['NAME'] : $arElement['NAME']);
+215:             $title = $arPicture['DESCRIPTION'] ?: $arPicture['TITLE'] ?: ($bChangeTitle ? $arItem['NAME'] : $arElement['NAME']);
+216:
+217:             $arPicture['TITLE'] = $title;
+218:             $arPicture['ALT'] = $alt;
+219:
+220:             array_unshift($arItem['GALLERY'], $arPicture);
+221:         }
+222:
+223:         array_splice($arItem['GALLERY'], $arPost['MAX_GALLERY_ITEMS']);
+224:
+225:         $arItem['GALLERY'] = TSolution\Functions::resizeImages($arItem['GALLERY']);
+226:         if ($isDetail && !$arItem['GALLERY'] && $arItem['PICTURE_SRC']) {
+227:             $arItem['GALLERY'][] = [
+228:                 'SMALL' => ['src' => $arItem['PICTURE_SRC']],
+229:                 'SRC' => $arItem['PICTURE_SRC'],
+230:             ];
+231:         }
+232:         $arItem['GALLERY_HTML'] = TSolution\Functions::showImage(
+233:             array_merge(
+234:                 (array) $arPost['IMG_PARAMS'],
+235:                 [
+236:                     'ITEM' => $arItem,
+237:                     'PARAMS' => $arPost['PARAMS'],
+238:                     'RETURN' => true,
+239:                     'CATALOG_IBLOCK_ID' => $arElement['IBLOCK_ID'],
+240:                     'ITEM_ID' => $arElement['ID'],
+241:                 ]
+242:             )
+243:         );
+244:     } else {
+245:         $arItem['ICONS_HTML'] = TSolution\Functions::showSideIcons([
+246:             'ITEM' => $arItem,
+247:             'PARAMS' => $arPost['PARAMS'],
+248:             'RETURN' => true,
+249:             'CATALOG_IBLOCK_ID' => $arElement['IBLOCK_ID'],
+250:             'ITEM_ID' => $arElement['ID'],
+
+========== AJAX: строки 251–450 ==========
+251:         ]);
+252:     }
+253:
+254:     $arItem['BASKET_JSON'] = TSolution::getDataItem($arItem, false);
+255:     if ($arItem['DETAIL_PAGE_URL']) {
+256:         $arItem['BASKET_JSON']['DETAIL_PAGE_URL'] = $arItem['DETAIL_PAGE_URL'];
+257:     }
+258:     $arItem['OFFER_PROP'] = TSolution::PrepareItemProps($arItem['DISPLAY_PROPERTIES']);
+259:
+260:     // grupper
+261:     if ($isDetail) {
+262:         $grupperProps = TSolution\Grupper::get($arPost['SITE_ID']);
+263:         if ($grupperProps) {
+264:             $arPost['PARAMS']['PROPERTIES_DISPLAY_TYPE'] = 'TABLE';
+265:
+266:             if (
+267:                 (
+268:                     $grupperProps == 'GRUPPER'
+269:                     && !Loader::includeModule('redsign.grupper')
+270:                 )
+271:                 || (
+272:                     $grupperProps == 'WEBDEBUG'
+273:                     && !Loader::includeModule('webdebug.utilities')
+274:                 )
+275:                 || (
+276:                     $grupperProps == 'YENISITE_GRUPPER'
+277:                     && !Loader::includeModule('yenisite.infoblockpropsplus')
+278:                 )
+279:             ) {
+280:                 $grupperProps = 'NOT';
+281:             }
+282:         }
+283:
+284:         if (
+285:             $grupperProps === 'ASPRO_PROPS_GROUP'
+286:             || $grupperProps === 'NOT'
+287:         ) {
+288:             ob_start();
+289:             $APPLICATION->IncludeComponent(
+290:                 'aspro:props.group.'.TSolution::themesSolutionName,
+291:                 '',
+292:                 [
+293:                     'DISPLAY_PROPERTIES' => $arItem['OFFER_PROP'],
+294:                     'IBLOCK_ID' => $arPost['SKU_IBLOCK_ID'],
+295:                     'MODULE_ID' => TSolution::moduleID,
+296:                     'SHOW_HINTS' => $arPost['PARAMS']['SHOW_HINTS'],
+297:                     'OFFERS_MODE' => 'Y',
+298:                     'PROPERTIES_DISPLAY_TYPE' => $arPost['PARAMS']['PROPERTIES_DISPLAY_TYPE'],
+299:                 ],
+300:                 false,
+301:                 ['HIDE_ICONS' => 'Y']
+302:             );
+303:             $htmlProps = ob_get_clean();
+304:             $arItem['PROPS_GROUP_HTML'] = $htmlProps;
+305:         }
+306:     }
+307:
+308:     $arItems[] = $arItem;
+309: }
+310: ?>
+311: <script>
+312:     GetRowValues = function (arFilter, index) {
+313:         var i = 0,
+314:             j,
+315:             arValues = [],
+316:             boolSearch = false,
+317:             boolOneSearch = true;
+318:
+319:         if (0 === arFilter.length) {
+320:             for (i = 0; i < obOffers.length; i++) {
+321:                 if (!BX.util.in_array(obOffers[i].TREE[index], arValues)) {
+322:                     arValues[arValues.length] = obOffers[i].TREE[index];
+323:                 }
+324:             }
+325:             boolSearch = true;
+326:         } else {
+327:             for (i = 0; i < obOffers.length; i++) {
+328:                 boolOneSearch = true;
+329:                 for (j in arFilter) {
+330:                     if (arFilter[j]) {
+331:                         if (arFilter[j].toString() !== obOffers[i].TREE[j]) {
+332:                             boolOneSearch = false;
+333:                             break;
+334:                         }
+335:                     }
+336:                 }
+337:
+338:                 if (boolOneSearch) {
+339:                     if (!BX.util.in_array(obOffers[i].TREE[index], arValues)) {
+340:                         arValues[arValues.length] = obOffers[i].TREE[index];
+341:                     }
+342:                     boolSearch = true;
+343:                 }
+344:             }
+345:         }
+346:         return (boolSearch ? arValues : false);
+347:     };
+348:
+349:     ChangeInfo = function () {
+350:         var i = 0,
+351:             j,
+352:             index = -1,
+353:             compareParams,
+354:             selectedValues = {},
+355:             boolOneSearch = true;
+356:
+357:         if ($(containerClass).data('selected')) {
+358:             selectedValues = $(containerClass).data('selected');
+359:         }
+360:
+361:         for (i = 0; i < obOffers.length; i++) {
+362:             boolOneSearch = true;
+363:             for (j in selectedValues) {
+364:                 if (selectedValues[j]) {
+365:                     if (selectedValues[j].toString() !== obOffers[i].TREE[j]) {
+366:                         boolOneSearch = false;
+367:                         break;
+368:                     }
+369:                 }
+370:             }
+371:             if (boolOneSearch) {
+372:                 index = i;
+373:                 break;
+374:             }
+375:         }
+376:
+377:         if (-1 < index) {
+378:             UpdateStatus(index, '.js-replace-status:first')
+379:             UpdateStatus(index, '.js-popup-block-adaptive .js-replace-status:first')
+380:             UpdateArticle(index, '.js-replace-article:first')
+381:             UpdateArticle(index, '.js-popup-block-adaptive .js-replace-article:first')
+382:             UpdatePrice(index, '.js-popup-price:first')
+383:             UpdatePrice(index, '.js-popup-block-adaptive .js-popup-price:first')
+384:             UpdateItemInfoForBasket(index, '[data-item]:first')
+385:             UpdateItemInfoForBasket(index, '.js-popup-block-adaptive [data-item]:first')
+386:             UpdateBtnBasket(index, '.js-replace-btns:first')
+387:             UpdateBtnBasket(index, '.js-popup-block-adaptive .js-replace-btns:first')
+388:             UpdateProps(index)
+389:             UpdateGroupPropsSKU(index)
+390:             UpdateImages(index)
+391:             UpdateSideIcons(index)
+392:             UpdateLink(index)
+393:             UpdateTitle(index)
+394:             UpdateDescription(index)
+395:             setCompareItemsClass()
+396:         }
+397:     };
+398:
+399:     UpdateLink = function (index) {
+400:         const $titleLink = wrapper.find('.js-popup-title:first')
+401:         if ($titleLink.length) {
+402:             let url = $titleLink.attr('href');
+403:             const $detailBlock = wrapper.find('.detail-block');
+404:             if (arAsproOptions['OID']) {
+405:                 const re = new RegExp('(' + arAsproOptions['OID'] + '=)' + '(\\d+)');
+406:                 if (url && !$detailBlock.length) {
+407:                     const matches = url.match(re);
+408:                     if (matches && matches.length === 3) {
+409:                         url = url.replace(matches[2], obOffers[index]['ID'])
+410:                         $titleLink.attr('href', url)
+411:                         if (wrapper.find('.image-list__link').length) {
+412:                             wrapper.find('.image-list__link').attr('href', url)
+413:                         }
+414:                     }
+415:
+416:                     const $moreLink = wrapper.find('.js-replace-more')
+417:                     if ($moreLink.length) {
+418:                         $moreLink.attr('href', url)
+419:                     }
+420:                     const data = wrapper.find('[data-item]:first').data('item');
+421:                     if (data) {
+422:                         data['DETAIL_PAGE_URL'] = url;
+423:                         wrapper.find('[data-item]:first').data('item', data)
+424:                     }
+425:
+426:                 } else {
+427:                     let href = window.location.href
+428:                     let matches = href.match(re);
+429:                     if (matches && matches.length === 3) {
+430:                         href = href.replace(matches[2], obOffers[index]['ID'])
+431:                     } else {
+432:                         let queryString = location.search;
+433:                         if (queryString) {
+434:                             matches = queryString.match(re);
+435:                             if (!matches) {
+436:                                 queryString += '&' + arAsproOptions['OID'] + '=' + obOffers[index]['ID']
+437:                             }
+438:                         } else {
+439:                             queryString = '?' + arAsproOptions['OID'] + '=' + obOffers[index]['ID']
+440:                         }
+441:                         href = location.pathname + queryString;
+442:                     }
+443:                     history.replaceState(null, null, href);
+444:                 }
+445:             }
+446:         }
+447:     }
+448:     UpdateStatus = function (index, selector) {
+449:         const $status = wrapper.find(selector);
+450:         if ($status.length) {
+
+========== AJAX: формирование ответа ==========
+4: use Bitrix\Main\Web\Json;
+10: require $_SERVER['DOCUMENT_ROOT'].'/bitrix/modules/main/include/prolog_before.php';
+12: if (!require_once($_SERVER['DOCUMENT_ROOT'].SITE_TEMPLATE_PATH.'/vendor/php/solution.php')) {
+13: exit('Error include solution constants');
+19: $arPost = Json::decode($request->getInput());
+47: $arSelectedProps = Json::encode($arPropsTmp);
+254: $arItem['BASKET_JSON'] = TSolution::getDataItem($arItem, false);
+256: $arItem['BASKET_JSON']['DETAIL_PAGE_URL'] = $arItem['DETAIL_PAGE_URL'];
+269: && !Loader::includeModule('redsign.grupper')
+273: && !Loader::includeModule('webdebug.utilities')
+277: && !Loader::includeModule('yenisite.infoblockpropsplus')
+289: $APPLICATION->IncludeComponent(
+311: <script>
+483: .data('item', obOffers[index]['BASKET_JSON']);
+850: selectedValues = JSON.parse('<?=$arSelectedProps;?>'),
+859: UpdateSKUInfoByProps = function () {
+895: UpdateSKUInfoByProps()
+
+========== Поиск UpdateSKUInfoByProps ==========
+H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\blocks\selectOffer.js:71: UpdateSKUInfoByProps();
+H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\blocks\selectOffer.min.js:1: "SelectOfferProp"in window||"function"==typeof window.SelectOfferProp||(SelectOfferProp=function(){var e=$(this),s={},a={},t=parseUrlQuery(),o="",r=e.closest(".sku-props"),p=e.closest(".js-popup-block"),n=!e.closest(".catalog-items").length;s={PARAMS:n?$(".js-sku-config:first").data("value"):e.closest(".catalog-items").find(".js-sku-config").data("value"),BASKET_PARAMS:p.find(".js-config-btns").data("btn-config"),IMG_PARAMS:p.find(".js-config-img").data("img-config"),PRICE_PARAMS:p.find(".js-popup-price").data("price-config"),ID:r.data("item-id"),OFFER_ID:r.data("offer-id"),SITE_ID:r.data("site-id"),IBLOCK_ID:r.data("iblockid"),SKU_IBLOCK_ID:r.data("offer-iblockid"),DEPTH:e.closest(".sku-props__inner").index(),VALUE:e.data("onevalue"),SHOW_GALLERY:arAsproOptions.THEME.SHOW_CATALOG_GALLERY_IN_LIST,MAX_GALLERY_ITEMS:arAsproOptions.THEME.MAX_GALLERY_ITEMS,OID:arAsproOptions.THEME.CATALOG_OID,IS_DETAIL:n?"Y":"N"},"clear_cache"in t&&"Y"==t.clear_cache&&(o+="?clear_cache=Y");let c=r.hasClass("js-selected");for($(".sku-props").removeClass("js-selected"),r.addClass("js-selected"),e.closest(".sku-props__values").find(".sku-props__value").removeClass("sku-props__value--active"),e.addClass("sku-props__value--active"),e.closest(".sku-props__item").find(".sku-props__js-size").text(e.data("title")),i=0;i<s.DEPTH+1;i++)strName="PROP_"+r.find(".sku-props__inner:eq("+i+")").data("id"),a[strName]=r.find(".sku-props__inner:eq("+i+") .sku-props__value--active").data("onevalue"),s[strName]=r.find(".sku-props__inner:eq("+i+") .sku-props__value--active").data("onevalue");s.SELECTED=JSON.stringify(a),window.obOffers&&"array"===typeofExt(obOffers)&&c?(selectedValues=a,strPropValue=s.VALUE,depth=s.DEPTH,wrapper=p,arFilter={},tmpFilter=[],UpdateSKUInfoByProps()):$.ajax({url:arAsproOptions.SITE_DIR+"ajax/js_item_detail.php"+o,type:"POST",contentType:"application/json",data:JSON.stringify(s)}).done((function(e){var s=BX.processHTML(e);BX.ajax.processScripts(s.SCRIPT)}))},$(document).on("click",".sku-props__value:not(.sku-props__value--active)",SelectOfferProp));
+H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\blocks\selectOffer.min.js.map:57: "UpdateSKUInfoByProps",
+H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:859: UpdateSKUInfoByProps = function () {
+H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:895: UpdateSKUInfoByProps()
+H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\_js_item_detail.php.back1.2.10:736: UpdateSKUInfoByProps = function(){
+H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\_js_item_detail.php.back1.2.10:772: UpdateSKUInfoByProps()
+H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\_js_item_detail.php.back1.3.3:734: UpdateSKUInfoByProps = function(){
+H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\_js_item_detail.php.back1.3.3:770: UpdateSKUInfoByProps()
+H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\_js_item_detail.php.back1.4.0:859: UpdateSKUInfoByProps = function () {
+H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\_js_item_detail.php.back1.4.0:895: UpdateSKUInfoByProps()
+PS C:\WINDOWS\system32>

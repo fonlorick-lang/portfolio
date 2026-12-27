@@ -1,0 +1,585 @@
+PS C:\WINDOWS\system32> $root = "H:\WEB\OSPanel\home\promkorp.local\public_html"
+>> $base = "$root\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section"
+>>
+>> $files = @(
+>>     "$base\catalog_block\template.php",
+>>     "$base\catalog_list\template.php",
+>>     "$base\catalog_list_front\template.php",
+>>     "$base\catalog_table\template.php"
+>> )
+>>
+>> foreach ($file in $files) {
+>>     Write-Host "`n========== $file ==========" -ForegroundColor Cyan
+>>     $lines = Get-Content -LiteralPath $file
+>>
+>>     $ranges = switch -Wildcard ($file) {
+>>         "*catalog_block*"     { @(@(180,260), @(365,390)) }
+>>         "*catalog_list_front*" { @(@(82,160), @(238,265)) }
+>>         "*catalog_list*"      { @(@(75,153), @(232,255)) }
+>>         "*catalog_table*"     { @(@(158,236), @(315,340)) }
+>>     }
+>>
+>>     foreach ($range in $ranges) {
+>>         $start = $range[0]
+>>         $end = [Math]::Min($range[1], $lines.Count)
+>>         Write-Host "`n--- Строки $start-$end ---" -ForegroundColor Yellow
+>>
+>>         for ($i = $start; $i -le $end; $i++) {
+>>             "{0,4}: {1}" -f $i, $lines[$i - 1]
+>>         }
+>>     }
+>> }
+
+========== H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php ==========
+
+--- Строки 180-260 ---
+ 180:
+ 181:             $arItem['strMainID'] = $this->GetEditAreaId($arItem['ID']);
+ 182:
+ 183:             // use order button?
+ 184:             $bOrderButton = ($arItem['PROPERTIES']['FORM_ORDER']['VALUE_XML_ID'] == 'YES');
+ 185:             $dataItem = ($bOrderViewBasket ? TSolution::getDataItem($arItem) : false);
+ 186:
+ 187:             $article = $arItem['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+ 188:             $status = $arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+ 189:             $statusCode = $arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+ 190:             $bShowDetailLink = (!strlen($arItem['DETAIL_TEXT']) ? !$arResult['HIDE_LINK_WHEN_NO_DETAIL'] : true);
+ 191:
+ 192:             /* sku replace start */
+ 193:             $arCurrentOffer = $arItem['SKU']['CURRENT'];
+ 194:
+ 195:             if ($arCurrentOffer) {
+ 196:                 $arItem['PARENT_IMG'] = '';
+ 197:                 if ($arItem['PREVIEW_PICTURE']) {
+ 198:                     $arItem['PARENT_IMG'] = $arItem['PREVIEW_PICTURE'];
+ 199:                 } elseif ($arItem['DETAIL_PICTURE']) {
+ 200:                     $arItem['PARENT_IMG'] = $arItem['DETAIL_PICTURE'];
+ 201:                 }
+ 202:
+ 203:                 $oid = Bitrix\Main\Config\Option::get(VENDOR_MODULE_ID, 'CATALOG_OID', 'oid');
+ 204:                 if ($oid) {
+ 205:                     $arItem['DETAIL_PAGE_URL'] .= '?'.$oid.'='.$arCurrentOffer['ID'];
+ 206:                     $arCurrentOffer['DETAIL_PAGE_URL'] = $arItem['DETAIL_PAGE_URL'];
+ 207:                 }
+ 208:                 if ($arParams['SHOW_GALLERY'] === 'Y') {
+ 209:                     $pictureID = $arCurrentOffer['PREVIEW_PICTURE'] ?? $arCurrentOffer['DETAIL_PICTURE'];
+ 210:                     if ($pictureID) {
+ 211:                         $arPicture = CFile::GetFileArray($pictureID);
+ 212:
+ 213:                         $alt = $arParams['CHANGE_TITLE_ITEM_LIST'] === 'Y' ? $arCurrentOffer['NAME'] : $arItem['NAME'];
+ 214:                         $title = $arParams['CHANGE_TITLE_ITEM_LIST'] === 'Y' ? $arCurrentOffer['NAME'] : $arItem['NAME'];
+ 215:                         if ($arResult['ALT_TITLE_GET'] == 'SEO') {
+ 216:                             $alt = $arPicture['ALT'] ?: $alt;
+ 217:                             $title = $arPicture['TITLE'] ?: $title;
+ 218:                         } else {
+ 219:                             $alt = $arPicture['DESCRIPTION'] ?: $arPicture['ALT'] ?: $alt;
+ 220:                             $title = $arPicture['DESCRIPTION'] ?: $arPicture['TITLE'] ?: $title;
+ 221:                         }
+ 222:
+ 223:                         $arPicture['TITLE'] = $title;
+ 224:                         $arPicture['ALT'] = $alt;
+ 225:
+ 226:                         array_unshift($arItem['GALLERY'], $arPicture);
+ 227:                         array_splice($arItem['GALLERY'], $arParams['MAX_GALLERY_ITEMS']);
+ 228:                     }
+ 229:                 } else {
+ 230:                     if ($arCurrentOffer['PREVIEW_PICTURE'] || $arCurrentOffer['DETAIL_PICTURE']) {
+ 231:                         if ($arCurrentOffer['PREVIEW_PICTURE']) {
+ 232:                             $arItem['PREVIEW_PICTURE'] = $arCurrentOffer['PREVIEW_PICTURE'];
+ 233:                         } elseif ($arCurrentOffer['DETAIL_PICTURE']) {
+ 234:                             $arItem['PREVIEW_PICTURE'] = $arCurrentOffer['DETAIL_PICTURE'];
+ 235:                         }
+ 236:                     }
+ 237:                     if (!$arCurrentOffer['PREVIEW_PICTURE'] && !$arCurrentOffer['DETAIL_PICTURE']) {
+ 238:                         if ($arItem['PREVIEW_PICTURE']) {
+ 239:                             $arCurrentOffer['PREVIEW_PICTURE'] = $arItem['PREVIEW_PICTURE'];
+ 240:                         } elseif ($arItem['DETAIL_PICTURE']) {
+ 241:                             $arCurrentOffer['PREVIEW_PICTURE'] = $arItem['DETAIL_PICTURE'];
+ 242:                         }
+ 243:                     }
+ 244:                 }
+ 245:
+ 246:                 if ($arCurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE']) {
+ 247:                     $article = $arCurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+ 248:                 }
+ 249:                 if ($arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE']) {
+ 250:                     $status = $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+ 251:                     $statusCode = $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+ 252:                 }
+ 253:
+ 254:                 $arItem['DISPLAY_PROPERTIES']['FORM_ORDER'] = $arCurrentOffer['DISPLAY_PROPERTIES']['FORM_ORDER'];
+ 255:                 $arItem['DISPLAY_PROPERTIES']['PRICE'] = $arCurrentOffer['DISPLAY_PROPERTIES']['PRICE'];
+ 256:
+ 257:                 $arItem['OFFER_PROP'] = TSolution::PrepareItemProps($arCurrentOffer['DISPLAY_PROPERTIES']);
+ 258:
+ 259:                 $dataItem = ($bOrderViewBasket ? TSolution::getDataItem($arCurrentOffer) : false);
+ 260:
+
+--- Строки 365-390 ---
+ 365:                                         <?if ($arItem['DETAIL_PAGE_URL'] && $bShowDetailLink):?>
+ 366:                                         <a href="<?=$arItem['DETAIL_PAGE_URL'];?>" class="dark_link switcher-title js-popup-title"><span><?=$elementName;?></span></a>
+ 367:                                         <?else:?>
+ 368:                                             <div class="color_333 switcher-title js-popup-title"><span><?=$elementName;?></span></div>
+ 369:                                         <?endif;?>
+ 370:                                     </div>
+ 371:                                     <?if (strlen($status) || strlen($article)):?>
+ 372:                                         <div class="catalog-block__info-tech compact-hidden-t600">
+ 373:                                             <div class="line-block line-block--20 flexbox--wrap js-popup-info">
+ 374:                                                 <?// element status?>
+ 375:                                                 <?if (strlen($status)):?>
+ 376:                                                     <div class="line-block__item font_13">
+ 377:                                                         <?if ($bUseSchema):?>
+ 378:                                                             <?=TSolution\Functions::showSchemaAvailabilityMeta($statusCode);?>
+ 379:                                                         <?endif;?>
+ 380:                                                         <span class="status-icon <?=$statusCode;?> js-replace-status"
+ 381:                                                             data-state="<?=$statusCode;?>"
+ 382:                                                             data-code="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];?>"
+ 383:                                                             data-value="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE'];?>"
+ 384:                                                             ><?=$status;?></span>
+ 385:                                                     </div>
+ 386:                                                 <?endif;?>
+ 387:                                                 <?// element article?>
+ 388:                                                 <?if (strlen($article)):?>
+ 389:                                                     <div class="line-block__item font_13 color_999">
+ 390:                                                         <span class="article"><?=GetMessage('S_ARTICLE');?>&nbsp;<span
+
+========== H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php ==========
+
+--- Строки 75-153 ---
+  75:                 $arItem['strMainID'] = $this->GetEditAreaId($arItem['ID']).'_'.$arParams['FILTER_HIT_PROP'];
+  76:             } else {
+  77:                 $arItem['strMainID'] = $this->GetEditAreaId($arItem['ID']);
+  78:             }
+  79:
+  80:             $dataItem = ($bOrderViewBasket ? TSolution::getDataItem($arItem) : false);
+  81:
+  82:             $article = $arItem['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+  83:             $status = $arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+  84:             $statusCode = $arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  85:             $bShowDetailLink = (!strlen($arItem['DETAIL_TEXT']) ? !$arResult['HIDE_LINK_WHEN_NO_DETAIL'] : true);
+  86:
+  87:             /* sku replace start */
+  88:             $arCurrentOffer = $arItem['SKU']['CURRENT'];
+  89:
+  90:             if ($arCurrentOffer) {
+  91:                 $arItem['PARENT_IMG'] = '';
+  92:                 if ($arItem['PREVIEW_PICTURE']) {
+  93:                     $arItem['PARENT_IMG'] = $arItem['PREVIEW_PICTURE'];
+  94:                 } elseif ($arItem['DETAIL_PICTURE']) {
+  95:                     $arItem['PARENT_IMG'] = $arItem['DETAIL_PICTURE'];
+  96:                 }
+  97:
+  98:                 $oid = Bitrix\Main\Config\Option::get(VENDOR_MODULE_ID, 'CATALOG_OID', 'oid');
+  99:                 if ($oid) {
+ 100:                     $arItem['DETAIL_PAGE_URL'] .= '?'.$oid.'='.$arCurrentOffer['ID'];
+ 101:                     $arCurrentOffer['DETAIL_PAGE_URL'] = $arItem['DETAIL_PAGE_URL'];
+ 102:                 }
+ 103:
+ 104:                 if ($arParams['SHOW_GALLERY'] === 'Y') {
+ 105:                     $pictureID = $arCurrentOffer['PREVIEW_PICTURE'] ?? $arCurrentOffer['DETAIL_PICTURE'];
+ 106:                     if ($pictureID) {
+ 107:                         $arPicture = CFile::GetFileArray($pictureID);
+ 108:
+ 109:                         $alt = $arParams['CHANGE_TITLE_ITEM_LIST'] === 'Y' ? $arCurrentOffer['NAME'] : $arItem['NAME'];
+ 110:                         $title = $arParams['CHANGE_TITLE_ITEM_LIST'] === 'Y' ? $arCurrentOffer['NAME'] : $arItem['NAME'];
+ 111:                         if ($arResult['ALT_TITLE_GET'] == 'SEO') {
+ 112:                             $alt = $arPicture['ALT'] ?: $alt;
+ 113:                             $title = $arPicture['TITLE'] ?: $title;
+ 114:                         } else {
+ 115:                             $alt = $arPicture['DESCRIPTION'] ?: $arPicture['ALT'] ?: $alt;
+ 116:                             $title = $arPicture['DESCRIPTION'] ?: $arPicture['TITLE'] ?: $title;
+ 117:                         }
+ 118:
+ 119:                         $arPicture['TITLE'] = $title;
+ 120:                         $arPicture['ALT'] = $alt;
+ 121:
+ 122:                         array_unshift($arItem['GALLERY'], $arPicture);
+ 123:                         array_splice($arItem['GALLERY'], $arParams['MAX_GALLERY_ITEMS']);
+ 124:                     }
+ 125:                 } else {
+ 126:                     if ($arCurrentOffer['PREVIEW_PICTURE'] || $arCurrentOffer['DETAIL_PICTURE']) {
+ 127:                         if ($arCurrentOffer['PREVIEW_PICTURE']) {
+ 128:                             $arItem['PREVIEW_PICTURE'] = $arCurrentOffer['PREVIEW_PICTURE'];
+ 129:                         } elseif ($arCurrentOffer['DETAIL_PICTURE']) {
+ 130:                             $arItem['PREVIEW_PICTURE'] = $arCurrentOffer['DETAIL_PICTURE'];
+ 131:                         }
+ 132:                     }
+ 133:                     if (!$arCurrentOffer['PREVIEW_PICTURE'] && !$arCurrentOffer['DETAIL_PICTURE']) {
+ 134:                         if ($arItem['PREVIEW_PICTURE']) {
+ 135:                             $arCurrentOffer['PREVIEW_PICTURE'] = $arItem['PREVIEW_PICTURE'];
+ 136:                         } elseif ($arItem['DETAIL_PICTURE']) {
+ 137:                             $arCurrentOffer['PREVIEW_PICTURE'] = $arItem['DETAIL_PICTURE'];
+ 138:                         }
+ 139:                     }
+ 140:                 }
+ 141:
+ 142:                 if ($arCurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE']) {
+ 143:                     $article = $arCurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+ 144:                 }
+ 145:                 if ($arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE']) {
+ 146:                     $status = $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+ 147:                     $statusCode = $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+ 148:                 }
+ 149:
+ 150:                 $arItem['DISPLAY_PROPERTIES']['FORM_ORDER'] = $arCurrentOffer['DISPLAY_PROPERTIES']['FORM_ORDER'];
+ 151:                 $arItem['DISPLAY_PROPERTIES']['PRICE'] = $arCurrentOffer['DISPLAY_PROPERTIES']['PRICE'];
+ 152:                 $arItem['NAME'] = $arCurrentOffer['NAME'];
+ 153:
+
+--- Строки 232-255 ---
+ 232:                                             <div class="color_333 switcher-title js-popup-title"><span><?=$elementName;?></span></div>
+ 233:                                         <?endif;?>
+ 234:                                     </div>
+ 235:                                     <?if (strlen($status) || strlen($article)):?>
+ 236:                                         <div class="catalog-list__info-tech compact-hidden-t600">
+ 237:                                             <div class="line-block line-block--20 flexbox--wrap js-popup-info">
+ 238:                                                 <?// element status?>
+ 239:                                                 <?if (strlen($status)):?>
+ 240:                                                     <div class="line-block__item font_13">
+ 241:                                                         <?if ($bUseSchema):?>
+ 242:                                                             <?=TSolution\Functions::showSchemaAvailabilityMeta($statusCode);?>
+ 243:                                                         <?endif;?>
+ 244:                                                         <span class="status-icon <?=$statusCode;?> js-replace-status"
+ 245:                                                             data-state="<?=$statusCode;?>"
+ 246:                                                             data-code="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];?>"
+ 247:                                                             data-value="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE'];?>"
+ 248:                                                             ><?=$status;?></span>
+ 249:                                                     </div>
+ 250:                                                 <?endif;?>
+ 251:                                                 <?// element article?>
+ 252:                                                 <?if (strlen($article)):?>
+ 253:                                                     <div class="line-block__item font_13 color_999">
+ 254:                                                         <span class="article"><?=GetMessage('S_ARTICLE');?>&nbsp;<span
+ 255:                                                             class="js-replace-article"
+
+========== H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php ==========
+
+--- Строки 82-160 ---
+  82:                 $arItem['strMainID'] = $this->GetEditAreaId($arItem['ID']).'_'.$arParams['FILTER_HIT_PROP'];
+  83:             } else {
+  84:                 $arItem['strMainID'] = $this->GetEditAreaId($arItem['ID']);
+  85:             }
+  86:
+  87:             $dataItem = ($bOrderViewBasket ? TSolution::getDataItem($arItem) : false);
+  88:
+  89:             $article = $arItem['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+  90:             $status = $arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+  91:             $statusCode = $arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  92:             $bShowDetailLink = (!strlen($arItem['DETAIL_TEXT']) ? !$arResult['HIDE_LINK_WHEN_NO_DETAIL'] : true);
+  93:
+  94:             /* sku replace start */
+  95:             $arCurrentOffer = $arItem['SKU']['CURRENT'];
+  96:
+  97:             if ($arCurrentOffer) {
+  98:                 $arItem['PARENT_IMG'] = '';
+  99:                 if ($arItem['PREVIEW_PICTURE']) {
+ 100:                     $arItem['PARENT_IMG'] = $arItem['PREVIEW_PICTURE'];
+ 101:                 } elseif ($arItem['DETAIL_PICTURE']) {
+ 102:                     $arItem['PARENT_IMG'] = $arItem['DETAIL_PICTURE'];
+ 103:                 }
+ 104:
+ 105:                 $oid = Bitrix\Main\Config\Option::get(VENDOR_MODULE_ID, 'CATALOG_OID', 'oid');
+ 106:                 if ($oid) {
+ 107:                     $arItem['DETAIL_PAGE_URL'] .= '?'.$oid.'='.$arCurrentOffer['ID'];
+ 108:                     $arCurrentOffer['DETAIL_PAGE_URL'] = $arItem['DETAIL_PAGE_URL'];
+ 109:                 }
+ 110:
+ 111:                 if ($arParams['SHOW_GALLERY'] === 'Y') {
+ 112:                     $pictureID = $arCurrentOffer['PREVIEW_PICTURE'] ?? $arCurrentOffer['DETAIL_PICTURE'];
+ 113:                     if ($pictureID) {
+ 114:                         $arPicture = CFile::GetFileArray($pictureID);
+ 115:
+ 116:                         $alt = $arParams['CHANGE_TITLE_ITEM_LIST'] === 'Y' ? $arCurrentOffer['NAME'] : $arItem['NAME'];
+ 117:                         $title = $arParams['CHANGE_TITLE_ITEM_LIST'] === 'Y' ? $arCurrentOffer['NAME'] : $arItem['NAME'];
+ 118:                         if ($arResult['ALT_TITLE_GET'] == 'SEO') {
+ 119:                             $alt = $arPicture['ALT'] ?: $alt;
+ 120:                             $title = $arPicture['TITLE'] ?: $title;
+ 121:                         } else {
+ 122:                             $alt = $arPicture['DESCRIPTION'] ?: $arPicture['ALT'] ?: $alt;
+ 123:                             $title = $arPicture['DESCRIPTION'] ?: $arPicture['TITLE'] ?: $title;
+ 124:                         }
+ 125:
+ 126:                         $arPicture['TITLE'] = $title;
+ 127:                         $arPicture['ALT'] = $alt;
+ 128:
+ 129:                         array_unshift($arItem['GALLERY'], $arPicture);
+ 130:                         array_splice($arItem['GALLERY'], $arParams['MAX_GALLERY_ITEMS']);
+ 131:                     }
+ 132:                 } else {
+ 133:                     if ($arCurrentOffer['PREVIEW_PICTURE'] || $arCurrentOffer['DETAIL_PICTURE']) {
+ 134:                         if ($arCurrentOffer['PREVIEW_PICTURE']) {
+ 135:                             $arItem['PREVIEW_PICTURE'] = $arCurrentOffer['PREVIEW_PICTURE'];
+ 136:                         } elseif ($arCurrentOffer['DETAIL_PICTURE']) {
+ 137:                             $arItem['PREVIEW_PICTURE'] = $arCurrentOffer['DETAIL_PICTURE'];
+ 138:                         }
+ 139:                     }
+ 140:                     if (!$arCurrentOffer['PREVIEW_PICTURE'] && !$arCurrentOffer['DETAIL_PICTURE']) {
+ 141:                         if ($arItem['PREVIEW_PICTURE']) {
+ 142:                             $arCurrentOffer['PREVIEW_PICTURE'] = $arItem['PREVIEW_PICTURE'];
+ 143:                         } elseif ($arItem['DETAIL_PICTURE']) {
+ 144:                             $arCurrentOffer['PREVIEW_PICTURE'] = $arItem['DETAIL_PICTURE'];
+ 145:                         }
+ 146:                     }
+ 147:                 }
+ 148:
+ 149:                 if ($arCurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE']) {
+ 150:                     $article = $arCurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+ 151:                 }
+ 152:                 if ($arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE']) {
+ 153:                     $status = $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+ 154:                     $statusCode = $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+ 155:                 }
+ 156:
+ 157:                 $arItem['DISPLAY_PROPERTIES']['FORM_ORDER'] = $arCurrentOffer['DISPLAY_PROPERTIES']['FORM_ORDER'];
+ 158:                 $arItem['DISPLAY_PROPERTIES']['PRICE'] = $arCurrentOffer['DISPLAY_PROPERTIES']['PRICE'];
+ 159:                 $arItem['NAME'] = $arCurrentOffer['NAME'];
+ 160:
+
+--- Строки 238-265 ---
+ 238:                                             <a href="<?=$arItem['DETAIL_PAGE_URL'];?>" class="dark_link switcher-title js-popup-title"><span><?=$elementName;?></span></a>
+ 239:                                             <?else:?>
+ 240:                                                 <div class="color_333 switcher-title js-popup-title"><span><?=$elementName;?></span></div>
+ 241:                                             <?endif;?>
+ 242:                                         </div>
+ 243:                                         <?if (strlen($status) || strlen($article)):?>
+ 244:                                             <div class="catalog-list__info-tech compact-hidden-t600">
+ 245:                                                 <div class="line-block line-block--20 flexbox--wrap js-popup-info">
+ 246:                                                     <?// element status?>
+ 247:                                                     <?if (strlen($status)):?>
+ 248:                                                         <div class="line-block__item font_13">
+ 249:                                                             <?if ($bUseSchema):?>
+ 250:                                                                 <?=TSolution\Functions::showSchemaAvailabilityMeta($statusCode);?>
+ 251:                                                             <?endif;?>
+ 252:                                                             <span
+ 253:                                                                 class="status-icon <?=$statusCode;?> js-replace-status"
+ 254:                                                                 data-state="<?=$statusCode;?>"
+ 255:                                                                 data-code="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];?>"
+ 256:                                                                 data-value="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE'];?>"
+ 257:                                                                 ><?=$status;?></span>
+ 258:                                                         </div>
+ 259:                                                     <?endif;?>
+ 260:                                                     <?// element article?>
+ 261:                                                     <?if (strlen($article)):?>
+ 262:                                                         <div class="line-block__item font_13 color_999">
+ 263:                                                             <span class="article"><?=GetMessage('S_ARTICLE');?>&nbsp;<span
+ 264:                                                                 class="js-replace-article"
+ 265:                                                                 data-value="<?=$arItem['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];?>"
+
+--- Строки 75-153 ---
+  75:             <?php
+  76:             $this->AddEditAction($arItem['ID'], $arItem['EDIT_LINK'], CIBlock::GetArrayByID($arParams['IBLOCK_ID'], 'ELEMENT_EDIT'));
+  77:             $this->AddDeleteAction($arItem['ID'], $arItem['DELETE_LINK'], CIBlock::GetArrayByID($arParams['IBLOCK_ID'], 'ELEMENT_DELETE'), ['CONFIRM' => GetMessage('CT_BCS_ELEMENT_DELETE_CONFIRM')]);
+  78:
+  79:             $item_id = $arItem['ID'];
+  80:
+  81:             if (isset($arParams['ID_FOR_TABS']) && $arParams['ID_FOR_TABS'] == 'Y') {
+  82:                 $arItem['strMainID'] = $this->GetEditAreaId($arItem['ID']).'_'.$arParams['FILTER_HIT_PROP'];
+  83:             } else {
+  84:                 $arItem['strMainID'] = $this->GetEditAreaId($arItem['ID']);
+  85:             }
+  86:
+  87:             $dataItem = ($bOrderViewBasket ? TSolution::getDataItem($arItem) : false);
+  88:
+  89:             $article = $arItem['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+  90:             $status = $arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+  91:             $statusCode = $arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  92:             $bShowDetailLink = (!strlen($arItem['DETAIL_TEXT']) ? !$arResult['HIDE_LINK_WHEN_NO_DETAIL'] : true);
+  93:
+  94:             /* sku replace start */
+  95:             $arCurrentOffer = $arItem['SKU']['CURRENT'];
+  96:
+  97:             if ($arCurrentOffer) {
+  98:                 $arItem['PARENT_IMG'] = '';
+  99:                 if ($arItem['PREVIEW_PICTURE']) {
+ 100:                     $arItem['PARENT_IMG'] = $arItem['PREVIEW_PICTURE'];
+ 101:                 } elseif ($arItem['DETAIL_PICTURE']) {
+ 102:                     $arItem['PARENT_IMG'] = $arItem['DETAIL_PICTURE'];
+ 103:                 }
+ 104:
+ 105:                 $oid = Bitrix\Main\Config\Option::get(VENDOR_MODULE_ID, 'CATALOG_OID', 'oid');
+ 106:                 if ($oid) {
+ 107:                     $arItem['DETAIL_PAGE_URL'] .= '?'.$oid.'='.$arCurrentOffer['ID'];
+ 108:                     $arCurrentOffer['DETAIL_PAGE_URL'] = $arItem['DETAIL_PAGE_URL'];
+ 109:                 }
+ 110:
+ 111:                 if ($arParams['SHOW_GALLERY'] === 'Y') {
+ 112:                     $pictureID = $arCurrentOffer['PREVIEW_PICTURE'] ?? $arCurrentOffer['DETAIL_PICTURE'];
+ 113:                     if ($pictureID) {
+ 114:                         $arPicture = CFile::GetFileArray($pictureID);
+ 115:
+ 116:                         $alt = $arParams['CHANGE_TITLE_ITEM_LIST'] === 'Y' ? $arCurrentOffer['NAME'] : $arItem['NAME'];
+ 117:                         $title = $arParams['CHANGE_TITLE_ITEM_LIST'] === 'Y' ? $arCurrentOffer['NAME'] : $arItem['NAME'];
+ 118:                         if ($arResult['ALT_TITLE_GET'] == 'SEO') {
+ 119:                             $alt = $arPicture['ALT'] ?: $alt;
+ 120:                             $title = $arPicture['TITLE'] ?: $title;
+ 121:                         } else {
+ 122:                             $alt = $arPicture['DESCRIPTION'] ?: $arPicture['ALT'] ?: $alt;
+ 123:                             $title = $arPicture['DESCRIPTION'] ?: $arPicture['TITLE'] ?: $title;
+ 124:                         }
+ 125:
+ 126:                         $arPicture['TITLE'] = $title;
+ 127:                         $arPicture['ALT'] = $alt;
+ 128:
+ 129:                         array_unshift($arItem['GALLERY'], $arPicture);
+ 130:                         array_splice($arItem['GALLERY'], $arParams['MAX_GALLERY_ITEMS']);
+ 131:                     }
+ 132:                 } else {
+ 133:                     if ($arCurrentOffer['PREVIEW_PICTURE'] || $arCurrentOffer['DETAIL_PICTURE']) {
+ 134:                         if ($arCurrentOffer['PREVIEW_PICTURE']) {
+ 135:                             $arItem['PREVIEW_PICTURE'] = $arCurrentOffer['PREVIEW_PICTURE'];
+ 136:                         } elseif ($arCurrentOffer['DETAIL_PICTURE']) {
+ 137:                             $arItem['PREVIEW_PICTURE'] = $arCurrentOffer['DETAIL_PICTURE'];
+ 138:                         }
+ 139:                     }
+ 140:                     if (!$arCurrentOffer['PREVIEW_PICTURE'] && !$arCurrentOffer['DETAIL_PICTURE']) {
+ 141:                         if ($arItem['PREVIEW_PICTURE']) {
+ 142:                             $arCurrentOffer['PREVIEW_PICTURE'] = $arItem['PREVIEW_PICTURE'];
+ 143:                         } elseif ($arItem['DETAIL_PICTURE']) {
+ 144:                             $arCurrentOffer['PREVIEW_PICTURE'] = $arItem['DETAIL_PICTURE'];
+ 145:                         }
+ 146:                     }
+ 147:                 }
+ 148:
+ 149:                 if ($arCurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE']) {
+ 150:                     $article = $arCurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+ 151:                 }
+ 152:                 if ($arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE']) {
+ 153:                     $status = $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+
+--- Строки 232-255 ---
+ 232:                                         <?// element title?>
+ 233:                                         <div class="catalog-list__info-title linecamp-4 height-auto-t600 font_36 font_large">
+ 234:                                             <?if ($bUseSchema):?>
+ 235:                                                 <link itemprop="url" href="<?=$arItem['DETAIL_PAGE_URL'];?>">
+ 236:                                             <?endif;?>
+ 237:                                             <?if ($arItem['DETAIL_PAGE_URL'] && $bShowDetailLink):?>
+ 238:                                             <a href="<?=$arItem['DETAIL_PAGE_URL'];?>" class="dark_link switcher-title js-popup-title"><span><?=$elementName;?></span></a>
+ 239:                                             <?else:?>
+ 240:                                                 <div class="color_333 switcher-title js-popup-title"><span><?=$elementName;?></span></div>
+ 241:                                             <?endif;?>
+ 242:                                         </div>
+ 243:                                         <?if (strlen($status) || strlen($article)):?>
+ 244:                                             <div class="catalog-list__info-tech compact-hidden-t600">
+ 245:                                                 <div class="line-block line-block--20 flexbox--wrap js-popup-info">
+ 246:                                                     <?// element status?>
+ 247:                                                     <?if (strlen($status)):?>
+ 248:                                                         <div class="line-block__item font_13">
+ 249:                                                             <?if ($bUseSchema):?>
+ 250:                                                                 <?=TSolution\Functions::showSchemaAvailabilityMeta($statusCode);?>
+ 251:                                                             <?endif;?>
+ 252:                                                             <span
+ 253:                                                                 class="status-icon <?=$statusCode;?> js-replace-status"
+ 254:                                                                 data-state="<?=$statusCode;?>"
+ 255:                                                                 data-code="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];?>"
+
+========== H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php ==========
+
+--- Строки 158-236 ---
+ 158:                 $arItem['strMainID'] = $this->GetEditAreaId($arItem['ID']).'_'.$arParams['FILTER_HIT_PROP'];
+ 159:             } else {
+ 160:                 $arItem['strMainID'] = $this->GetEditAreaId($arItem['ID']);
+ 161:             }
+ 162:
+ 163:             $dataItem = ($bOrderViewBasket ? TSolution::getDataItem($arItem) : false);
+ 164:
+ 165:             $article = $arItem['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+ 166:             $status = $arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+ 167:             $statusCode = $arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+ 168:             $bShowDetailLink = (!strlen($arItem['DETAIL_TEXT']) ? !$arResult['HIDE_LINK_WHEN_NO_DETAIL'] : true);
+ 169:
+ 170:             /* sku replace start */
+ 171:             $arCurrentOffer = $arItem['SKU']['CURRENT'];
+ 172:
+ 173:             if ($arCurrentOffer) {
+ 174:                 $arItem['PARENT_IMG'] = '';
+ 175:                 if ($arItem['PREVIEW_PICTURE']) {
+ 176:                     $arItem['PARENT_IMG'] = $arItem['PREVIEW_PICTURE'];
+ 177:                 } elseif ($arItem['DETAIL_PICTURE']) {
+ 178:                     $arItem['PARENT_IMG'] = $arItem['DETAIL_PICTURE'];
+ 179:                 }
+ 180:
+ 181:                 $oid = Bitrix\Main\Config\Option::get(VENDOR_MODULE_ID, 'CATALOG_OID', 'oid');
+ 182:                 if ($oid) {
+ 183:                     $arItem['DETAIL_PAGE_URL'] .= '?'.$oid.'='.$arCurrentOffer['ID'];
+ 184:                     $arCurrentOffer['DETAIL_PAGE_URL'] = $arItem['DETAIL_PAGE_URL'];
+ 185:                 }
+ 186:
+ 187:                 if ($arParams['SHOW_GALLERY'] === 'Y') {
+ 188:                     $pictureID = $arCurrentOffer['PREVIEW_PICTURE'] ?? $arCurrentOffer['DETAIL_PICTURE'];
+ 189:                     if ($pictureID) {
+ 190:                         $arPicture = CFile::GetFileArray($pictureID);
+ 191:
+ 192:                         $alt = $arParams['CHANGE_TITLE_ITEM_LIST'] === 'Y' ? $arCurrentOffer['NAME'] : $arItem['NAME'];
+ 193:                         $title = $arParams['CHANGE_TITLE_ITEM_LIST'] === 'Y' ? $arCurrentOffer['NAME'] : $arItem['NAME'];
+ 194:                         if ($arResult['ALT_TITLE_GET'] == 'SEO') {
+ 195:                             $alt = $arPicture['ALT'] ?: $alt;
+ 196:                             $title = $arPicture['TITLE'] ?: $title;
+ 197:                         } else {
+ 198:                             $alt = $arPicture['DESCRIPTION'] ?: $arPicture['ALT'] ?: $alt;
+ 199:                             $title = $arPicture['DESCRIPTION'] ?: $arPicture['TITLE'] ?: $title;
+ 200:                         }
+ 201:
+ 202:                         $arPicture['TITLE'] = $title;
+ 203:                         $arPicture['ALT'] = $alt;
+ 204:
+ 205:                         array_unshift($arItem['GALLERY'], $arPicture);
+ 206:                         array_splice($arItem['GALLERY'], $arParams['MAX_GALLERY_ITEMS']);
+ 207:                     }
+ 208:                 } else {
+ 209:                     if ($arCurrentOffer['PREVIEW_PICTURE'] || $arCurrentOffer['DETAIL_PICTURE']) {
+ 210:                         if ($arCurrentOffer['PREVIEW_PICTURE']) {
+ 211:                             $arItem['PREVIEW_PICTURE'] = $arCurrentOffer['PREVIEW_PICTURE'];
+ 212:                         } elseif ($arCurrentOffer['DETAIL_PICTURE']) {
+ 213:                             $arItem['PREVIEW_PICTURE'] = $arCurrentOffer['DETAIL_PICTURE'];
+ 214:                         }
+ 215:                     }
+ 216:                     if (!$arCurrentOffer['PREVIEW_PICTURE'] && !$arCurrentOffer['DETAIL_PICTURE']) {
+ 217:                         if ($arItem['PREVIEW_PICTURE']) {
+ 218:                             $arCurrentOffer['PREVIEW_PICTURE'] = $arItem['PREVIEW_PICTURE'];
+ 219:                         } elseif ($arItem['DETAIL_PICTURE']) {
+ 220:                             $arCurrentOffer['PREVIEW_PICTURE'] = $arItem['DETAIL_PICTURE'];
+ 221:                         }
+ 222:                     }
+ 223:                 }
+ 224:
+ 225:                 if ($arCurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE']) {
+ 226:                     $article = $arCurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+ 227:                 }
+ 228:                 if ($arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE']) {
+ 229:                     $status = $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+ 230:                     $statusCode = $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+ 231:                 }
+ 232:
+ 233:                 $arItem['DISPLAY_PROPERTIES']['FORM_ORDER'] = $arCurrentOffer['DISPLAY_PROPERTIES']['FORM_ORDER'];
+ 234:                 $arItem['DISPLAY_PROPERTIES']['PRICE'] = $arCurrentOffer['DISPLAY_PROPERTIES']['PRICE'];
+ 235:                 $arItem['NAME'] = $arCurrentOffer['NAME'];
+ 236:
+
+--- Строки 315-340 ---
+ 315:                                             <?else:?>
+ 316:                                                 <div class="color_333 switcher-title js-popup-title"><span><?=$elementName;?></span></div>
+ 317:                                             <?endif;?>
+ 318:                                         </div>
+ 319:                                         <?if (strlen($status) || strlen($article)):?>
+ 320:                                             <div class="catalog-table__info-tech compact-hidden-t600">
+ 321:                                                 <div class="line-block line-block--20 flexbox--wrap js-popup-info">
+ 322:                                                     <?// element status?>
+ 323:                                                     <?if (strlen($status)):?>
+ 324:                                                         <div class="line-block__item font_13">
+ 325:                                                             <?if ($bUseSchema):?>
+ 326:                                                                 <?=TSolution\Functions::showSchemaAvailabilityMeta($statusCode);?>
+ 327:                                                             <?endif;?>
+ 328:                                                             <span
+ 329:                                                              class="status-icon <?=$statusCode;?> js-replace-status"
+ 330:                                                              data-state="<?=$statusCode;?>"
+ 331:                                                              data-code="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];?>"
+ 332:                                                              data-value="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE'];?>"
+ 333:                                                             ><?=$status;?></span>
+ 334:                                                         </div>
+ 335:                                                     <?endif;?>
+ 336:                                                     <?// element article?>
+ 337:                                                     <?if (strlen($article)):?>
+ 338:                                                         <div class="line-block__item font_13 color_999">
+ 339:                                                             <span class="article"><?=GetMessage('S_ARTICLE');?>&nbsp;<span
+ 340:                                                              class="js-replace-article"
+PS C:\WINDOWS\system32>

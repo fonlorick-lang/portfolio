@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Universal Robots UR3 · Просмотр модели</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#de150e;--ink:#131719;--sub:#475156;--frost:linear-gradient(130deg,#ffffff98,#ffffff35 67%,#ffffff72);--edges:inset 0 1px 0 #ffffff9e,inset 0 -1px 0 #2534460c,0 3px 11px #23324412}
+body,html{width:100%;height:100%;margin:0;overflow:hidden}
+body{font:400 17px/1.35 R,"Arial Narrow",Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 38% 36%,#ffffffb5,transparent 58%),radial-gradient(ellipse at 84% 90%,#bac9d051,transparent 44%),linear-gradient(116deg,#dce3e7,#edf1f3 60%,#e0e6ea);user-select:none;-webkit-user-select:none;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button{color:inherit;font:inherit;line-height:1.13;border:1px solid #ffffff95;box-shadow:var(--edges);border-radius:24px;padding:9px 16px;min-height:40px;background:var(--frost);display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;touch-action:manipulation;white-space:nowrap;transition:background-color .15s,box-shadow .15s}
+button:hover{background-color:#fff9}button:active{box-shadow:inset 0 1px 6px #0001}
+button:focus-visible,input:focus-visible,#surface:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button svg.fill{fill:currentColor;stroke:none}
+main{width:100%;max-width:1450px;position:relative;margin:0 auto;height:100%;isolation:isolate}
+#surface{position:absolute;inset:4% 1.8% 5%;outline-offset:-4px;cursor:grab;touch-action:pan-y pinch-zoom}
+#surface.lock{touch-action:none}#surface:active{cursor:grabbing}
+canvas,#spots{display:block;width:100%;height:100%;position:absolute;inset:0}
+#spots{pointer-events:none}.spot{pointer-events:auto;font:400 clamp(14px,1.55vw,18px) R;position:absolute;transform:translate(-50%,-50%);flex-direction:column;justify-content:flex-end;box-shadow:none;background:none;border:none;padding:0;gap:3px;border-radius:12px}
+.spot > span{border-radius:50%;height:clamp(29px,3.8vw,42px);aspect-ratio:1;display:grid;place-items:center;box-shadow:var(--edges);background:linear-gradient(140deg,#ffffffef,#d4d9dd9e);border:1px solid white;color:var(--accent)}
+.spot svg{width:65%;height:65%}.spot:hover{background:transparent;color:var(--accent)}
+.spot:hover span{background:white;box-shadow:0 0 0 3px #fff8}
+aside{position:absolute;inset:6% 5.2% 6% 56.3%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(14px,3.3vh,24px);z-index:2}
+.kicker{font:700 clamp(12px,1.27vw,15px) R;letter-spacing:.105em;text-transform:uppercase;display:flex;gap:10px;align-items:center;color:#3b4246}
+.kicker:before{content:"";height:3px;width:26px;background:var(--accent)}
+h1,h2,p{margin:0}h1,h2{font-weight:700;font-size:clamp(32px,4.2vw,56px);line-height:1.03;letter-spacing:-.037em;text-wrap:balance}
+p{font-size:clamp(16px,1.82vw,22px);line-height:1.34;max-width:35ch;color:var(--sub);text-wrap:pretty}
+.stats{width:100%;display:flex;align-items:center;gap:clamp(12px,3vw,48px);border-top:1px solid #27313c2b;padding-top:clamp(11px,3vh,22px);margin-top:3px}
+.stats b{font-size:clamp(23px,2.7vw,34px);line-height:1.08;display:block;letter-spacing:-.022em;white-space:nowrap}
+.stats small{display:block;margin-top:3px;color:var(--sub);font-size:clamp(13px,1.45vw,17px)}
+#playback{display:flex;gap:10px;align-items:center;width:100%;margin-top:2px}
+#play{width:43px;min-width:43px;height:43px;padding:0;color:white;background:#1a2227;border:none}
+#play:hover{background:#363e45}
+#timing{flex:1;display:flex;min-width:0;flex-direction:column;gap:5px}
+#timing div{display:flex;justify-content:space-between;font-size:15px;align-items:center;gap:4px}
+#elapsed{font-size:14px;color:#4e585c;font-variant-numeric:tabular-nums}
+#clock{background:#b3bfc891;height:3px;border-radius:3px;overflow:hidden}
+#tick{background:var(--accent);height:100%;width:100%;display:block;transform-origin:left center}
+#speed{border-color:transparent;min-width:48px;min-height:36px;font-size:15px;padding:5px 9px}
+#heading{position:absolute;top:7%;left:0;right:0;text-align:center;font-size:clamp(26px,3.2vw,46px);pointer-events:none}
+#tools{display:flex;align-items:center;position:absolute;bottom:5%;left:50%;width:max-content;max-width:98%;transform:translateX(-50%);gap:10px;z-index:2}
+#tools button,#view{font-size:clamp(15px,1.65vw,18px)}
+#view{position:absolute;left:3%;bottom:5%}
+#home,#view{width:40px;padding:8px;flex-shrink:0}
+#home svg,#view svg{width:22px;height:22px}
+#touch[aria-pressed=true]{background:white;color:var(--accent)}
+#split{width:clamp(105px,17vw,235px)}
+input{cursor:pointer;min-width:0;accent-color:var(--accent);touch-action:none}
+#pct{font-size:15px;min-width:33px;text-align:right;font-variant-numeric:tabular-nums;color:#465056}
+#toggle{min-width:124px}
+#zoomRow{width:100%;display:flex;gap:9px;justify-content:space-between;align-items:center;font-size:16px}
+#zoom{flex:1}
+#zoomN{min-width:30px;text-align:right}
+#navparts{display:flex;align-items:center;gap:7px}
+#navparts button:not(#back){min-width:38px;min-height:38px;padding:5px}
+#zoomHint{font-size:14px;color:var(--sub)}
+#meta{color:#314957;font-size:16px;font-weight:700}
+body.inspect #surface{bottom:16%}
+body.detail #surface{bottom:4%;right:46%}
+body.detail #info{inset-block:4%;gap:clamp(9px,2.5vh,20px)}
+body.detail h1{font-size:clamp(28px,3.6vw,47px)}
+body.detail p{font-size:clamp(16px,1.65vw,20px)}
+#loader{position:absolute;inset:30% auto auto 24%;font-size:15px;color:#45535d}
+#poster{position:absolute;top:0;left:0;width:54%;height:100%;object-fit:contain}
+@media (pointer:fine){#touch{display:none}}
+@media(max-width:899px){aside{inset-inline:55% 3.8%}#timing div{font-size:14px}#elapsed{font-size:13px}.stats{gap:16px}#tools{gap:8px}}
+@media(max-width:670px){
+ aside{inset:auto 5% 5% 5%;gap:9px;align-items:center;text-align:center}
+ h1,h2{font-size:clamp(26px,6.45vw,34px)}.kicker{display:none}
+ #surface{inset:2% 2% 42%}body.inspect #surface{inset:2% 2% 38%}
+ #loader{inset:22% 0 auto;text-align:center}
+ #intro,#zoomHint{font-size:16px;max-width:43ch}#intro{display:none}body.inspect #intro{display:block;max-width:34ch}#zoomHint{display:none}
+ #view{top:12px;left:auto;right:12px;bottom:auto}#stats{justify-content:center;border:none;padding:0;gap:17px}
+ .stats>div{display:flex;align-items:baseline;gap:5px}.stats b{font-size:20px}.stats small{font-size:14px}
+ #playback{max-width:425px;margin-top:5px}
+ body.inspect #info{bottom:23%}body.inspect #tools{bottom:4%;justify-content:center;flex-wrap:wrap;width:100%;gap:6px;padding:0 8px}
+ #tools button{padding:9px 12px;font-size:15px}#tools #home{padding:7px}#toggle{min-width:115px}
+ #heading{top:4%;font-size:24px}body.spread #surface{inset:12% 2% 23%}
+ body.spread #surface .spot{font-size:clamp(11px,3.5vw,15px);gap:1px}
+ .spot>span{height:24px}
+ #splitBar{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:7px;order:-1}
+ #split{width:min(57vw,286px);height:25px}#pct{font-size:14px}
+ body.detail #info{inset:auto 4% 3%;gap:7px}
+ body.detail #surface{inset:1% 3% 43%}body.detail h1{font-size:26px}
+ body.detail p{font-size:15px;line-height:1.22;max-width:45ch}
+ #zoomRow{max-width:350px;font-size:15px}#meta{display:none}
+ #navparts button{min-height:34px;padding-block:6px}
+}
+@media(min-width:671px){#splitBar{display:flex;gap:4px;align-items:center}}
+@media(max-width:350px){.stats small{font-size:13px}.stats b{font-size:18px}.stats{gap:9px!important}#tools button{font-size:14px;padding-inline:9px}#tools #home{width:37px}.spot{font-size:12px}}
+@media(max-height:415px) and (min-width:671px){
+ aside{gap:9px}.stats{padding-top:7px}h1{font-size:32px}p{font-size:16px}
+ #info #zoomHint{display:none}#view,#tools{bottom:3%}
+}
+</style><style>
+:root {
+  --accent:#4b6a36; --ink:#19201b; --sub:#475044;
+  --frost:#f7f8ee; --edges:0 1px 2px #20282014;
+}
+body {font-family:Arial,Helvetica,sans-serif;background:linear-gradient(145deg,#f7f7ee,#e5ebdf);}
+button {border-radius:8px;border-color:#94a28b;background:#f7f8ee;}
+button:hover {background:#dce7ce;}
+button:focus-visible,input:focus-visible {outline:2px solid #496a36;outline-offset:3px;}
+#play {background:#34492a;color:#fff;}
+#clock {background:#c9d5c2;}
+.kicker {color:#496a36;letter-spacing:.07em;}
+.kicker:before {display:none;}
+#info h1 {letter-spacing:-.043em;font-weight:650;}
+#info .stats {border-color:#aab8a3;}
+.spot > span {color:#273a23;border:1px solid #95a58c;background:#f6f7ed;}
+</style>
+</head>
+<body>
+<main id="box">
+ <div id="loader" role="status">Загрузка модели…</div>
+ <div id="surface" tabindex="0" role="group" aria-label="Объёмная модель кобота UR3. Поворот мышью или стрелками.">
+  <canvas id="model" aria-label="Кобот Universal Robots UR3"></canvas><div id="spots" hidden></div>
+ </div>
+ <h2 id="heading" hidden>Выберите узел</h2>
+ <aside id="info">
+  <div class="kicker" id="badge">Рабочий цикл</div>
+  <h1 id="title">Universal Robots UR3</h1>
+  <p id="intro">Кобот захватывает втулку, переносит её и устанавливает на подвижную платформу.</p>
+  <div id="stats" class="stats"><div><b>6</b><small>осей</small></div><div><b>500 мм</b><small>вылет</small></div><div><b>3 кг</b><small>нагрузка</small></div></div>
+  <div id="playback">
+   <button id="play" type="button" aria-label="Пауза"></button>
+   <div id="timing"><div><span id="phase">Перенос</span><span id="elapsed">4,5 / 10 с</span></div><div id="clock"><i id="tick"></i></div></div>
+   <button type="button" id="speed" title="Изменить скорость" aria-label="Изменить скорость">1×</button>
+  </div>
+  <p id="zoomHint" hidden>Колесо мыши управляет развёрткой.</p>
+  <div id="meta" hidden></div>
+  <div id="zoomRow" hidden><label for="zoom">Масштаб</label><input id="zoom" type="range" min="1" max="6" step="0.1" value="1"><span id="zoomN">1×</span></div>
+  <div id="navparts" hidden><button type="button" id="prev" aria-label="Предыдущий узел"></button><button type="button" id="back">Все узлы</button><button type="button" id="next" aria-label="Следующий узел"></button></div>
+ </aside>
+ <button type="button" id="view" aria-label="Исходный ракурс" title="Исходный ракурс"></button>
+ <div id="tools" hidden>
+  <button type="button" id="home" aria-label="Исходный ракурс" title="Исходный ракурс"></button>
+  <button type="button" id="touch" aria-pressed="false">Вращать</button>
+  <span id="splitBar"><input id="split" type="range" min="0" max="100" step="1" value="0" aria-label="Развёртка"><output id="pct" for="split">0%</output></span>
+  <button type="button" id="toggle">Разобрать</button>
+ </div>
+ <noscript>Для просмотра модели включите JavaScript.</noscript>
+</main>
+<script src="./mesh-1.js"></script>
+<script src="./mesh-2.js"></script>
+<script src="./mesh-3.js"></script>
+<script src="./mesh-4.js"></script>
+<script src="./mesh-5.js"></script>
+<script src="./mesh-6.js"></script>
+<script src="./mesh-7.js"></script>
+<script>
+(async()=>{
+"use strict";
+// Nominal UR3 / CB3, millimetres, right-handed, Z up. Simulation only.
+const IK = (() => {
+  const {PI, sin, cos, acos, asin, atan2, sqrt, hypot} = Math;
+  const half = PI / 2, l2=243.65, l3=213.25, d1=151.9, d4=112.35, d5=85.35, d6=81.90, tool=94;
+  const top=30, a=[200,-165,46], b=[380,-35,46], duration=10;
+  const names=['Подход к детали','Опускание','Захват','Подъём','Перенос','Установка','Разжим','Отвод','Возврат'];
+  const times=[0,1.0,2.4,2.8,3.8,5.55,6.9,7.3,8.35,10];
+  const D=[d1,0,0,d4,d5,d6], A=[0,-l2,-l3,0,0,0], twist=[1,0,0,1,-1,0];
+  const frame0=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+  function fk(q){
+    const frames=[frame0.slice()];
+    for(let i=0;i<6;i++) {
+      const prev=frames[i], next=frame0.slice();
+      const c=cos(q[i]),s=sin(q[i]),sa=twist[i],ca=1-Math.abs(sa);
+      for(let j=0;j<3;j++){
+        const x=prev[j], y=prev[4+j], z=prev[8+j], side=c*y-s*x;
+        next[j]=c*x+s*y;
+        next[4+j]=ca*side+sa*z;
+        next[8+j]=ca*z-sa*side;
+        next[12+j]=prev[12+j]+A[i]*next[j]+D[i]*z;
+      }
+      frames.push(next);
+    }
+    return frames;
+  }
+  // Six-dimensional inverse for the camera-facing elbow-up branch.
+  // Position is the TCP in mm. X and Z are orthogonal unit tool axes in
+  // world space. Y is fixed by right handedness. Optional prev unwraps angles.
+  function solve6(tcp,axisX=[1,0,0],axisZ=[0,0,-1],prev=null) {
+    const [ex,ey,ez]=axisX,[nx,ny,nz]=axisZ;
+    if(![...tcp,...axisX,...axisZ].every(Number.isFinite) ||
+        Math.abs(hypot(ex,ey,ez)-1)>1e-6 || Math.abs(hypot(nx,ny,nz)-1)>1e-6 ||
+        Math.abs(ex*nx+ey*ny+ez*nz)>1e-6) throw new RangeError('TCP: неверные оси инструмента');
+    const x=tcp[0]-(d6+tool)*nx, y=tcp[1]-(d6+tool)*ny, z=tcp[2]-(d6+tool)*nz;
+    const r=hypot(x,y);
+    if(r<=d4) throw new RangeError('TCP: недостаточный радиус');
+    const q1=atan2(y,x)+asin(d4/r),c=cos(q1),s=sin(q1);
+    // In the shoulder plane U=(c,s,0), V=(0,0,1), W=(s,-c,0).
+    const nU=nx*c+ny*s,nW=nx*s-ny*c, eU=ex*c+ey*s,eW=ex*s-ey*c;
+    const s5=hypot(nU,nz);
+    if(s5<1e-8) throw new RangeError('TCP: сингулярность запястья');
+    const q5=atan2(s5,nW),phi=atan2(-nz,-nU);
+    const cp=-nU/s5,sp=-nz/s5;
+    const h=sqrt(r*r-d4*d4)-d5*sp, v=z-d1+d5*cp;
+    const c3=(h*h+v*v-l2*l2-l3*l3)/(2*l2*l3);
+    if(Math.abs(c3)>1+1e-10) throw new RangeError('TCP: вне рабочей зоны');
+    const q3=-acos(Math.max(-1,Math.min(1,c3)));
+    const q2=atan2(v,h)-PI-atan2(l3*sin(q3),l2+l3*cos(q3));
+    const q4=phi-q2-q3,q6=atan2(-sp*eU+cp*ez, nW*(cp*eU+sp*ez)+s5*eW);
+    return [q1,q2,q3,q4,q5,q6].map((v,i)=>{
+      const reference=prev?prev[i]:0;
+      return v+2*PI*Math.round((reference-v)/(2*PI));
+    });
+  }
+  function solve(tcp,yaw=0) {
+    return solve6(tcp,[cos(yaw),sin(yaw),0]);
+  }
+  function s(t,a,b){
+    const u=(t-a)/(b-a);
+    return u<=0 ? 0 : u>=1 ? 1 : u*u*u*(10+u*(6*u-15));
+  }
+  function pose(seconds) {
+    let t=seconds%duration;
+    if(t<0)t+=duration;
+    const stage=times.findIndex(v=>v>t)-1;
+    // Extend the return arc across 10 s to avoid stopping at a loop boundary.
+    const approach=t<2.8?t+10:t;
+    const loaded=s(t,3.8,6.1), back=s(approach,8.15,11.55);
+    const u=t<2.8?1-back:loaded-back;
+    const arc=4*back*(1-back), loft=4*loaded*(1-loaded);
+    const high=1-s(t,1.0,2.4)+s(t,2.8,4.2)-s(t,5.5,6.9)+s(t,7.3,8.7);
+    const tcp=[a[0]+u*(b[0]-a[0])+20*arc,
+               a[1]+u*(b[1]-a[1])-28*arc, a[2]+158*high+21*loft+32*arc];
+    const travel=s(t,3.22,6.18)-s(t,7.73,9.85);
+    const carrier=[a[0]+travel*(b[0]-a[0]),a[1]+travel*(b[1]-a[1]),top];
+    const item=t>=2.8 && t<6.9 ? tcp.slice() : [carrier[0],carrier[1],a[2]];
+    const grip=23-9*(s(t,2.4,2.8)-s(t,6.9,7.3));
+    // Briefly turn the held billet for inspection in free space. Tool-local
+    // +X stays with the billet, +Z points into it. Level before tray contact.
+    const tilt=s(t,3.54,4.52)-s(t,4.80,6.24);
+    const angle=tilt*PI/18, yaw=tilt*22*PI/180;
+    const c=cos(angle), u0=sin(angle), cy=cos(yaw), sy=sin(yaw);
+    // R_y(angle) R_x(-angle) R_z(yaw); column-major, no translation.
+    const rot=[c*cy-u0*u0*sy,c*sy,-u0*cy-c*u0*sy,0,
+               -c*sy-u0*u0*cy,c*cy,u0*sy-c*u0*cy,0,
+               u0*c,u0,c*c,0,0,0,0,1];
+    const q=solve6(tcp,rot.slice(0,3),[-rot[8],-rot[9],-rot[10]]);
+    return {q,grip,item,carrier,stage,tcp,rot};
+
+  }
+  const path=Array.from({length:301},(_,i)=>pose(i/30).tcp);
+  return {a,b,top,tool,duration,names,times,fk,solve,solve6,pose,path};
+})();
+
+const idmat=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function armMatrices(pose) {
+ let f=IK.fk(pose.q); f[7]=f[6].slice();
+ for(let side of [-1,1]){
+  let m=f[6].slice();for(let j=0;j<3;j++)m[12+j]+=m[j]*pose.grip*side;f.push(m)
+ }
+ f.push(idmat());
+ for(let ar of [pose.carrier,pose.item]){let m=ar===pose.item?pose.rot.slice():idmat(); m.splice(12,3,...ar);f.push(m)}
+ return f
+}
+
+const TAU=Math.PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(x,b)), mix=(a,b,t)=>a+(b-a)*t, smooth=(x)=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+const add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]), mul=(a,s)=>a.map(v=>v*s), dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), lerp=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
+function vtf(m,a,pt=1){return [0,1,2].map(i=>m[i]*a[0]+m[i+4]*a[1]+m[i+8]*a[2]+m[i+12]*pt)}
+const groups=[[0,1],[2],[3],[4],[5],[6],[7,8,9]];
+const pivots=[[0,0,98],[120,0,114],[108,0,25],[0,0,3],[0,4,4],[0,0,-18],[0,0,52]];
+const sizes=[244,360,315,144,146,84,135];
+const info=[
+ ['Основание','J1','Поворот вокруг вертикальной оси направляет руку к нужной точке рабочей зоны. Коническая опора остаётся неподвижной.','Ø 128 мм','Диаметр опоры'],
+ ['Плечо','J2','Поднимает и опускает первое длинное звено. Вместе с локтем определяет высоту и вылет инструмента.','243,65 мм','Межосевое расстояние'],
+ ['Предплечье','J3','Сгибание локтя меняет расстояние до запястья. В нижней точке предплечье помогает подвести захват к втулке сверху.','213,25 мм','Межосевое расстояние'],
+ ['Запястье 1','J4','Первый поворотный модуль запястья компенсирует движение плеча и локтя. Его поворот задаёт положение следующей оси.','112,35 мм','Смещение d₄'],
+ ['Запястье 2','J5','Наклоняет инструмент при переносе детали. Перед установкой на платформу захват снова занимает вертикальное положение.','85,35 мм','Смещение d₅'],
+ ['Фланец','J6','Поворачивает захват вокруг продольной оси инструмента. Под крепление предусмотрены четыре резьбовых отверстия M6.','Ø 63 мм','Диаметр фланца'],
+ ['Захват','TCP','Две губки сходятся симметрично. После фиксации втулка движется вместе с инструментом. Захват добавлен для демонстрации.','94 мм','От фланца до точки TCP']
+];
+// Fit the moving assembly to its full working envelope with one fixed camera.
+// Only a change of viewing angle or layout updates the envelope.
+function makeScene(meshes){
+ const pts=Array.from({length:13},()=>[]);
+ for(const m of meshes) {
+  const dst=pts[m.group],p=m.p;
+  for(let i=0;i<p.length;i+=Math.max(3,3*Math.floor(m.vc/100)))dst.push(p.slice(i,i+3));
+ }
+ const env=Array.from({length:13},(_,g)=>{
+  let set=new Set();
+  for(let j=0;j<32;j++){
+   const h=2*(j+.5)/32-1, r=Math.sqrt(1-h*h), a=j*2.399963;
+   const d=[Math.cos(a)*r,Math.sin(a)*r,h];let best=-1e9,bp;
+   for(const p of pts[g]){let l=d[0]*p[0]+d[1]*p[1]+d[2]*p[2];if(l>best){best=l;bp=p}}
+   set.add(bp);
+  }
+  return [...set].map(p=>Array.from(p));
+ });
+ const cloud=Array.from({length:41},(_,i)=>armMatrices(IK.pose(i*.25))).map(row=>row.map((m,g)=>env[g].map(p=>vtf(m,p))));
+ const points=[cloud.flatMap(row=>row.slice(0,7).flat()),cloud.flat(2)];
+ let last='',stored;
+ function setup(cam,gear,w,h){
+  const key=[cam.yaw,cam.pitch,gear,w,h].join('|');
+  if(key===last)return stored;
+  let ca=Math.cos(cam.yaw),sa=Math.sin(cam.yaw),cb=Math.cos(cam.pitch),sb=Math.sin(cam.pitch);
+  let R=[ca,sa,0],U=[-sa*sb,ca*sb,cb],D=[sa*cb,-ca*cb,sb];
+  let x0=1e5,x1=-1e5,y0=1e5,y1=-1e5;
+  for(let p of points[gear?1:0]){
+   let x=p[0]*R[0]+p[1]*R[1],y=p[0]*U[0]+p[1]*U[1]+p[2]*U[2];
+   x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1)
+  }
+  let span=Math.max((x1-x0)*h/w,(y1-y0))*1.115;
+  let target=add(add(mul(R,(x0+x1)/2),mul(U,(y0+y1)/2)),mul(D,dot(D,[130,-70,220])));
+  last=key;return stored={R,U,D,target,span};
+ }
+ function scene(pose,cam,e,gear,w,h,focus){
+  let A=armMatrices(pose);
+  const a=setup(cam,gear,w,h),R=a.R,U=a.U,D=a.D;
+  const u=smooth(e),span=a.span/cam.zoom;
+  const target=add(a.target,add(mul(R,cam.panX*span),mul(U,cam.panY*span)));
+  const view={eye:add(target,mul(D,1500)),target,span,floor:-.12};
+  function locate(p){let b=sub(p,target);return [w/2+dot(R,b)*h/span,h/2-dot(U,b)*h/span]}
+  const marks=[];
+  if(!gear)for(let k=7;k<13;k++)A[k]=null;
+  if(e>.00001){
+   const count=gear?7:6;
+   const narrow=w/h<1.38 || w/count<90;
+   const rows=narrow?(w<520&&w/h<1.05?3:2):1;
+   let each=Math.ceil(count/rows), rowH=h/rows;
+   if(e>=.23)A[10]=A[11]=A[12]=null;
+   else if(gear)for(let g=10;g<=12;g++){
+    const m=A[g],f=1-smooth(e/.23),c=g===10?[290,-100,0]:[0,0,0],base=vtf(m,c);
+    for(let i=0;i<12;i++)m[i]*=f;
+    m.splice(12,3,...sub(base,vtf(m,c,0)));
+   }
+   // In the horizontal arrangement distribute by projected widths first.
+   // Keep the shoulder clear of the base even in a deeply folded pose.
+   const spacing=[];
+   let breadth=1,force=0;
+   if(rows===1&&focus<0){
+    force=smooth(e/.425)*(1-smooth((e-.67)/.33));
+    const k=a.span/h,dia=Math.min(.87*w/each,.70*rowH),available=w*k;
+    for(let b=0;b<count;b++){
+     let ref=vtf(A[groups[b][0]],pivots[b]),lo=1e6,hi=-1e6;
+     const c=Math.cos(b===5?-1.35*u:0),s=Math.sin(b===5?-1.35*u:0);
+     for(const g of groups[b])for(const p of env[g]){
+      let v=sub(vtf(A[g],p),ref);const dx=R[0]*v[0]+R[1]*(v[1]*c-v[2]*s);
+      lo=Math.min(lo,dx);hi=Math.max(hi,dx)
+     }
+     let size=mix(1,dia*k/sizes[b],u);spacing.push({left:lo*size,w:(hi-lo)*size});
+    }
+    const sum=spacing.reduce((s,j)=>s+j.w,0);
+    breadth=Math.min(1,.83*available/sum);
+    const gap=Math.min(available*.052,(available*.945-sum*breadth)/(count-1));
+    let cursor=-(sum*breadth+gap*(count-1))/2;
+    for(const part of spacing){
+     part.x=cursor-part.left*breadth;
+     cursor+=part.w*breadth+gap
+    }
+   }
+   for(let b=0;b<count;b++){
+    let gr=groups[b];
+    if(focus>=0 && focus!==b){for(let g of gr)A[g]=null;continue;}
+    const current=vtf(A[gr[0]],pivots[b]);
+    const line=Math.floor(b/each),cols=Math.min(each,count-line*each),xx=(b-line*each+(each-cols)/2+.5)/each*w;
+    const yy=(line+.5)*rowH-Math.min(23,.13*rowH);
+    const dia=Math.min(.87*w/each,.70*rowH);
+    const goal=focus>=0?target:add(target,add(mul(R,(xx-w/2)*a.span/h),mul(U,(h/2-yy)*a.span/h)));
+    const factor=(focus>=0?Math.min(.86*w,.81*h):dia)*a.span/h/sizes[b];
+    // For the opened flange, tip its face towards the viewer.
+    const extra=b===5?-1.35:0;
+    const c=Math.cos(extra*u),s=Math.sin(extra*u);
+    const roll=v=>[v[0],v[1]*c-v[2]*s,v[1]*s+v[2]*c];
+    let center=lerp(current,goal,u);
+    if(focus<0)center[2]+=Math.sin(Math.PI*u)*(.4-b/11)*140;
+    if(force)center=add(center,mul(R,(spacing[b].x-dot(R,sub(center,target)))*force));
+    for(let g of gr){
+     if(!A[g])continue;
+     let m=A[g],ss=mix(1,factor,u)*mix(1,breadth,force);
+     let loc=sub(m.slice(12,15),current);
+     for(let i=0;i<12;i+=4)m.splice(i,3,...mul(roll(m.slice(i,i+3)),ss));
+     m.splice(12,3,...add(center,mul(roll(loc),ss)))
+    }
+    const [x,y]=locate(center);
+    marks.push({g:b,x,y,diameter:dia*cam.zoom,tagY:Math.min(h-22,y+dia*.54*cam.zoom+13)});
+   }
+   view.floor=mix(-.12,-2600,u);
+  }
+  return {A,view,marks,locate};
+ }
+ return scene;
+}
+
+function readMesh(b,meta) {
+ return meta.map(m=>({...m,p:new Float32Array(b,m.offset,m.vc*3),n:new Float32Array(b,m.offset+m.vc*12,m.vc*3),idx:new Uint16Array(b,m.offset+m.vc*24,m.ic)}))
+}
+
+/* UR3 offline viewer. Z-up orthographic stage, programmable softbox lighting
+   and separate object/contact shadow passes. All lengths are in millimetres. */
+function createRender(canvas,meshes) {
+  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true,depth:true,stencil:false,powerPreference:'high-performance'});
+  if(!gl)return null;
+  const norm=a=>{let s=Math.hypot(...a)||1;return a.map(x=>x/s)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const program=(vs,fs)=>{
+    const p=gl.createProgram();
+    for(let i=0;i<2;i++){
+      const s=gl.createShader(i?gl.FRAGMENT_SHADER:gl.VERTEX_SHADER);
+      gl.shaderSource(s,'#version 300 es\nprecision highp float;\n'+[vs,fs][i]);
+      gl.compileShader(s);
+      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p,s);gl.deleteShader(s);
+    }
+    gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+    gl.useProgram(p);
+    const u={prog:p};
+    for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){
+      const {name}=gl.getActiveUniform(p,i);u[name]=gl.getUniformLocation(p,name);
+    }
+    return u;
+  };
+  const transform=`
+    layout(location=0) in vec3 position;
+    uniform mat4 model; uniform vec3 centre; uniform float floorZ;
+    uniform float span;
+  `;
+  const caster=program(transform+`
+    uniform vec2 tilt;
+    out float height;
+    void main(){
+      vec3 p=(model*vec4(position,1.)).xyz;
+      height=p.z-floorZ;
+      gl_Position=vec4((p.xy-centre.xy+height*tilt)*(2./span),-(p.z-centre.z)*(2./span),1.);
+    }`,`
+    in float height;
+    out vec4 colour;
+    void main(){
+      // Max-blended distance bands retain the silhouette at each scale.
+      colour=vec4(exp(-max(height,0.)*vec3(.084,.018,.0048)),1.);
+    }`);
+  const ortho=`
+    uniform mat3 frame; uniform vec3 target, projection;
+    vec4 projectPoint(vec3 p){
+      vec3 pos=(p-target)*frame;
+      return vec4(pos*projection,1.);
+    }
+  `;
+  const ground=program(ortho+`
+    uniform vec3 centre; uniform float span, floorZ;
+    out vec2 uv;
+    void main(){
+      uv=vec2(gl_VertexID&1,gl_VertexID>>1);
+      gl_Position=projectPoint(vec3((uv-.5)*span+centre.xy,floorZ));
+    }`,`
+    uniform sampler2D bands;uniform float lod, strength;
+    in vec2 uv;out vec4 colour;
+    vec4 blurred(float level){
+      float l=max(level,0.);
+      vec2 d=exp2(l)*vec2(.17,.61)/float(textureSize(bands,0).x);
+      vec2 e=vec2(-d.y,d.x);
+      return .25*(textureLod(bands,uv+d,l)+textureLod(bands,uv-d,l)+textureLod(bands,uv+e,l)+textureLod(bands,uv-e,l));
+    }
+    void main(){
+      float a=blurred(lod+1.50).r*.34+blurred(lod+3.45).g*.265+
+              blurred(lod+4.90).b*.255+blurred(lod+5.88).a*.130;
+      vec2 edge=min(uv,1.-uv);
+      a*=strength*smoothstep(.002,.09,min(edge.x,edge.y));
+      colour=vec4(vec3(.095,.135,.18)*a,a);
+    }`);
+  const studio=program(transform+ortho+`
+    layout(location=1) in vec3 normal;
+    out vec3 world, nrm;
+    void main(){
+      world=(model*vec4(position,1.)).xyz;
+      nrm=mat3(model)*normal;
+      gl_Position=projectPoint(world);
+    }`,`
+    in vec3 world, nrm;
+    uniform mat3 frame;
+    uniform vec3 centre,base,light;
+    uniform vec2 tilt;
+    uniform float span, floorZ, roughness, metalness, tint;
+    uniform highp sampler2DShadow shadow;
+    uniform highp sampler2D depths;
+    out vec4 colour;
+    // Width of the penumbra varies with receiver-blocker separation.
+    float softShadow(float nl){
+      vec3 s=vec3((world.xy-centre.xy+(world.z-floorZ)*tilt),centre.z-world.z)/span+.5;
+      float texel=1./float(textureSize(depths,0).x);
+      float bias=max(1.4,1.86*(1.0-nl)/max(.21,nl))*texel;
+      s.z-=bias;
+      float gap=s.z-texture(depths,s.xy).r;
+      float radius=clamp(0.089*gap,1.08*texel,9.5/span);
+      float v=.0;
+      const vec2 taps[10]=vec2[](vec2(.055,-.133),vec2(-.413,.022),vec2(.26,.41),vec2(.322,-.52),vec2(-.51,-.445),vec2(-.26,.68),vec2(.784,.126),vec2(-.767,.4),vec2(-.149,-.913),vec2(.56,.766));
+      for(int i=0;i<10;i++)v+=texture(shadow,vec3(s.xy+taps[i]*radius,s.z));
+      return v*.1;
+    }
+    float panel(vec3 r,vec3 axis,vec3 tangent,vec2 limits,float blur){
+      vec2 p=abs(vec2(dot(r,tangent),dot(r,cross(axis,tangent))))-limits*max(dot(r,axis),.0);
+      vec2 u=1.-smoothstep(vec2(-blur),vec2(blur),p);
+      return u.x*u.y*smoothstep(.00,.38,dot(r,axis));
+    }
+    vec3 studioLight(vec3 r,float z,float rough){
+      float blur=.065+rough*.13+rough*rough*1.52;
+      // Light tent: warm floor, dark horizon, luminous ceiling and stripboxes.
+      vec3 env=mix(vec3(.146,.179,.217),vec3(.86,.91,.995),smoothstep(-.19,.88,z));
+      env+=vec3(.57,.565,.55)*(1.-smoothstep(-.60,-.03,z));
+      env+=vec3(1.,.992,.98)*(1.47-.91*rough)*
+          panel(r,vec3(-.6,.48,.64),vec3(.8,.36,.48),vec2(.44,.84),blur);
+      env+=vec3(.87,.94,1.)*(1.53-rough)*
+          panel(r,vec3(.8,0.,.6),vec3(.6,0.,-.8),vec2(.18,1.3),blur);
+      env+=vec3(.92,.97,1.)*(1.56-.55*rough)*
+          panel(r,vec3(.0,.8,-.6),vec3(1.,0.,0.),vec2(2.2,.36),blur);
+      env+=vec3(.72,.79,.87)*panel(r,vec3(-.8,0.,-.6),vec3(-.6,0.,.8),vec2(.28,1.6),blur);
+      // Broad frontal bounce gives brushed tubes a continuous satin sheen.
+      float bounce=max(.0,dot(r,vec3(-.25,.04,.9674)));
+      env+=vec3(.48,.475,.47)*pow(bounce,5.5);
+      return mix(env,vec3(.65,.705,.78),rough*rough*.82);
+    }
+    void main(){
+      vec3 v=frame[2],n=normalize(nrm);
+      if(dot(n,v)<0.)n=-n;
+      float nv=max(dot(n,v),.001), nl=max(dot(n,light),.0);
+      float vis=softShadow(nl);
+      float h=max(.0,world.z-floorZ);
+      float contact=1.-.39*exp(-h*.064);
+      float hemi=n.z*.5+.5;
+      float fill=max(.0,dot(n,frame*vec3(.67,.16,.722)));
+      float back=max(.0,dot(n,frame*vec3(.36,.79,-.49)));
+      vec3 illum=vec3(.314,.333,.352)+vec3(.26,.28,.31)*hemi;
+      illum+=vec3(.60,.58,.555)*nl*vis+vec3(.23,.24,.25)*fill+vec3(.38,.41,.45)*back;
+      float metal=metalness,rough=max(.10,roughness);
+      vec3 albedo=mix(base,vec3(.11,.48,.91),tint*.18);
+      vec3 f0=mix(vec3(.032),albedo,metal);
+      float fresnel=pow(1.-nv,5.);
+      vec3 F=f0+(vec3(1.)-f0)*fresnel*(1.-rough*.77);
+      vec3 R=reflect(-v,n);
+      vec3 spec=studioLight(R*frame,R.z,rough)*F*(1.-rough*.25);
+      vec3 c=albedo*(1.-metal)*illum+spec;
+      c*=contact*mix(.68,1.,vis);
+      // Smooth roll-off preserves the edges of white studio reflections.
+      vec3 d=max(c-.69,vec3(0));
+      c=min(c,vec3(.69))+.31*d/(.31+d);
+      c=pow(max(c,vec3(0)),vec3(.45454545));
+      float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
+      c+=grain*(.003+.007*metal);
+      colour=vec4(c,1.);
+    }`);
+  const surface=gl.createFramebuffer(),depthbuf=gl.createFramebuffer();
+  const floorSize=512,depthSize=1536;
+  function tex(fbo,size,format,attachment){
+    const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texStorage2D(gl.TEXTURE_2D,format===gl.RGBA8?Math.log2(size)+1:1,format,size,size);
+    for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,format===gl.RGBA8?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,attachment,gl.TEXTURE_2D,t,0);
+    return t;
+  }
+  const ao=tex(surface,floorSize,gl.RGBA8,gl.COLOR_ATTACHMENT0);
+  const shadow=tex(depthbuf,depthSize,gl.DEPTH_COMPONENT24,gl.DEPTH_ATTACHMENT);
+  gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL);
+  const readDepth=gl.createSampler();
+  gl.samplerParameteri(readDepth,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.samplerParameteri(readDepth,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.samplerParameteri(readDepth,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.samplerParameteri(readDepth,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  function buf(arr,target=gl.ARRAY_BUFFER){
+    const b=gl.createBuffer();gl.bindBuffer(target,b);gl.bufferData(target,arr,gl.STATIC_DRAW);
+  }
+  const bounds=[];
+  const entries=meshes.map(m=>{
+    const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+    for(const [j,attr] of [m.p,m.n].entries()){
+      buf(attr);gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,3,gl.FLOAT,false,0,0);
+    }
+    buf(m.idx,gl.ELEMENT_ARRAY_BUFFER);
+    const b=bounds[m.group]??(bounds[m.group]=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]);
+    for(let i=0;i<m.p.length;i+=3)for(let k=0;k<3;k++){
+      const x=m.p[i+k];b[k]=Math.min(b[k],x);b[k+3]=Math.max(b[k+3],x);
+    }
+    return {vao,count:m.idx.length,indexType:m.idx.BYTES_PER_ELEMENT===4?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,group:m.group,metal:m.metal??0,rough:m.rough??.4,base:Array.from(m.color,v=>Math.pow(Math.max(.0,v),2.2)).slice(0,3)};
+  });
+  gl.bindVertexArray(null);gl.clearColor(0,0,0,0);gl.clearDepth(1);
+  let previous=null;
+  function draw(matrices,view,selection=-1){
+    const {eye,target,span}=view,floorZ=view.floor??0,W=canvas.width,H=canvas.height;
+    if(!W||!H||gl.isContextLost())return;
+    const v=norm(eye.map((x,i)=>x-target[i]));
+    const right=Math.hypot(v[0],v[1])<1e-6?[1,0,0]:norm(cross([0,0,1],v));
+    const top=cross(v,right),frame=[...right,...top,...v],proj=[2*H/(W*span),2/span,-1/4800];
+    const tilt=[.46,.39],light=norm([-tilt[0],-tilt[1],1]);
+    let x0=1e6,y0=1e6,z0=1e6,x1=-1e6,y1=-1e6,z1=-1e6;
+    for(let i=0;i<bounds.length;i++){
+      const b=bounds[i],m=matrices[i];if(!b||!m)continue;
+      for(let j=0;j<8;j++){
+        const a=b[j&1?3:0],d=b[j&2?4:1],e=b[j&4?5:2];
+        const x=m[0]*a+m[4]*d+m[8]*e+m[12],y=m[1]*a+m[5]*d+m[9]*e+m[13],z=m[2]*a+m[6]*d+m[10]*e+m[14];
+        x0=Math.min(x0,x,x+(z-floorZ)*tilt[0]);y0=Math.min(y0,y,y+(z-floorZ)*tilt[1]);z0=Math.min(z0,z);
+        x1=Math.max(x1,x,x+(z-floorZ)*tilt[0]);y1=Math.max(y1,y,y+(z-floorZ)*tilt[1]);z1=Math.max(z1,z);
+      }
+    }
+    const size=Math.max(1024,Math.ceil(Math.max(x1-x0,y1-y0,z1-z0)/64)*64+384);
+    const centre=[Math.round((x0+x1)/32)*16,Math.round((y0+y1)/32)*16,(z0+z1)/2];
+    function set(u){
+      gl.useProgram(u.prog);gl.uniform3fv(u.centre,centre);gl.uniform1f(u.span,size);gl.uniform1f(u.floorZ,floorZ);
+      if(u!==caster){gl.uniform3fv(u.target,target);gl.uniformMatrix3fv(u.frame,false,frame);gl.uniform3fv(u.projection,proj);}
+    }
+    function objects(u){
+      for(const m of entries){
+        const T=matrices[m.group];if(!T)continue;
+        gl.uniformMatrix4fv(u.model,false,T);
+        if(u===studio){
+          gl.uniform3fv(u.base,m.base);gl.uniform1f(u.metalness,m.metal);gl.uniform1f(u.roughness,m.rough);
+          gl.uniform1f(u.tint,selection===m.group?1:0);
+        }
+        gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.count,m.indexType,0);
+      }
+      gl.bindVertexArray(null);
+    }
+    // Keep shadow maps across orbit, zoom and tap frames if the pose did not change.
+    const stamp=[floorZ];for(const m of matrices)if(m)stamp.push(...m);else stamp.push(null);
+    if(!previous||stamp.length!==previous.length||stamp.some((n,k)=>n!==previous[k])){
+      previous=stamp;
+      set(caster);
+      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,surface);gl.viewport(0,0,floorSize,floorSize);
+      gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendEquation(gl.MAX);
+      gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(caster.tilt,.18,.135);objects(caster);
+      gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.blendEquation(gl.FUNC_ADD);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,depthbuf);gl.viewport(0,0,depthSize,depthSize);
+      gl.bindTexture(gl.TEXTURE_2D,ao);gl.generateMipmap(gl.TEXTURE_2D);
+      gl.clear(gl.DEPTH_BUFFER_BIT);gl.uniform2fv(caster.tilt,tilt);objects(caster);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    }
+    gl.viewport(0,0,W,H);gl.enable(gl.DEPTH_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    set(studio);gl.uniform3fv(studio.light,light);gl.uniform2fv(studio.tilt,tilt);
+    gl.uniform1i(studio.shadow,1);gl.uniform1i(studio.depths,2);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,shadow);
+    gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,shadow);gl.bindSampler(2,readDepth);
+    objects(studio);
+    if(v[2]>0){
+      set(ground);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,ao);gl.uniform1i(ground.bands,0);
+      gl.uniform1f(ground.strength,Math.min(1,v[2]*4.5));
+      gl.uniform1f(ground.lod,Math.log2(floorSize/size));
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    }
+  }
+  return {draw,gl};
+}
+
+/*
+ * Offline orthographic CPU renderer. Mesh vertices remain in their native
+ * coordinate systems. Transform stacks are identical to the WebGL path.
+ */
+function createSoft(canvas,meshes){
+  const ctx=canvas.getContext('2d',{alpha:true});
+  if(!ctx)return null;
+  const max=Math.max,min=Math.min,sqrt=Math.sqrt,ceil=Math.ceil;
+  const capCache=new Map(),lobeCache=new Map();
+  function smooth(a,b,t){const x=max(0,min(1,(t-a)/(b-a)));return x*x*(3-2*x)}
+  // A virtual photo studio, sampled by the unit surface normal. The same
+  // broad reflectors illuminate both diffuse paint and polished metal.
+  function lobes(r){
+    const c=r*12+.5|0;if(lobeCache.has(c))return lobeCache.get(c);
+    r=c/12;
+    const table=new Float32Array(65536*4),spread=.079+.82*r*r;
+    for(let i=0,k=0;i<65536;i++,k+=4){
+      let x=((i&255)-127.5)/127.5,y=(127.5-(i>>8))/127.5;
+      const d=x*x+y*y,z=sqrt(max(0,1-d));
+      if(d>1){let f=1/sqrt(d);x*=f;y*=f}
+      const u=2*x*z,v=2*y*z,w=2*z*z-1;
+      const key=max(0,-.55*x+.68*y+.485*z),bounce=max(0,.84*x+.45*y+.3*z);
+      const paint=.315+.11*y+.615*key+.23*bounce+.123*z;
+      // Softboxes and black flags in reflection space.
+      const ceiling=smooth(.68-spread,.92+spread*.3,v*.89+w*.43-.14*u);
+      const left=smooth(.13,.4,w*.61-u*.79)*
+                 (1-smooth(.20-spread*1.22,.20+spread*1.6,Math.abs(.62*u+.775*w+.125*v)))*
+                 smooth(-.89,-.48,v);
+      const right=smooth(.32,.54,u*.92+w*.38)*
+                  (1-smooth(.14-spread*.82,.14+spread*1.4,Math.abs(.32*u-.945*w+.04*v)));
+      const strip=smooth(.56,.84,u*.54-v*.28-w*.79);
+      const horizon=smooth(-.02-spread*1.2,.23+spread*1.48,v+.125*u);
+      const low=smooth(.38-spread,.62+spread,-v-.055*u);
+      const env=.19+.56*horizon+.41*low+1.11*ceiling+.95*left+.77*right+.69*strip+.105*key+.06*(.5-.5*w);
+      const metal=(.955-.51*r*r)*env+(.045+.51*r*r)*paint;
+      const rim=(1-z)*(1-z)*(1-z)*(1-z);
+      const spec=(.04+.095*(1-r)*(1-r))*(.84*left+.78*ceiling+.8*right+.56*strip);
+      table[k]=paint;table[k+1]=metal;
+      table[k+2]=spec+.085*rim;table[k+3]=rim;
+    }
+    lobeCache.set(c,table);return table;
+  }
+  function material(m){
+    const spec=m.metal,base=m.color;
+    const key=[base[0],base[1],base[2],spec,m.rough].map(a=>Math.round(255*a)).join('_');
+    if(capCache.has(key))return capCache.get(key);
+    const table=lobes(m.rough),out=new Uint32Array(65536);
+    const red=base[0]*base[0],green=base[1]*base[1],blue=base[2]*base[2];
+    function channel(lum){
+      // Soft white roll-off protects detail on the bright edges of the arm.
+      if(lum>.76)lum=1-.24/(1+(lum-.76)*4.16667);
+      return min(255,255*sqrt(max(0,lum))+.5)|0;
+    }
+    for(let i=0,j=0;i<65536;i++,j+=4){
+      let lit=table[j]+spec*(table[j+1]-table[j]);
+      const glint=table[j+2]*(1-spec*.31)+table[j+3]*spec*.11;
+      out[i]=0xff000000|channel(red*lit*.989+.965*glint)|
+        channel(green*lit+glint)<<8|channel(blue*lit*1.013+1.04*glint)<<16;
+    }
+    capCache.set(key,out);return out;
+  }
+  const models=meshes.map(m=>({data:m,map:material(m)}));
+  lobeCache.clear();
+  let W=0,H=0,K=0,L=0,pixel,rgba,depth,normal,crisp,soft,blurTemp;
+  const vertices=new Float32Array(2*meshes.reduce((v,m)=>max(v,m.p.length),3));
+  function resize(w,h){
+    W=w;H=h;K=(w+3)>>2;L=(h+3)>>2;
+    pixel=ctx.createImageData(w,h);rgba=new Uint32Array(pixel.data.buffer);
+    depth=new Float32Array(w*h);normal=new Uint16Array(w*h);
+    crisp=new Float32Array(K*L);soft=new Float32Array(K*L);
+    blurTemp=new Float32Array(K*L);
+  }
+  let xlo,ylo,xhi,yhi;
+  // Screen coordinates refer to pixel centers. Scanline intersections use
+  // a half-open interval so adjoining triangles share exactly one edge.
+  function raster(v,ix,mat,selected){
+    for(let i=0;i<ix.length;i+=3){
+      let a=ix[i]*6,b=ix[i+1]*6,c=ix[i+2]*6;
+      let ax=v[a],ay=v[a+1],bx=v[b],by=v[b+1],cx=v[c],cy=v[c+1];
+      let det=(bx-ax)*(cy-ay)-(cx-ax)*(by-ay);
+      if(det>=-1e-8||max(ax,bx,cx)<0||min(ax,bx,cx)>=W)continue;
+      if(ay>by){let t=a;a=b;b=t;t=ax;ax=bx;bx=t;t=ay;ay=by;by=t;det=-det}
+      if(by>cy){let t=b;b=c;c=t;t=bx;bx=cx;cx=t;t=by;by=cy;cy=t;det=-det}
+      if(ay>by){let t=a;a=b;b=t;t=ax;ax=bx;bx=t;t=ay;ay=by;by=t;det=-det}
+      let sy=max(0,ceil(ay)),ey=min(H,ceil(cy));
+      if(ey<=sy)continue;
+      const ab=by-ay,ac=cy-ay,bc=cy-by;
+      const dxac=(cx-ax)/ac,dxab=ab>0?(bx-ax)/ab:0,dxbc=bc>0?(cx-bx)/bc:0;
+      const az=v[a+2],anx=v[a+3],any=v[a+4],anz=v[a+5];
+      const dz=v[c+2]-az,dnx=v[c+3]-anx,dny=v[c+4]-any,dnz=v[c+5]-anz;
+      const inv=1/det;
+      const zx=((v[b+2]-az)*ac-dz*ab)*inv,
+        nxx=((v[b+3]-anx)*ac-dnx*ab)*inv,
+        nyx=((v[b+4]-any)*ac-dny*ab)*inv,
+        nzx=((v[b+5]-anz)*ac-dnz*ab)*inv;
+      for(let y=sy;y<ey;y++){
+        const da=y-ay;
+        const x= ax+da*dxac,other= y<by?ax+da*dxab:bx+(y-by)*dxbc;
+        const first=max(0,ceil(min(x,other))),last=min(W,ceil(max(x,other)));
+        if(first>=last)continue;
+        xlo=min(xlo,first);xhi=max(xhi,last);ylo=min(ylo,y);yhi=max(yhi,y+1);
+        const t=da/ac,hx=first-x;
+        let z=az+t*dz+hx*zx,nx=anx+t*dnx+hx*nxx,ny=any+t*dny+hx*nyx,nz=anz+t*dnz+hx*nzx;
+        const end=y*W+last;
+        for(let k=y*W+first;k<end;k++,z+=zx,nx+=nxx,ny+=nyx,nz+=nzx){
+          if(z<=depth[k])continue;
+          depth[k]=z;
+          const norm=127.49/sqrt(nx*nx+ny*ny+nz*nz+1e-20);
+          const s=((128+norm*nx)|0)|((128+norm*ny)|0)<<8;
+          normal[k]=s;
+          const rgb=mat[s];
+          if(selected){
+            rgba[k]=0xff000000|(((rgb&255)*.89+9)|0)|
+              ((((rgb>>8)&255)*.89+20)|0)<<8|((((rgb>>16)&255)*.89+27)|0)<<16;
+          }else rgba[k]=rgb;
+        }
+      }
+    }
+  }
+  function drawMesh(m,model,mat,selected,cam){
+    const {s,cx,cy,cz,rx,ry,ux,uy,uz,vx,vy,vz}=cam;
+    const sx=(m[12]-cx)*s,sy=(m[13]-cy)*s,sz=(m[14]-cz)*s;
+    const px=(W-1)*.5+rx*sx+ry*sy,py=(H-1)*.5-ux*sx-uy*sy-uz*sz,pz=vx*sx+vy*sy+vz*sz;
+    const a=rx*m[0]+ry*m[1],b=rx*m[4]+ry*m[5],c=rx*m[8]+ry*m[9],
+          d=-ux*m[0]-uy*m[1]-uz*m[2],e=-ux*m[4]-uy*m[5]-uz*m[6],f=-ux*m[8]-uy*m[9]-uz*m[10],
+          g=vx*m[0]+vy*m[1]+vz*m[2],h=vx*m[4]+vy*m[5]+vz*m[6],j=vx*m[8]+vy*m[9]+vz*m[10];
+    const v=vertices,p=model.p,n=model.n;
+    for(let i=0,k=0;i<p.length;i+=3,k+=6){
+      const x=p[i],y=p[i+1],z=p[i+2],nx=n[i],ny=n[i+1],nz=n[i+2];
+      v[k]=px+s*(a*x+b*y+c*z);
+      v[k+1]=py+s*(d*x+e*y+f*z);
+      v[k+2]=pz+s*(g*x+h*y+j*z);
+      v[k+3]=a*nx+b*ny+c*nz;
+      v[k+4]=d*nx+e*ny+f*nz;
+      v[k+5]=g*nx+h*ny+j*nz;
+    }
+    raster(v,model.idx,mat,selected);
+  }
+  function blur(img,r){
+    r=min(r,K-1,L-1);if(r<1)return;
+    const inv=1/(2*r+1),tmp=blurTemp;
+    for(let i=0;i<K*L;i+=K){
+      let sum=0;
+      for(let x=0;x<r;x++)sum+=img[i+x];
+      for(let x=0;x<K;x++){
+        if(x+r<K)sum+=img[i+x+r];
+        if(x>r)sum-=img[i+x-r-1];
+        tmp[i+x]=sum*inv;
+      }
+    }
+    for(let i=0;i<K;i++){
+      let sum=0;
+      for(let y=0;y<r;y++)sum+=tmp[i+y*K];
+      for(let y=0;y<L;y++){
+        if(y+r<L)sum+=tmp[i+(y+r)*K];
+        if(y>r)sum-=tmp[i+(y-r-1)*K];
+        img[i+y*K]=sum*inv;
+      }
+    }
+  }
+  function ground(cam,floor){
+    const {vz,uz,cz,s}=cam;
+    if(vz<=.015||!Number.isFinite(floor))return;
+    crisp.fill(0);soft.fill(0);
+    const mid=(H-1)*.5,base=(cz-floor)*s;
+    const near=1/max(s*28,8),far=1/max(s*230,50);
+    let ymin=L,ymax=0,xmin=K,xmax=0;
+    // Back-project the depth buffer to the supporting plane. Two penumbra
+    // radii simulate diffuse room illumination plus grounded contact.
+    for(let y=ylo;y<yhi;y+=2){
+      const hy=base+(mid-y)*uz;
+      for(let x=xlo,k=y*W+xlo;x<xhi;x+=2,k+=2){
+        if(depth[k]<-1e8)continue;
+        const a=max(0,hy+depth[k]*vz);
+        let x1=x>>2,y1=(y+a*uz)>>2;
+        if(y1<L&&a*near<1){
+          const o=y1*K+x1;crisp[o]=max(crisp[o],1-a*near);
+          ymin=min(ymin,y1);ymax=max(ymax,y1);xmin=min(xmin,x1);xmax=max(xmax,x1);
+        }
+        x1=(x+.12*a)>>2;y1=(y+a*uz*.92)>>2;
+        if(y1<L&&x1<K&&a*far<1){
+          const o=y1*K+x1;soft[o]=max(soft[o],1-a*far);
+          ymin=min(ymin,y1);ymax=max(ymax,y1);xmin=min(xmin,x1);xmax=max(xmax,x1);
+        }
+      }
+    }
+    if(ymin>ymax)return;
+    const tight=max(1,min(11,Math.round(s*.95))),wide=max(2,min(22,Math.round(s*4.25)));
+    blur(crisp,tight);blur(crisp,tight);blur(soft,wide);blur(soft,wide);blur(soft,wide);
+    const fade=smooth(.02,.24,vz);
+    for(let i=0;i<K*L;i++)crisp[i]=min(170,fade*(crisp[i]*89+soft[i]*63));
+    let pad=wide*3+2;
+    const left=max(0,xmin-pad)*4,right=min(W,(xmax+pad)*4),bottom=min(H,(ymax+pad)*4);
+    for(let y=max(0,ymin-pad)*4;y<bottom;y++){
+      const v=max(0,y*.25-.375),a=v|0,k0=a*K,k1=min(a+1,L-1)*K,f=v-a;
+      for(let x=left,k=y*W+left;x<right;x++,k++){
+        if(rgba[k])continue;
+        const u=max(0,x*.25-.375),b=u|0,c=min(b+1,K-1),g=u-b;
+        const alpha=((1-f)*((1-g)*crisp[k0+b]+g*crisp[k0+c])+f*((1-g)*crisp[k1+b]+g*crisp[k1+c])+.5)|0;
+        if(alpha>0)rgba[k]=alpha<<24|0x00463326;
+      }
+    }
+  }
+  function vis(n,z,z1,dd,rr,nz){
+    const t=z1-z,d=dd+t*t,w=1-d*rr;
+    const c=n+nz*t;
+    return w>0&&c>0?c*c*w*w/d:0;
+  }
+  function occlusion(s){
+    // Local ambient visibility from eight tangent-plane depth tests.
+    const a=min(9,max(2,Math.round(3.2*s))),b=min(25,max(4,Math.round(8*s)));
+    const fromX=max(b,xlo),toX=min(W-b,xhi),fromY=max(b,ylo),toY=min(H-b,yhi);
+    const v=a*W,ne=b*(W-1),nw=b*(W+1);
+    const dd=a*a,dd2=b*b*2;
+    const r2=1/(b*b*15);
+    for(let y=fromY;y<toY;y++){
+      for(let k=y*W+fromX,end=y*W+toX;k<end;k++){
+        const z=depth[k];if(z<-1e8)continue;
+        const uv=normal[k],nx=((uv&255)-127.5)/127.5,ny=((uv>>8)-127.5)/127.5,
+              nz=sqrt(max(0,1-nx*nx-ny*ny));
+        const x=nx*a,y0=ny*a,p=(nx+ny)*b,q=(ny-nx)*b;
+        let f=vis(-x,z,depth[k-a],dd,r2,nz)+vis(x,z,depth[k+a],dd,r2,nz)
+             +vis(-y0,z,depth[k-v],dd,r2,nz)+vis(y0,z,depth[k+v],dd,r2,nz)
+             +vis(-p,z,depth[k-nw],dd2,r2,nz)+vis(p,z,depth[k+nw],dd2,r2,nz)
+             +vis(-q,z,depth[k-ne],dd2,r2,nz)+vis(q,z,depth[k+ne],dd2,r2,nz);
+        if(f>.006){
+          f=1-min(.325,f*.118);
+          const c=rgba[k];
+          rgba[k]=0xff000000|(((c&255)*f+.5)|0)|((((c>>8)&255)*f+.5)|0)<<8|((((c>>16)&255)*f+.5)|0)<<16;
+        }
+      }
+    }
+  }
+  function draw(matrices,view,selection){
+    if(canvas.width<1||canvas.height<1)return;
+    if(W!==canvas.width||H!==canvas.height)resize(canvas.width,canvas.height);
+    rgba.fill(0);depth.fill(-1e10);xlo=W;xhi=0;ylo=H;yhi=0;
+    const [cx,cy,cz]=view.target,[ex,ey,ez]=view.eye;
+    const len=Math.hypot(ex-cx,ey-cy,ez-cz)||1,vx=(ex-cx)/len,vy=(ey-cy)/len,vz=(ez-cz)/len;
+    const uz=Math.hypot(vx,vy),rx=uz?-vy/uz:1,ry=uz?vx/uz:0;
+    const cam={s:H/view.span,cx,cy,cz,rx,ry,ux:-vz*ry,uy:vz*rx,uz,vx,vy,vz};
+    for(let i=0;i<models.length;i++){
+      const m=models[i],id=m.data.group,tr=matrices[id];
+      if(tr)drawMesh(tr,m.data,m.map,id===selection,cam);
+    }
+    if(xlo<xhi){
+      occlusion(cam.s);
+      ground(cam,view.floor);
+    }
+    ctx.putImageData(pixel,0,0);
+  }
+  return {draw};
+}
+
+const compressed = Uint8Array.from(atob(globalThis.ur3MeshChunks.join('')), c => c.charCodeAt(0));
+delete globalThis.ur3MeshChunks;
+const meshBuffer = await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+const meshes=readMesh(meshBuffer,[{"group":0,"mat":"Seal","color":[0.08235294117647059,0.10980392156862745,0.13725490196078433],"metal":0.08,"rough":0.57,"offset":0,"vc":1152,"ic":5184,"lo":[-63.4,-63.4,0.0],"hi":[63.4,63.4,89.5]},{"group":0,"mat":"Aluminium","color":[0.7647058823529411,0.803921568627451,0.8235294117647058],"metal":0.78,"rough":0.3,"offset":38016,"vc":1280,"ic":5760,"lo":[-64.0,-64.0,1.8],"hi":[64.0,64.0,84.0]},{"group":0,"mat":"Turned steel","color":[0.5137254901960784,0.5686274509803921,0.6078431372549019],"metal":0.86,"rough":0.24,"offset":80256,"vc":560,"ic":1224,"lo":[-64.04,-64.04,4.7],"hi":[64.04,64.04,58.65]},{"group":0,"mat":"Black","color":[0.03137254901960784,0.050980392156862744,0.0784313725490196],"metal":0.18,"rough":0.39,"offset":96144,"vc":512,"ic":2088,"lo":[-46.300000000000004,-46.300000000000004,24.1],"hi":[46.300000000000004,46.300000000000004,87.26]},{"group":0,"mat":"Steel","color":[0.2784313725490196,0.3215686274509804,0.3686274509803922],"metal":0.86,"rough":0.31,"offset":112608,"vc":256,"ic":936,"lo":[-45.25040947961554,-45.25040947961554,15.5],"hi":[45.250409479615534,67.0,55.6]},{"group":1,"mat":"Joint","color":[0.2196078431372549,0.27058823529411763,0.2980392156862745],"metal":0.48,"rough":0.38,"offset":120624,"vc":896,"ic":4032,"lo":[-46.0,-62.3,-45.8],"hi":[46.0,46.0,54.3]},{"group":1,"mat":"Cast alloy","color":[0.27450980392156865,0.32941176470588235,0.3764705882352941],"metal":0.54,"rough":0.41,"offset":150192,"vc":496,"ic":2088,"lo":[-46.15,-62.0,-46.15],"hi":[46.15,8.325,61.9]},{"group":1,"mat":"Black","color":[0.03137254901960784,0.050980392156862744,0.0784313725490196],"metal":0.18,"rough":0.39,"offset":166272,"vc":1108,"ic":4218,"lo":[-46.045448,-46.045448,-50.110100130000006],"hi":[46.045448,46.045448,61.86]},{"group":1,"mat":"Lip","color":[0.4588235294117647,0.7098039215686275,0.8470588235294118],"metal":0.22,"rough":0.37,"offset":201300,"vc":336,"ic":1344,"lo":[-45.953724,-45.953724,-45.300000000000004],"hi":[45.953724,45.953724,-42.800000000000004]},{"group":1,"mat":"Cap","color":[0.5450980392156862,0.8,0.9215686274509803],"metal":0.1,"rough":0.32,"offset":212052,"vc":512,"ic":2496,"lo":[-45.265794,-45.265794,-49.5],"hi":[45.265794,45.265794,-45.2]},{"group":1,"mat":"Turned steel","color":[0.5137254901960784,0.5686274509803921,0.6078431372549019],"metal":0.86,"rough":0.24,"offset":229332,"vc":504,"ic":1764,"lo":[-36.9,-36.79682011598555,-50.094736360000006],"hi":[37.72001085012596,41.156745169834586,61.56]},{"group":1,"mat":"UR","color":[0.6274509803921569,0.8588235294117647,0.9607843137254902],"metal":0.06,"rough":0.41,"offset":244956,"vc":68,"ic":198,"lo":[-17.29868778,-18.660172806073906,-49.54000000000001],"hi":[19.262299218244454,17.75272158,-49.53999999999999]},{"group":1,"mat":"Seal","color":[0.08235294117647059,0.10980392156862745,0.13725490196078433],"metal":0.08,"rough":0.57,"offset":246984,"vc":384,"ic":1728,"lo":[-45.55,-45.55,53.8],"hi":[45.55,45.55,61.0]},{"group":2,"mat":"Cast alloy","color":[0.27450980392156865,0.32941176470588235,0.3764705882352941],"metal":0.54,"rough":0.41,"offset":259656,"vc":992,"ic":4176,"lo":[-39.6,-46.55,60.0],"hi":[290.2,46.55,160.0]},{"group":2,"mat":"Black","color":[0.03137254901960784,0.050980392156862744,0.0784313725490196],"metal":0.18,"rough":0.39,"offset":291816,"vc":2216,"ic":8436,"lo":[-39.639124800000005,-46.595991399999996,60.04],"hi":[290.2459914,46.595991399999996,167.92277524025]},{"group":2,"mat":"Lip","color":[0.4588235294117647,0.7098039215686275,0.8470588235294118],"metal":0.22,"rough":0.37,"offset":361872,"vc":616,"ic":2688,"lo":[-39.5601624,-46.50317069999999,156.1],"hi":[290.1531707,46.50317069999999,163.1]},{"group":2,"mat":"Cap","color":[0.5450980392156862,0.8,0.9215686274509803],"metal":0.1,"rough":0.32,"offset":382032,"vc":1024,"ic":4992,"lo":[-38.9679444,-45.807015449999994,158.5],"hi":[289.45701545,45.807015449999994,167.3]},{"group":2,"mat":"Turned steel","color":[0.5137254901960784,0.5686274509803921,0.6078431372549019],"metal":0.86,"rough":0.24,"offset":416592,"vc":1008,"ic":3528,"lo":[-31.979999999999997,-41.64883668816956,60.339999999999996],"hi":[281.8210109798557,37.61452722967412,167.907227773]},{"group":2,"mat":"UR","color":[0.6274509803921569,0.8588235294117647,0.9607843137254902],"metal":0.06,"rough":0.41,"offset":447840,"vc":136,"ic":396,"lo":[-14.891913828,-17.964982381499997,162.83999999999997],"hi":[263.14260931759304,18.883283567885652,167.34000000000003]},{"group":2,"mat":"Aluminium","color":[0.7647058823529411,0.803921568627451,0.8235294117647058],"metal":0.78,"rough":0.3,"offset":451896,"vc":1232,"ic":6048,"lo":[-28.86,-44.501799999999996,60.24],"hi":[277.69,44.501799999999996,162.5018]},{"group":2,"mat":"Seal","color":[0.08235294117647059,0.10980392156862745,0.13725490196078433],"metal":0.08,"rough":0.57,"offset":493560,"vc":768,"ic":3456,"lo":[40.6,-45.060399999999994,72.93960000000001],"hi":[196.10000000000002,45.060399999999994,163.0604]},{"group":2,"mat":"Joint","color":[0.2196078431372549,0.27058823529411763,0.2980392156862745],"metal":0.48,"rough":0.38,"offset":518904,"vc":768,"ic":3456,"lo":[10.544000000000004,-45.060399999999994,72.93960000000001],"hi":[232.133,45.060399999999994,163.0604]},{"group":2,"mat":"Edge","color":[0.8862745098039215,0.9098039215686274,0.9254901960784314],"metal":0.84,"rough":0.22,"offset":544248,"vc":768,"ic":3456,"lo":[46.6,-44.08284999999999,73.91715],"hi":[190.10000000000002,44.08284999999999,162.08285]},{"group":3,"mat":"Seal","color":[0.08235294117647059,0.10980392156862745,0.13725490196078433],"metal":0.08,"rough":0.57,"offset":569592,"vc":1536,"ic":6912,"lo":[-31.68,-38.85,-14.139199999999995],"hi":[252.1,38.85,72.95]},{"group":3,"mat":"Black","color":[0.03137254901960784,0.050980392156862744,0.0784313725490196],"metal":0.18,"rough":0.39,"offset":620280,"vc":2984,"ic":11892,"lo":[-31.9315172,-39.438927199999995,-22.257998807],"hi":[252.6889272,39.438927199999995,73.81]},{"group":3,"mat":"Joint","color":[0.2196078431372549,0.27058823529411763,0.2980392156862745],"metal":0.48,"rough":0.38,"offset":715680,"vc":1664,"ic":7488,"lo":[-31.9,-39.4,-14.5],"hi":[252.65,39.4,66.65]},{"group":3,"mat":"Lip","color":[0.4588235294117647,0.7098039215686275,0.8470588235294118],"metal":0.22,"rough":0.37,"offset":770592,"vc":616,"ic":2688,"lo":[-31.867908599999996,-39.3603636,-17.6],"hi":[252.6103636,39.3603636,-4.85]},{"group":3,"mat":"Cap","color":[0.5450980392156862,0.8,0.9215686274509803],"metal":0.1,"rough":0.32,"offset":790752,"vc":1024,"ic":4992,"lo":[-31.3908441,-38.7711366,-21.8],"hi":[252.0211366,38.7711366,-7.25]},{"group":3,"mat":"Turned steel","color":[0.5137254901960784,0.5686274509803921,0.6078431372549019],"metal":0.86,"rough":0.24,"offset":825312,"vc":1008,"ic":3528,"lo":[-25.83,-31.07287032016557,-22.244839404],"hi":[245.55800929336874,35.25164694981484,73.51]},{"group":3,"mat":"UR","color":[0.6274509803921569,0.8588235294117647,0.9607843137254902],"metal":0.06,"rough":0.41,"offset":856560,"vc":136,"ic":396,"lo":[-11.996263917,-15.982843664332865,-21.840000000000003],"hi":[229.74857802606155,15.205591961999998,-11.589999999999998]},{"group":3,"mat":"Aluminium","color":[0.7647058823529411,0.803921568627451,0.8235294117647058],"metal":0.78,"rough":0.3,"offset":860616,"vc":1344,"ic":6048,"lo":[-23.31,-37.666399999999996,-13.666399999999996],"hi":[241.37,37.666399999999996,73.61]},{"group":3,"mat":"Edge","color":[0.8862745098039215,0.9098039215686274,0.9254901960784314],"metal":0.84,"rough":0.22,"offset":904968,"vc":768,"ic":3456,"lo":[38.9,-37.3118,-13.311799999999998],"hi":[166.85,37.3118,61.3118]},{"group":4,"mat":"Cast alloy","color":[0.27450980392156865,0.32941176470588235,0.3764705882352941],"metal":0.54,"rough":0.41,"offset":930312,"vc":928,"ic":3888,"lo":[-31.95,-40.9,-31.95],"hi":[31.95,31.9,46.574999999999996]},{"group":4,"mat":"Black","color":[0.03137254901960784,0.050980392156862744,0.0784313725490196],"metal":0.18,"rough":0.39,"offset":960360,"vc":1244,"ic":4422,"lo":[-31.9815666,-40.86,-31.9815666],"hi":[31.9815666,36.58630867725,46.535]},{"group":4,"mat":"Lip","color":[0.4588235294117647,0.7098039215686275,0.8470588235294118],"metal":0.22,"rough":0.37,"offset":999060,"vc":336,"ic":1344,"lo":[-31.917858300000002,29.6,-31.917858300000002],"hi":[31.917858300000002,32.1,31.917858300000002]},{"group":4,"mat":"Cap","color":[0.5450980392156862,0.8,0.9215686274509803],"metal":0.1,"rough":0.32,"offset":1009812,"vc":512,"ic":2496,"lo":[-31.44004605,32.0,-31.44004605],"hi":[31.44004605,36.3,31.44004605]},{"group":4,"mat":"Turned steel","color":[0.5137254901960784,0.5686274509803921,0.6078431372549019],"metal":0.86,"rough":0.24,"offset":1027092,"vc":798,"ic":2898,"lo":[-25.83,-40.56,-25.348920524345598],"hi":[26.199007536120092,36.575637537,46.235]},{"group":4,"mat":"UR","color":[0.6274509803921569,0.8588235294117647,0.9607843137254902],"metal":0.06,"rough":0.41,"offset":1052040,"vc":68,"ic":198,"lo":[-12.015066838500001,36.34,-12.960706981610027],"hi":[13.378923043976313,36.34000000000001,12.330422923499999]},{"group":4,"mat":"Seal","color":[0.08235294117647059,0.10980392156862745,0.13725490196078433],"metal":0.08,"rough":0.57,"offset":1054068,"vc":384,"ic":1728,"lo":[-31.55,-31.55,39.675],"hi":[31.55,31.55,45.675]},{"group":5,"mat":"Cast alloy","color":[0.27450980392156865,0.32941176470588235,0.3764705882352941],"metal":0.54,"rough":0.41,"offset":1066740,"vc":928,"ic":3888,"lo":[-31.95,-31.6,-31.95],"hi":[31.95,40.699999999999996,46.9]},{"group":5,"mat":"Black","color":[0.03137254901960784,0.050980392156862744,0.0784313725490196],"metal":0.18,"rough":0.39,"offset":1096788,"vc":1276,"ic":4470,"lo":[-31.9815666,-36.58630867725,-31.9815666],"hi":[37.75,40.66,46.86]},{"group":5,"mat":"Lip","color":[0.4588235294117647,0.7098039215686275,0.8470588235294118],"metal":0.22,"rough":0.37,"offset":1136352,"vc":336,"ic":1344,"lo":[-31.917858300000002,-32.1,-31.917858300000002],"hi":[31.917858300000002,-29.6,31.917858300000002]},{"group":5,"mat":"Cap","color":[0.5450980392156862,0.8,0.9215686274509803],"metal":0.1,"rough":0.32,"offset":1147104,"vc":512,"ic":2496,"lo":[-31.44004605,-36.3,-31.44004605],"hi":[31.44004605,-32.0,31.44004605]},{"group":5,"mat":"Turned steel","color":[0.5137254901960784,0.5686274509803921,0.6078431372549019],"metal":0.86,"rough":0.24,"offset":1164384,"vc":990,"ic":3762,"lo":[-25.419999999999998,-36.575637537,-28.586043656004673],"hi":[37.7,40.36,46.56]},{"group":5,"mat":"UR","color":[0.6274509803921569,0.8588235294117647,0.9607843137254902],"metal":0.06,"rough":0.41,"offset":1195668,"vc":68,"ic":198,"lo":[-12.015066838500001,-36.34000000000001,-12.330422923499999],"hi":[13.378923043976313,-36.34,12.960706981610027]},{"group":5,"mat":"Seal","color":[0.08235294117647059,0.10980392156862745,0.13725490196078433],"metal":0.08,"rough":0.57,"offset":1197696,"vc":576,"ic":2592,"lo":[-31.4,-31.4,18.2],"hi":[34.2,31.4,46.0]},{"group":5,"mat":"Copper edge","color":[1.0,0.8156862745098039,0.5254901960784314],"metal":0.68,"rough":0.22,"offset":1216704,"vc":128,"ic":192,"lo":[37.87,-4.41,22.59],"hi":[37.87,4.41,31.41]},{"group":6,"mat":"Turned steel","color":[0.5137254901960784,0.5686274509803921,0.6078431372549019],"metal":0.86,"rough":0.24,"offset":1220160,"vc":1302,"ic":4830,"lo":[-31.7692,-31.7692,-37.36],"hi":[31.7692,31.7692,-16.0]},{"group":6,"mat":"Seal","color":[0.08235294117647059,0.10980392156862745,0.13725490196078433],"metal":0.08,"rough":0.57,"offset":1261068,"vc":448,"ic":2016,"lo":[-31.52,-31.52,-19.0],"hi":[31.52,31.52,-16.2]},{"group":6,"mat":"Edge","color":[0.8862745098039215,0.9098039215686274,0.9254901960784314],"metal":0.84,"rough":0.22,"offset":1275852,"vc":704,"ic":2496,"lo":[-31.5,-31.5,-16.1],"hi":[31.5,31.5,0.0]},{"group":6,"mat":"Steel","color":[0.2784313725490196,0.3215686274509804,0.3686274509803922],"metal":0.86,"rough":0.31,"offset":1297740,"vc":620,"ic":1416,"lo":[-21.177669529663692,-21.142044576246956,-37.65],"hi":[21.17766952966369,21.142044576246953,0.07]},{"group":6,"mat":"Black","color":[0.03137254901960784,0.050980392156862744,0.0784313725490196],"metal":0.18,"rough":0.39,"offset":1315452,"vc":896,"ic":2016,"lo":[-31.7761,-31.7761,-37.66],"hi":[31.7761,31.7761,0.09]},{"group":7,"mat":"Seal","color":[0.08235294117647059,0.10980392156862745,0.13725490196078433],"metal":0.08,"rough":0.57,"offset":1340988,"vc":752,"ic":3960,"lo":[-36.1,-31.0,0.0],"hi":[36.1,31.0,35.25]},{"group":7,"mat":"Turned steel","color":[0.5137254901960784,0.5686274509803921,0.6078431372549019],"metal":0.86,"rough":0.24,"offset":1366956,"vc":1318,"ic":5094,"lo":[-35.75,-30.0,-0.56],"hi":[35.75,30.0,52.9]},{"group":7,"mat":"Anodised","color":[0.1411764705882353,0.18823529411764706,0.22745098039215686],"metal":0.58,"rough":0.35,"offset":1408776,"vc":440,"ic":2148,"lo":[-35.5,-26.0,8.0],"hi":[35.5,26.0,46.0]},{"group":7,"mat":"Steel","color":[0.2784313725490196,0.3215686274509804,0.3686274509803922],"metal":0.86,"rough":0.31,"offset":1423632,"vc":420,"ic":1428,"lo":[-35.75,-22.25,-0.85],"hi":[35.75,22.25,43.9]},{"group":7,"mat":"Joint","color":[0.2196078431372549,0.27058823529411763,0.2980392156862745],"metal":0.48,"rough":0.38,"offset":1436568,"vc":120,"ic":708,"lo":[-36.5,-19.5,44.5],"hi":[36.5,19.5,51.5]},{"group":7,"mat":"Black","color":[0.03137254901960784,0.050980392156862744,0.0784313725490196],"metal":0.18,"rough":0.39,"offset":1440864,"vc":896,"ic":2952,"lo":[-32.995,-22.7245,-0.86],"hi":[32.995,22.7245,52.45]},{"group":7,"mat":"Lip","color":[0.4588235294117647,0.7098039215686275,0.8470588235294118],"metal":0.22,"rough":0.37,"offset":1468272,"vc":144,"ic":840,"lo":[-17.25,-22.84,26.5],"hi":[11.25,22.84,30.5]},{"group":7,"mat":"LED","color":[0.27450980392156865,0.9215686274509803,0.8274509803921568],"metal":0.08,"rough":0.21,"offset":1473408,"vc":144,"ic":840,"lo":[13.35,-22.865000000000002,26.5],"hi":[16.65,22.865000000000002,30.5]},{"group":8,"mat":"Turned steel","color":[0.5137254901960784,0.5686274509803921,0.6078431372549019],"metal":0.86,"rough":0.24,"offset":1478544,"vc":354,"ic":1470,"lo":[-9.629,-12.5,51.5],"hi":[8.5,12.5,103.0]},{"group":8,"mat":"Edge","color":[0.8862745098039215,0.9098039215686274,0.9254901960784314],"metal":0.84,"rough":0.22,"offset":1489980,"vc":72,"ic":420,"lo":[-9.0,-10.0,58.5],"hi":[5.0,10.0,65.5]},{"group":8,"mat":"Aluminium","color":[0.7647058823529411,0.803921568627451,0.8235294117647058],"metal":0.78,"rough":0.3,"offset":1492548,"vc":72,"ic":420,"lo":[-9.0,-8.5,62.3],"hi":[-1.5,8.5,93.7]},{"group":8,"mat":"Seal","color":[0.08235294117647059,0.10980392156862745,0.13725490196078433],"metal":0.08,"rough":0.57,"offset":1495116,"vc":72,"ic":420,"lo":[-2.2,-7.0,84.85],"hi":[0.0,7.0,103.15]},{"group":8,"mat":"Black","color":[0.03137254901960784,0.050980392156862744,0.0784313725490196],"metal":0.18,"rough":0.39,"offset":1497684,"vc":204,"ic":558,"lo":[-9.63825,-2.109,65.94387703320854],"hi":[-8.334,2.109,99.05612296679146]},{"group":8,"mat":"Steel","color":[0.2784313725490196,0.3215686274509804,0.3686274509803922],"metal":0.86,"rough":0.31,"offset":1503696,"vc":216,"ic":1260,"lo":[-9.25,-6.5,71.35],"hi":[-8.75,6.5,80.65]},{"group":9,"mat":"Turned steel","color":[0.5137254901960784,0.5686274509803921,0.6078431372549019],"metal":0.86,"rough":0.24,"offset":1511400,"vc":354,"ic":1470,"lo":[-8.5,-12.5,51.5],"hi":[9.629,12.5,103.0]},{"group":9,"mat":"Edge","color":[0.8862745098039215,0.9098039215686274,0.9254901960784314],"metal":0.84,"rough":0.22,"offset":1522836,"vc":72,"ic":420,"lo":[-5.0,-10.0,58.5],"hi":[9.0,10.0,65.5]},{"group":9,"mat":"Aluminium","color":[0.7647058823529411,0.803921568627451,0.8235294117647058],"metal":0.78,"rough":0.3,"offset":1525404,"vc":72,"ic":420,"lo":[1.5,-8.5,62.3],"hi":[9.0,8.5,93.7]},{"group":9,"mat":"Seal","color":[0.08235294117647059,0.10980392156862745,0.13725490196078433],"metal":0.08,"rough":0.57,"offset":1527972,"vc":72,"ic":420,"lo":[0.0,-7.0,84.85],"hi":[2.2,7.0,103.15]},{"group":9,"mat":"Black","color":[0.03137254901960784,0.050980392156862744,0.0784313725490196],"metal":0.18,"rough":0.39,"offset":1530540,"vc":204,"ic":558,"lo":[8.334,-2.109,65.94387703320854],"hi":[9.63825,2.109,99.05612296679146]},{"group":9,"mat":"Steel","color":[0.2784313725490196,0.3215686274509804,0.3686274509803922],"metal":0.86,"rough":0.31,"offset":1536552,"vc":216,"ic":1260,"lo":[8.75,-6.5,71.35],"hi":[9.25,6.5,80.65]},{"group":10,"mat":"Anodised","color":[0.1411764705882353,0.18823529411764706,0.22745098039215686],"metal":0.58,"rough":0.35,"offset":1544256,"vc":264,"ic":1548,"lo":[140.699659311402,-222.49883129215382,0.0],"hi":[439.300340688598,22.498831292153824,21.5]},{"group":10,"mat":"Turned steel","color":[0.5137254901960784,0.5686274509803921,0.6078431372549019],"metal":0.86,"rough":0.24,"offset":1553688,"vc":1612,"ic":5040,"lo":[140.54548922715782,-222.54040703912023,9.9],"hi":[439.4545107728422,22.540407039120225,22.384]},{"group":10,"mat":"Cast alloy","color":[0.27450980392156865,0.32941176470588235,0.3764705882352941],"metal":0.54,"rough":0.41,"offset":1602456,"vc":72,"ic":420,"lo":[143.06166298975592,-219.7990446019666,12.4],"hi":[436.9383370102441,19.799044601966614,16.4]},{"group":10,"mat":"Black","color":[0.03137254901960784,0.050980392156862744,0.0784313725490196],"metal":0.18,"rough":0.39,"offset":1605024,"vc":1568,"ic":4512,"lo":[148.8005859102071,-213.19764765227802,15.802],"hi":[431.19941408979287,13.19764765227804,22.397]},{"group":10,"mat":"Edge","color":[0.8862745098039215,0.9098039215686274,0.9254901960784314],"metal":0.84,"rough":0.22,"offset":1651680,"vc":144,"ic":840,"lo":[154.58835343078675,-208.10346265501911,14.8],"hi":[425.41164656921325,8.103462655019115,19.400000000000002]},{"group":10,"mat":"Seal","color":[0.08235294117647059,0.10980392156862745,0.13725490196078433],"metal":0.08,"rough":0.57,"offset":1656816,"vc":144,"ic":840,"lo":[161.8897865276897,-197.93087395753327,16.035],"hi":[418.1102134723103,-2.069126042466735,16.665000000000003]},{"group":10,"mat":"Steel","color":[0.2784313725490196,0.3215686274509804,0.3686274509803922],"metal":0.86,"rough":0.31,"offset":1661952,"vc":2664,"ic":15540,"lo":[147.82900568844286,-217.9366358050459,5.0],"hi":[432.17099431155714,17.936635805045896,16.965]},{"group":10,"mat":"Turquoise","color":[0.043137254901960784,0.6235294117647059,0.8313725490196079],"metal":0.16,"rough":0.27,"offset":1756968,"vc":288,"ic":1680,"lo":[172.9218219376074,-199.87083214538643,4.9],"hi":[407.07817806239257,-0.12916785461356373,9.1]},{"group":11,"mat":"Anodised","color":[0.1411764705882353,0.18823529411764706,0.22745098039215686],"metal":0.58,"rough":0.35,"offset":1767240,"vc":120,"ic":708,"lo":[-42.536221029908795,-42.198438018075514,-10.35],"hi":[42.536221029908795,42.198438018075514,-3.25]},{"group":11,"mat":"Turned steel","color":[0.5137254901960784,0.5686274509803921,0.6078431372549019],"metal":0.86,"rough":0.24,"offset":1771536,"vc":664,"ic":2568,"lo":[-36.13326344841727,-35.6227130885426,-4.5],"hi":[36.13326344841727,35.6227130885426,-1.45]},{"group":11,"mat":"Steel","color":[0.2784313725490196,0.3215686274509804,0.3686274509803922],"metal":0.86,"rough":0.31,"offset":1792608,"vc":384,"ic":1728,"lo":[-24.3,-24.3,-1.45],"hi":[24.3,24.3,-0.18]},{"group":11,"mat":"Edge","color":[0.8862745098039215,0.9098039215686274,0.9254901960784314],"metal":0.84,"rough":0.22,"offset":1805280,"vc":384,"ic":1728,"lo":[-20.0,-20.0,-1.0],"hi":[20.0,20.0,0.0]},{"group":11,"mat":"Black","color":[0.03137254901960784,0.050980392156862744,0.0784313725490196],"metal":0.18,"rough":0.39,"offset":1817952,"vc":272,"ic":744,"lo":[-36.469263448417266,-35.950288867035695,-4.094],"hi":[36.469263448417266,35.950288867035695,-2.402]},{"group":12,"mat":"Copper","color":[0.9372549019607843,0.5686274509803921,0.25098039215686274],"metal":0.7,"rough":0.27,"offset":1825968,"vc":816,"ic":3456,"lo":[-14.0,-14.0,-16.0],"hi":[14.0,14.0,16.0]},{"group":12,"mat":"Copper edge","color":[1.0,0.8156862745098039,0.5254901960784314],"metal":0.68,"rough":0.22,"offset":1852464,"vc":336,"ic":1440,"lo":[-14.05,-14.05,-12.0],"hi":[14.05,14.05,16.01]},{"group":1,"mat":"Aluminium","color":[0.7647058823529411,0.803921568627451,0.8235294117647058],"metal":0.78,"rough":0.3,"offset":1863408,"vc":252,"ic":1008,"lo":[-33.3,-33.206886446133296,61.57],"hi":[33.3,33.206886446133296,61.66]},{"group":1,"mat":"Steel","color":[0.2784313725490196,0.3215686274509804,0.3686274509803922],"metal":0.86,"rough":0.31,"offset":1871472,"vc":348,"ic":1008,"lo":[-30.735,-26.97503552540013,61.6],"hi":[30.735,26.97503552540013,61.85]},{"group":2,"mat":"Steel","color":[0.2784313725490196,0.3215686274509804,0.3686274509803922],"metal":0.86,"rough":0.31,"offset":1881840,"vc":696,"ic":2016,"lo":[-26.637,-27.574480759297913,60.05],"hi":[275.068,27.57448075929791,72.2]},{"group":3,"mat":"Steel","color":[0.2784313725490196,0.3215686274509804,0.3686274509803922],"metal":0.86,"rough":0.31,"offset":1902576,"vc":696,"ic":2016,"lo":[-21.514499999999998,-22.778918888115665,73.07499999999999],"hi":[239.204,22.77891888811567,73.8]},{"group":3,"mat":"Cast alloy","color":[0.27450980392156865,0.32941176470588235,0.3764705882352941],"metal":0.54,"rough":0.41,"offset":1923312,"vc":96,"ic":144,"lo":[-5.8275,-7.03,73.375],"hi":[220.28,7.03,73.85000000000001]},{"group":4,"mat":"Aluminium","color":[0.7647058823529411,0.803921568627451,0.8235294117647058],"metal":0.78,"rough":0.3,"offset":1925904,"vc":504,"ic":2016,"lo":[-23.31,-40.66,-22.875855107336275],"hi":[23.31,23.24482051229331,46.334999999999994]},{"group":4,"mat":"Steel","color":[0.2784313725490196,0.3215686274509804,0.3686274509803922],"metal":0.86,"rough":0.31,"offset":1942032,"vc":696,"ic":2016,"lo":[-21.514499999999998,-40.85,-18.582802250831204],"hi":[21.514499999999998,18.88252486778009,46.525]},{"group":5,"mat":"Aluminium","color":[0.7647058823529411,0.803921568627451,0.8235294117647058],"metal":0.78,"rough":0.3,"offset":1962768,"vc":504,"ic":2016,"lo":[-22.94,-22.875855107336275,-22.875855107336275],"hi":[22.94,40.459999999999994,46.66]},{"group":5,"mat":"Steel","color":[0.2784313725490196,0.3215686274509804,0.3686274509803922],"metal":0.86,"rough":0.31,"offset":1978896,"vc":696,"ic":2016,"lo":[-21.173000000000002,-18.582802250831204,-18.582802250831204],"hi":[21.173000000000002,40.65,46.85]},{"group":6,"mat":"Aluminium","color":[0.7647058823529411,0.803921568627451,0.8235294117647058],"metal":0.78,"rough":0.3,"offset":1999632,"vc":252,"ic":1008,"lo":[-22.94,-22.875855107336275,-37.459999999999994],"hi":[22.94,22.875855107336275,-37.37]},{"group":6,"mat":"Cast alloy","color":[0.27450980392156865,0.32941176470588235,0.3764705882352941],"metal":0.54,"rough":0.41,"offset":2007696,"vc":48,"ic":72,"lo":[-5.735,-5.735,-37.699999999999996],"hi":[5.735,5.735,-37.699999999999996]},{"group":7,"mat":"Aluminium","color":[0.7647058823529411,0.803921568627451,0.8235294117647058],"metal":0.78,"rough":0.3,"offset":2008992,"vc":252,"ic":1008,"lo":[-22.2,-22.1379242974222,-0.66],"hi":[22.2,22.1379242974222,-0.57]},{"group":7,"mat":"Cast alloy","color":[0.27450980392156865,0.32941176470588235,0.3764705882352941],"metal":0.54,"rough":0.41,"offset":2017056,"vc":48,"ic":72,"lo":[-5.55,-5.55,-0.9],"hi":[5.55,5.55,-0.9]}]);
+const $=id=>document.getElementById(id);
+const art={reset:'M4 10a8.3 8.3 0 1 1 1.8 7M4 4v6h6',cube:'M3 7l9-5 9 5v10l-9 5-9-5V7Zm9 15V12l9-5M3 7l9 5',explode:'M9 5 2 9v7l7 4 3-2m-3 2v-7l3-1.6M9 13 2 9M15 4l7 4v7l-7 4v-7l7-4m-7 4-3-1.6M15 4l-3 1.7',turn:'M20 14c2-1 3-4-1-5C15 7 5 7 2 11c-2 4 8 6 14 4m-3-3 3 3-3 3M5 8a8 8 0 1 1-.2 8',prev:'M16 5 9 12l7 7',next:'m8 5 7 7-7 7',pause:'M6 4h4v16H6zM14 4h4v16h-4z',run:'M6.5 4v16L20 12z',plus:'M12 5v14M5 12h14'};
+const icon=k=>'<svg aria-hidden="true" class="'+(['pause','run'].includes(k)?'fill':'')+'" viewBox="0 0 24 24"><path d="'+art[k]+'"/></svg>';
+const manual=location.hash==='#inspect'||location.search.includes('inspect');
+const surface=$('surface'),body=document.body,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let model=$('model'),engine=null,soft=false,scene=null,ready=false,raf=0,visible=true,time=4.52,prevTime=null;
+let speed=1,playing=!manual,part=-1,split=0,goal=0,spring=0,mode='',touch=false,drag=null,marks=[];
+const camera=()=>({yaw:manual?.365:.252,pitch:manual?.39:.35,panX:0,panY:0,zoom:1});
+let cam=camera();
+body.classList.toggle('inspect',manual);
+function flip(id,visible){$(id).hidden=!visible}
+function say(id,t){if($(id).textContent!==t)$(id).textContent=t}
+function label(id,t){$(id).title=t;$(id).setAttribute('aria-label',t)}
+function button(id,k,name=''){$(id).innerHTML=icon(k)+name}
+function bind(id,doIt){$(id).addEventListener('click',doIt)}
+function schedule(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(frame)}
+function reset(){cam=camera();$('zoom').value=1;say('zoomN','1×');schedule()}
+function choose(i,focus=false){
+ part=i;reset();sync();
+ if(focus)(i===-1?buttons[lastPart]:$('back')).focus({preventScroll:true})
+}
+let lastPart=0;
+const buttons=info.map(([name,tag],i)=>{
+ const btn=document.createElement('button');btn.className='spot';btn.type='button';
+ btn.setAttribute('aria-label','Осмотреть узел «'+name+'»');btn.innerHTML='<span>'+icon('plus')+'</span>'+name;
+ btn.addEventListener('click',e=>{lastPart=i;choose(i,e.detail===0)});$('spots').appendChild(btn);return btn
+});
+button('home','reset');button('view','reset');button('touch','turn','Вращать');button('prev','prev');button('next','next');
+function sync(){
+ const open=split===1&&goal===1,walking=goal>0||split>0,detail=part>=0,assembled=!walking;
+ const flag=[open,part,walking,goal>=.5,playing,split>=.24].join('-');
+ if(flag===mode)return;mode=flag;
+ body.classList.toggle('spread',manual&&split>=.24);body.classList.toggle('detail',detail);
+ flip('heading',manual&&open&&!detail);
+ flip('info',!manual||detail||split<.24);
+ flip('playback',!manual);flip('stats',!manual);flip('tools',manual&&!detail);
+ flip('view',!manual||detail);flip('zoomHint',manual&&!detail);
+ flip('meta',detail);flip('zoomRow',detail);flip('navparts',detail);flip('spots',manual&&open&&!detail);
+ if(manual){
+  button('toggle',goal>=.5?'cube':'explode',goal>=.5?'Собрать':'Разобрать');
+  if(detail){
+   const [name,tag,description,d,how]=info[part];
+   say('badge','UR3 / '+tag);say('title',name);say('intro',description);say('meta',how+' · '+d);
+  }else{
+   say('badge','Интерактивная модель');say('title','Устройство UR3');
+   say('intro','Поверните кобот, разберите его на узлы и выберите любой из них для осмотра.');
+  }
+ }else{
+  button('play',playing?'pause':'run');label('play',playing?'Приостановить цикл':'Продолжить цикл')
+ }
+}
+function setSplit(next,now=false){
+ if(!manual)return;
+ if(part>=0){part=-1;reset()}
+ next=clamp(next,0,1);
+ if((next-split)*spring<=0)spring=0;
+ goal=next;
+ if(reduce||now){split=goal;spring=0}
+ schedule()
+}
+function adjust(dt){
+ if(split===goal&&!spring)return;
+ const x=split-goal,w=15,k=spring+w*x,d=Math.exp(-w*dt),y=(x+k*dt)*d;
+ spring=(spring-w*k*dt)*d;
+ if(Math.abs(y)<.00015||x*y<=0){spring=0;split=goal}else split=clamp(goal+y,0,1)
+}
+function fallback(){
+ if(soft)return;
+ const fresh=document.createElement('canvas');fresh.id='model';fresh.setAttribute('aria-label','Кобот Universal Robots UR3');model.replaceWith(fresh);model=fresh;
+ engine=createSoft(model,meshes);soft=true;schedule()
+}
+function init(){
+ scene=makeScene(meshes);
+ try{engine=createRender(model,meshes)}catch{}
+ if(!engine)fallback();
+ else model.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
+ ready=true
+}
+function frame(now){
+ raf=0;if(!visible||document.hidden){prevTime=null;return}
+ if(!ready)init();
+ const dt=prevTime?Math.min((now-prevTime)/1000,.15):0;prevTime=now;
+ if(playing)time=(time+dt*speed)%10;
+ adjust(dt);sync();
+ let W=surface.clientWidth,H=surface.clientHeight;if(!W||!H)return;
+ const detail=part>=0,narrow=window.innerWidth<=670,kin=IK.pose(time);
+ if(manual)kin.grip=19;
+ const normalWidth=detail||narrow?W:W*.53;
+ const grow=smooth(split/.67),viewWidth=mix(normalWidth,W,grow);
+ const data=scene(kin,cam,split,true,viewWidth,H,part);
+ if(manual){data.A[10]=data.A[11]=data.A[12]=null}
+ const delta=mul([Math.cos(cam.yaw),Math.sin(cam.yaw),0],.5*(W-viewWidth)*data.view.span/H);
+ data.view.eye=add(data.view.eye,delta);data.view.target=add(data.view.target,delta);
+ const active=playing||!!drag||split!==goal;
+ const area=soft?(active?560000:1900000):(active?1440000:2500000);
+ const dpr=Math.min(Math.max(1.25,active?devicePixelRatio:2),Math.sqrt(area/W/H));
+ const w=Math.round(W*dpr),h=Math.round(H*dpr);
+ if(model.width!==w||model.height!==h){model.width=w;model.height=h}
+ engine.draw(data.A,data.view,-1);$('loader').hidden=true;
+ if(manual){
+  const n=Math.round(split*100);
+  if(Number($('split').value)!==n)$('split').value=n;
+  say('pct',n+'%');
+  marks=data.marks;
+  if(split===1&&!detail)for(const m of marks){
+   const btn=buttons[m.g],r=m.diameter;
+   btn.style.left=m.x+'px';btn.style.top=(Math.min(H-4,m.y+r*.46+(narrow?34:52)))+'px';
+   btn.style.transform='translate(-50%, -100%)';
+   btn.style.width=Math.max(r,69)+'px';btn.style.height=Math.max(r*.98+(narrow?29:46),55)+'px'
+  }
+ }else{
+  say('phase',IK.names[kin.stage]);say('elapsed',time.toFixed(1).replace('.',',')+' / 10 с');
+  $('tick').style.transform='scaleX('+time/10+')'
+ }
+ if(playing||split!==goal)schedule();else prevTime=null;
+}
+function cycle(){playing=!playing;prevTime=null;schedule()}
+bind('play',cycle);bind('view',reset);bind('home',reset);
+bind('speed',()=>{speed=speed===1?2:speed===2?.25:speed===.25?.5:1;say('speed',String(speed).replace('.',',')+'×');schedule()});
+bind('toggle',()=>setSplit(goal>=.5?0:1));
+bind('back',()=>choose(-1,true));bind('next',()=>{lastPart=(part+1)%7;choose(lastPart)});bind('prev',()=>{lastPart=(part+6)%7;choose(lastPart)});
+$('zoom').addEventListener('input',e=>{cam.zoom=+e.target.value;say('zoomN',String(cam.zoom).replace('.',',')+'×');schedule()});
+$('split').addEventListener('input',e=>setSplit(+e.target.value/100,true));
+bind('touch',()=>{touch=!touch;surface.classList.toggle('lock',touch);$('touch').setAttribute('aria-pressed',String(touch))});
+surface.addEventListener('pointerdown',e=>{
+ if(e.target.closest('button')||e.button!==0)return;
+ surface.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+surface.addEventListener('pointermove',e=>{
+ if(drag?.id!==e.pointerId)return;
+ cam.yaw-=(e.clientX-drag.x)*.011;cam.pitch=clamp(cam.pitch+(e.clientY-drag.y)*.009,-1.45,1.48);
+ drag.x=e.clientX;drag.y=e.clientY;schedule()
+});
+for(let evt of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(evt,e=>{if(drag?.id===e.pointerId){drag=null;schedule()}});
+if(manual)surface.addEventListener('wheel',e=>{
+ if(e.ctrlKey||e.shiftKey||e.altKey||e.metaKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ let d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?800:1)/800;
+ if(part>=0){if(d<0){e.preventDefault();choose(-1)}return}
+ if(d<0&&goal<=0||d>0&&goal>=1)return;
+ if(e.cancelable)e.preventDefault();setSplit((d*spring<0?split:goal)+d)
+},{passive:false});
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='Escape'&&part>=0){choose(-1,true);return}
+ if(e.target!==surface)return;
+ if(e.key==='ArrowLeft')cam.yaw+=.15;
+ else if(e.key==='ArrowRight')cam.yaw-=.15;
+ else if(e.key==='ArrowUp')cam.pitch=clamp(cam.pitch-.1,-1.45,1.48);
+ else if(e.key==='ArrowDown')cam.pitch=clamp(cam.pitch+.1,-1.45,1.48);
+ else if(e.key==='Home')reset();
+ else if(e.code==='Space'){if(manual)setSplit(goal>.5?0:1);else cycle()}else return;
+ e.preventDefault();schedule()
+});
+window.addEventListener('resize',schedule);document.addEventListener('visibilitychange',()=>{prevTime=null;schedule()});
+if('ResizeObserver'in window)new ResizeObserver(schedule).observe(surface);
+if('IntersectionObserver'in window)new IntersectionObserver(items=>{visible=items.some(i=>i.isIntersecting);prevTime=null;schedule()}).observe($('box'));
+sync();schedule();
+
+})();
+</script>
+<!-- 
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+ -->
+</body></html>

@@ -1,0 +1,778 @@
+PS C:\WINDOWS\system32> $root = "H:\WEB\OSPanel\home\promkorp.local\public_html"
+>>
+>> $dir = "$root\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list"
+>>
+>> Write-Host "`n========== ACTIVE PREVIEW: STATUS OUTPUT ==========" -ForegroundColor Cyan
+>>
+>> Select-String -LiteralPath "$dir\template.php" -Encoding UTF8 `
+>>     -Pattern 'DISPLAY_PROPERTIES|SORT_BY_STOCK|STATUS|status-icon|js-replace-status' `
+>>     -Context 5,8
+>>
+>> Write-Host "`n========== ACTIVE PREVIEW: RESULT MODIFIER ==========" -ForegroundColor Cyan
+>>
+>> Get-Content -LiteralPath "$dir\result_modifier.php" -Encoding UTF8
+>>
+>> Write-Host "`n========== ACTIVE PREVIEW: PROPERTY PREPARATION ==========" -ForegroundColor Cyan
+>>
+>> Select-String -LiteralPath "$dir\result_modifier.php" -Encoding UTF8 `
+>>     -Pattern 'DISPLAY_PROPERTIES|PROPERTY|PROPERTIES|arItem|arResult' `
+>>     -Context 3,5
+
+========== ACTIVE PREVIEW: STATUS OUTPUT ==========
+
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:77:                $arItem['strMainID'
+] = $this->GetEditAreaId($arItem['ID']);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:78:            }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:79:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:80:            $dataItem = ($bOrderVie
+wBasket ? TSolution::getDataItem($arItem) : false);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:81:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:82:            $article = $arItem['DIS
+PLAY_PROPERTIES']['ARTICLE']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:83:            $status = $arItem['DISP
+LAY_PROPERTIES']['SORT_BY_STOCK']['VALUE'] ?? 'Уточняйте наличие у менеджера';
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:84:$stockXml = $arItem['DISPLAY_PROPER
+TIES']['SORT_BY_STOCK']['VALUE_XML_ID'] ?? '';
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:85:$statusCode = ($stockXml === 'IN_ST
+OCK') ? 'instock' : 'nostock';
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:86:            $bShowDetailLink = (!st
+rlen($arItem['DETAIL_TEXT']) ? !$arResult['HIDE_LINK_WHEN_NO_DETAIL'] : true);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:87:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:88:            /* sku replace start */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:89:            $arCurrentOffer = $arIt
+em['SKU']['CURRENT'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:90:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:91:            if ($arCurrentOffer) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:92:                $arItem['PARENT_IMG
+'] = '';
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:93:                if ($arItem['PREVIE
+W_PICTURE']) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:138:                            $arCur
+rentOffer['PREVIEW_PICTURE'] = $arItem['DETAIL_PICTURE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:139:                        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:140:                    }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:141:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:142:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:143:                if ($arCurrentOffe
+r['DISPLAY_PROPERTIES']['ARTICLE']['VALUE']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:144:                    $article = $ar
+CurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:145:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:146:                /* Наличие берём т
+олько из свойства товара */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:147:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:148:                $arItem['DISPLAY_P
+ROPERTIES']['FORM_ORDER'] = $arCurrentOffer['DISPLAY_PROPERTIES']['FORM_ORDER'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:149:                $arItem['DISPLAY_P
+ROPERTIES']['PRICE'] = $arCurrentOffer['DISPLAY_PROPERTIES']['PRICE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:150:                $arItem['NAME'] =
+$arCurrentOffer['NAME'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:151:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:152:                $arItem['OFFER_PRO
+P'] = TSolution::PrepareItemProps($arCurrentOffer['DISPLAY_PROPERTIES']);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:153:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:154:                $dataItem = ($bOrd
+erViewBasket ? TSolution::getDataItem($arCurrentOffer) : false);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:155:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:156:                if ($arParams['CHA
+NGE_TITLE_ITEM_LIST'] === 'Y') {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:157:                    $arItem['NAME'
+] = $arCurrentOffer['IPROPERTY_VALUES']['ELEMENT_PAGE_TITLE'] ?? $arCurrentOffer['NAME'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:158:                    $arItem['IPROP
+ERTY_VALUES']['ELEMENT_PAGE_TITLE'] = $arItem['NAME'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:159:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:160:            }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:161:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:162:            $elementName = ((isset
+($arItem['IPROPERTY_VALUES']['ELEMENT_PAGE_TITLE']) && $arItem['IPROPERTY_VALUES']['ELEMENT_PAGE_TITLE']) ? $arItem['IPROPERTY_VALUES']['ELEMENT_PAGE_TITLE'] : $arItem['NAME']);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:163:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:164:            $bOrderButton = ($arIt
+em['DISPLAY_PROPERTIES']['FORM_ORDER']['VALUE_XML_ID'] == 'YES');
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:165:            /* sku replace end */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:166:            ?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:167:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:168:            <?ob_start();?>
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:169:                <?if ($arParams['S
+HOW_DISCOUNT_TIME'] == 'Y' && $arParams['SHOW_COUNTER_LIST'] != 'N' && $arItem['DISPLAY_PROPERTIES']['DATE_COUNTER']['VALUE']):?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:170:                    <?TSolution\Fu
+nctions::showDiscountCounter([
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:171:                        'TYPE' =>
+'list-list-image',
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:172:                        'ICONS' =>
+ true,
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:173:                        'DATE' =>
+$arItem['DISPLAY_PROPERTIES']['DATE_COUNTER']['VALUE'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:174:                        'ITEM' =>
+$arItem,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:175:                    ]);?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:176:                <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:177:            <?$itemDiscount = ob_g
+et_clean();?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:178:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:179:            <div class="catalog-li
+st__wrapper grid-list__item grid-list-border-outer">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:180:                <div class="catalo
+g-list__item <?=$itemClass;?>" id="<?=$arItem['strMainID'];?>">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:181:                    <div class="ca
+talog-list__inner flexbox flexbox--direction-row height-100" <?if ($bUseSchema):?>itemprop="itemListElement" itemscope="" itemtype="http://schema.org/Product"<?endif;?>>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:228:
+      <a href="<?=$arItem['DETAIL_PAGE_URL'];?>" class="dark_link switcher-title js-popup-title"><span><?=$elementName;?></span></a>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:229:
+      <?else:?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:230:
+          <div class="color_333 switcher-title js-popup-title"><span><?=$elementName;?></span></div>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:231:
+      <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:232:
+  </div>
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:233:
+  <?if (strlen($status) || strlen($article)):?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:234:
+      <div class="catalog-list__info-tech compact-hidden-t600">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:235:
+          <div class="line-block line-block--20 flexbox--wrap js-popup-info">
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:236:
+              <?// element status?>
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:237:
+              <?if (strlen($status)):?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:238:
+                  <div class="line-block__item font_13">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:239:
+                      <?if ($bUseSchema):?>
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:240:
+                          <?=TSolution\Functions::showSchemaAvailabilityMeta($statusCode);?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:241:
+                      <?endif;?>
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:242:
+                      <span class="status-icon <?=$statusCode;?> js-replace-status"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:243:
+                          data-state="<?=$statusCode;?>"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:244:
+                          data-code="<?=$statusCode;?>"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:245:
+                          data-value="<?=$status;?>"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:246:
+                          ><?=$status;?></span>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:247:
+                  </div>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:248:
+              <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:249:
+              <?// element article?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:250:
+              <?if (strlen($article)):?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:251:
+                  <div class="line-block__item font_13 color_999">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:252:
+                      <span class="article"><?=GetMessage('S_ARTICLE');?>&nbsp;<span
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:253:
+                          class="js-replace-article"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:254:
+                          data-value="<?=$arItem['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];?>"
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:255:
+                          ><?=$article;?></span></span>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:256:
+                  </div>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:257:
+              <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:258:
+          </div>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:259:
+      </div>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:260:
+  <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:261:
+  <?if ($arItem['SKU']['PROPS']):?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:262:
+      <div class="catalog-table__item-wrapper hide-600">
+
+========== ACTIVE PREVIEW: RESULT MODIFIER ==========
+<?
+
+use Bitrix\Main\Type\Collection;
+use Bitrix\Currency\CurrencyTable;
+
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+/** @var CBitrixComponentTemplate $this */
+/** @var array $arParams */
+/** @var array $arResult */
+/* TEMP STOCK DIAGNOSTIC */
+foreach (($arResult['ITEMS'] ?? []) as $debugItem) {
+    if ((int)$debugItem['ID'] !== 77466) continue;
+
+    $debugData = [
+        'ID' => $debugItem['ID'],
+        'PROPERTY_CODE' => $arParams['PROPERTY_CODE'] ?? null,
+        'PROPERTY' => $debugItem['PROPERTIES']['SORT_BY_STOCK'] ?? null,
+        'DISPLAY_PROPERTY' => $debugItem['DISPLAY_PROPERTIES']['SORT_BY_STOCK'] ?? null,
+        'DISPLAY_KEYS' => array_keys($debugItem['DISPLAY_PROPERTIES'] ?? []),
+    ];
+
+    file_put_contents(
+        sys_get_temp_dir() . '/promkorp_stock_debug.json',
+        json_encode($debugData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
+    );
+    break;
+}
+/* END TEMP STOCK DIAGNOSTIC */
+$arDefaultParams = array(
+        'TYPE_SKU' => 'N',
+        'FILTER_HIT_PROP' => 'block',
+        'OFFER_TREE_PROPS' => array('-'),
+);
+$arParams = array_merge($arDefaultParams, $arParams);
+$bShowHintTextItem = in_array('INCLUDE_TEXT', $arParams['PROPERTY_CODE']);
+
+if (!empty($arResult['ITEMS'])) {
+        if ($bShowHintTextItem) {
+                ob_start();
+                $APPLICATION->IncludeComponent(
+                        "bitrix:main.include",
+                        "",
+                        array(
+                                "AREA_FILE_SHOW" => "page",
+                                "AREA_FILE_SUFFIX" => "help_text",
+                                "EDIT_TEMPLATE" => ""
+                        )
+                );
+                $help_text = ob_get_contents();
+                ob_end_clean();
+                $bshowHelpTextFromFile = true;
+                $arResult['INCLUDE_TEXT_FILE'] = false;
+                if (strlen(trim($help_text)) < 1) {
+                        $bshowHelpTextFromFile = false;
+                } else {
+                        $bIsBitrixDiv = (strpos($help_text, 'bx_incl_area') !== false);
+                        $textWithoutTags = strip_tags($help_text);
+                        if ($bIsBitrixDiv && (strlen(trim($textWithoutTags)) < 1)) {
+                                $bshowHelpTextFromFile = false;
+                        }
+                }
+
+                if ($bshowHelpTextFromFile) {
+                        $arResult['INCLUDE_TEXT'] = $help_text;
+                        $arResult['INCLUDE_TEXT_FILE'] = true;
+                }
+        }
+
+        /* get sku tree props */
+        $obSKU = new TSolution\SKU($arParams);
+        if ($arParams['SKU_IBLOCK_ID'] && $arParams['SKU_TREE_PROPS']) {
+                $obSKU->getTreePropsByFilter([
+                        '=IBLOCK_ID' => $arParams['SKU_IBLOCK_ID'],
+                        'CODE' => $arParams['SKU_TREE_PROPS']
+                ]);
+                $arResult['SKU_CONFIG'] = $obSKU->config;
+                $arResult['SKU_CONFIG']['ADD_PICT_PROP'] = $arParams['ADD_PICT_PROP'];
+                $arResult['SKU_CONFIG']['SHOW_GALLERY'] = $arParams['SHOW_GALLERY'];
+        }
+        /* */
+
+        /* get sections images */
+        $arSections = TSolution\Product\Image::getSectionsImages([
+                'ITEMS' => $arResult['ITEMS'],
+        ]);
+        /* */
+
+        $arNewItemsList = $arGoodsSectionsIDs = [];
+        foreach ($arResult['ITEMS'] as $key => $arItem) {
+                if (is_array($arItem['PROPERTIES']['CML2_ARTICLE']['VALUE'])) {
+                        $arItem['PROPERTIES']['CML2_ARTICLE']['VALUE'] = reset($arItem['PROPERTIES']['CML2_ARTICLE']['VALUE']);
+                        $arResult['ITEMS'][$key]['PROPERTIES']['CML2_ARTICLE']['VALUE'] = $arItem['PROPERTIES']['CML2_ARTICLE']['VALUE'];
+                        if ($arItem['DISPLAY_PROPERTIES']['CML2_ARTICLE']) {
+                                $arItem['DISPLAY_PROPERTIES']['CML2_ARTICLE']['VALUE'] = reset($arItem['DISPLAY_PROPERTIES']['CML2_ARTICLE']['VALUE']);
+                                $arResult['ITEMS'][$key]['DISPLAY_PROPERTIES']['CML2_ARTICLE']['VALUE'] = $arItem['DISPLAY_PROPERTIES']['CML2_ARTICLE']['VALUE'];
+                        }
+                }
+
+                if ($arItem['DISPLAY_PROPERTIES']['DEMO_URL']) {
+                        $arProp = $arItem['DISPLAY_PROPERTIES']['DEMO_URL'];
+                        $arItem['DISPLAY_PROPERTIES']['DEMO_URL']['DISPLAY_VALUE'] = '<a rel="nofollow noopener" href="'.$arProp["VALUE"].'" target="_blank">'.$arProp["VALUE"].'</a>';
+                }
+
+                if (($arItem['DETAIL_PICTURE'] && $arItem['PREVIEW_PICTURE']) || (!$arItem['DETAIL_PICTURE'] && $arItem['PREVIEW_PICTURE'])) {
+                        $arItem['DETAIL_PICTURE'] = $arItem['PREVIEW_PICTURE'];
+                }
+
+                $arItem['GALLERY'] = TSolution\Functions::getSliderForItem([
+                        'TYPE' => 'catalog_block',
+                        'PROP_CODE' => $arParams['ADD_PICT_PROP'],
+                        // 'ADD_DETAIL_SLIDER' => false,
+                        'ITEM' => $arItem,
+                        'PARAMS' => $arParams,
+                ]);
+                array_splice($arItem['GALLERY'], $arParams['MAX_GALLERY_ITEMS']);
+
+                if (!empty($arItem['DISPLAY_PROPERTIES'])) {
+                        foreach ($arItem['DISPLAY_PROPERTIES'] as $propKey => $arDispProp) {
+                                if ('F' == $arDispProp['PROPERTY_TYPE']) {
+                                        unset($arItem['DISPLAY_PROPERTIES'][$propKey]);
+                                }
+                        }
+                }
+
+                $arItem['ARTICLE'] = false;
+                $arItem['PROPS'] = [];
+
+                if (!empty($arItem['DISPLAY_PROPERTIES'])) {
+                        foreach ($arItem['DISPLAY_PROPERTIES'] as $propKey => $arDispProp) {
+                                if ($propKey == "CML2_ARTICLE") {
+                                        $arItem['ARTICLE'] = $arDispProp;
+                                        unset($arItem['DISPLAY_PROPERTIES'][$propKey]);
+                                }
+                                if ('F' == $arDispProp['PROPERTY_TYPE'] || $arDispProp["CODE"] == $arParams["STIKERS_PROP"]) {
+                                        unset($arItem['DISPLAY_PROPERTIES'][$propKey]);
+                                }
+                        }
+                        $arItem['PROPS'] = TSolution::PrepareItemProps($arItem['DISPLAY_PROPERTIES']);
+                }
+
+                if ($arItem['IBLOCK_SECTION_ID']) {
+                        if ($arParams['SHOW_SECTION'] == 'Y' || $bShowHintTextItem) {
+                                $resGroups = CIBlockElement::GetElementGroups($arItem['ID'], true, array('ID'));
+                                while ($arGroup = $resGroups->Fetch()) {
+                                        $arItem['SECTIONS'][$arGroup['ID']] = $arGroup['ID'];
+                                        $arGoodsSectionsIDs[$arGroup['ID']] = $arGroup['ID'];
+                                }
+                        }
+
+                        /* get UF_INCLUDE_TEXT */
+                        if ($bShowHintTextItem) {
+                                $sectionHelpText = '';
+                                $sectionID = $arItem['SECTIONS'] ? reset($arItem['SECTIONS']) : $arItem['IBLOCK_SECTION_ID'];
+                                $arSection = TSolution\Cache::CIBlockSection_GetList(array('CACHE' => array("MULTI" => "N", "TAG" => TSolution\Cache::GetIBlockCacheTag($arParams["IBLOCK_ID"]))), array('GLOBAL_ACTIVE' => 'Y', "ID" => $sectionID, "IBLOCK_ID" => $arParams["IBLOCK_ID"]), false, array("ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "DEPTH_LEVEL", "LEFT_MARGIN", "RIGHT_MARGIN", "UF_INCLUDE_TEXT"));
+
+                                if (strlen($arSection['UF_INCLUDE_TEXT'])) {
+                                        $sectionHelpText = $arSection['UF_INCLUDE_TEXT'];
+                                }
+                                if (!$sectionHelpText) {
+                                        if ($arSection["DEPTH_LEVEL"] > 2) {
+                                                $arSectionParent = TSolution\Cache::CIBlockSection_GetList(array('CACHE' => array("MULTI" => "N", "TAG" => TSolution\Cache::GetIBlockCacheTag($arParams["IBLOCK_ID"]))), array('GLOBAL_ACTIVE' => 'Y', "ID" => $arSection["IBLOCK_SECTION_ID"], "IBLOCK_ID" => $arParams["IBLOCK_ID"]), false, array("ID", "IBLOCK_ID", "UF_INCLUDE_TEXT"));
+                                                if (strlen($arSectionParent['UF_INCLUDE_TEXT'])) {
+                                                        $sectionHelpText = $arSectionParent['UF_INCLUDE_TEXT'];
+                                                }
+
+                                                if (!$sectionHelpText) {
+                                                        $arSectionRoot = TSolution\Cache::CIBlockSection_GetList(array('CACHE' => array("MULTI" => "N", "TAG" => TSolution\Cache::GetIBlockCacheTag($arParams["IBLOCK_ID"]))), array('GLOBAL_ACTIVE' => 'Y', "<=LEFT_BORDER" => $arSection["LEFT_MARGIN"], ">=RIGHT_BORDER" => $arSection["RIGHT_MARGIN"], "DEPTH_LEVEL" => 1, "IBLOCK_ID" => $arParams["IBLOCK_ID"]), false, array("ID", "IBLOCK_ID", "UF_INCLUDE_TEXT"));
+                                                        if (strlen($arSectionRoot['UF_INCLUDE_TEXT'])) {
+                                                                $sectionHelpText = $arSectionRoot['UF_INCLUDE_TEXT'];
+                                                        }
+                                                }
+                                        } else {
+                                                $arSectionRoot = TSolution\Cache::CIBlockSection_GetList(array('CACHE' => array("MULTI" => "N", "TAG" => TSolution\Cache::GetIBlockCacheTag($arParams["IBLOCK_ID"]))), array('GLOBAL_ACTIVE' => 'Y', "<=LEFT_BORDER" => $arSection["LEFT_MARGIN"], ">=RIGHT_BORDER" => $arSection["RIGHT_MARGIN"], "DEPTH_LEVEL" => 1, "IBLOCK_ID" => $arParams["IBLOCK_ID"]), false, array("ID", "IBLOCK_ID", "UF_INCLUDE_TEXT"));
+                                                if (strlen($arSectionRoot['UF_INCLUDE_TEXT'])) {
+                                                        $sectionHelpText = $arSectionRoot['UF_INCLUDE_TEXT'];
+                                                }
+                                        }
+                                }
+                        }
+                        /* */
+                }
+
+                if ($bShowHintTextItem) {
+                        if ($arItem['DISPLAY_PROPERTIES']['INCLUDE_TEXT']['~VALUE']) {
+                                $arItem['INCLUDE_TEXT'] = $arItem['DISPLAY_PROPERTIES']['INCLUDE_TEXT']['~VALUE']['TEXT'];
+                        } elseif ($sectionHelpText) {
+                                $arItem['INCLUDE_TEXT'] = $sectionHelpText;
+                        } elseif ($arResult['INCLUDE_TEXT_FILE']) {
+                                $arItem['INCLUDE_TEXT'] = $arResult['INCLUDE_TEXT'];
+                        }
+                }
+
+                $arItem['LAST_ELEMENT'] = 'N';
+
+                /* get SKU for item */
+                $obSKU->setLinkedPropFromDisplayProps($arItem['DISPLAY_PROPERTIES']);
+                $obSKU->getItemsByProperty();
+                $arItem['SKU'] = [
+                        'CURRENT' => $obSKU->currentItem,
+                        'OFFERS' => $obSKU->items,
+                        'PROPS' => $obSKU->treeProps
+                ];
+                /* */
+
+                /* replace no-image with section picture */
+                if (
+                        $arParams["REPLACE_NOIMAGE_WITH_SECTION_PICTURE"]
+                        && !$arItem['PREVIEW_PICTURE'] && !$arItem['DETAIL_PICTURE']
+                        && ($arSections[$arItem['~IBLOCK_SECTION_ID']]['PICTURE']['src'] ?? false)
+                ) {
+                        $arPicture = TSolution\Product\Image::getPictureOrDetailPicture($arSections, $arItem);
+                        if (is_array($arPicture)) {
+                                $arItem['NO_IMAGE'] = [
+                                        'ID' => $arPicture['id'],
+                                        'SRC' => $arPicture['src'],
+                                ];
+
+                                if (isset($arItem['SKU']['CURRENT'])) {
+                                        $arItem['SKU']['CURRENT']['NO_IMAGE'] = $arItem['NO_IMAGE'];
+                                }
+                        }
+                }
+                /* */
+
+                $arNewItemsList[$key] = $arItem;
+        }
+
+        $arNewItemsList[$key]['LAST_ELEMENT'] = 'Y';
+        $arResult['ITEMS'] = $arNewItemsList;
+
+        unset($arNewItemsList);
+        if ($arGoodsSectionsIDs) {
+                $arGoodsSections = TSolution\Cache::CIBLockSection_GetList(array('CACHE' => array('TAG' => TSolution\Cache::GetIBlockCacheTag($arParams['IBLOCK_ID']), 'GROUP' => array('ID'), 'MULTI' => 'N', 'RESULT' => array('NAME'))), array('ID' => $arGoodsSectionsIDs), false, array('ID', 'NAME'));
+                foreach ($arResult['ITEMS'] as $key => $arItem) {
+                        if ($arItem['IBLOCK_SECTION_ID']) {
+                                foreach ($arItem['SECTIONS'] as $id => $name) {
+                                        $arResult['ITEMS'][$key]['SECTIONS'][$id] = $arGoodsSections[$id];
+                                }
+                        }
+                }
+        }
+
+        $arResult['CUSTOM_RESIZE_OPTIONS'] = array();
+        if ($arParams['USE_CUSTOM_RESIZE_LIST'] == 'Y') {
+                $arIBlockFields = CIBlock::GetFields($arParams["IBLOCK_ID"]);
+                if ($arIBlockFields['PREVIEW_PICTURE'] && $arIBlockFields['PREVIEW_PICTURE']['DEFAULT_VALUE']) {
+                        if ($arIBlockFields['PREVIEW_PICTURE']['DEFAULT_VALUE']['WIDTH'] && $arIBlockFields['PREVIEW_PICTURE']['DEFAULT_VALUE']['HEIGHT']) {
+                                $arResult['CUSTOM_RESIZE_OPTIONS'] = $arIBlockFields['PREVIEW_PICTURE']['DEFAULT_VALUE'];
+                        }
+                }
+        }
+}
+
+========== ACTIVE PREVIEW: PROPERTY PREPARATION ==========
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:6:if (!defined('B_PROLOG_INCLUD
+ED') || B_PROLOG_INCLUDED !== true) die();
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:7:/** @var CBitrixComponentTemp
+late $this */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:8:/** @var array $arParams */
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:9:/** @var array $arResult */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:10:/* TEMP STOCK DIAGNOSTIC */
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:11:foreach (($arResult['ITEMS']
+ ?? []) as $debugItem) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:12:    if ((int)$debugItem['ID'
+] !== 77466) continue;
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:13:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:14:    $debugData = [
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:15:        'ID' => $debugItem['
+ID'],
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:16:        'PROPERTY_CODE' => $
+arParams['PROPERTY_CODE'] ?? null,
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:17:        'PROPERTY' => $debug
+Item['PROPERTIES']['SORT_BY_STOCK'] ?? null,
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:18:        'DISPLAY_PROPERTY' =
+> $debugItem['DISPLAY_PROPERTIES']['SORT_BY_STOCK'] ?? null,
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:19:        'DISPLAY_KEYS' => ar
+ray_keys($debugItem['DISPLAY_PROPERTIES'] ?? []),
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:20:    ];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:21:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:22:    file_put_contents(
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:23:        sys_get_temp_dir() .
+ '/promkorp_stock_debug.json',
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:24:        json_encode($debugDa
+ta, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:32: 'OFFER_TREE_PROPS' => array
+('-'),
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:33:);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:34:$arParams = array_merge($arD
+efaultParams, $arParams);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:35:$bShowHintTextItem = in_arra
+y('INCLUDE_TEXT', $arParams['PROPERTY_CODE']);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:36:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:37:if (!empty($arResult['ITEMS'
+])) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:38: if ($bShowHintTextItem) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:39:         ob_start();
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:40:         $APPLICATION->IncludeCompo
+nent(
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:41:                 "bitrix:main.include",
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:42:                 "",
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:49:         $help_text = ob_get_conten
+ts();
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:50:         ob_end_clean();
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:51:         $bshowHelpTextFromFile = t
+rue;
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:52:         $arResult['INCLUDE_TEXT_FI
+LE'] = false;
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:53:         if (strlen(trim($help_text
+)) < 1) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:54:                 $bshowHelpTextFromFile =
+false;
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:55:         } else {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:56:                 $bIsBitrixDiv = (strpos($
+help_text, 'bx_incl_area') !== false);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:57:                 $textWithoutTags = strip_
+tags($help_text);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:61:         }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:62:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:63:         if ($bshowHelpTextFromFile
+) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:64:                 $arResult['INCLUDE_TEXT']
+ = $help_text;
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:65:                 $arResult['INCLUDE_TEXT_F
+ILE'] = true;
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:66:         }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:67: }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:68:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:69: /* get sku tree props */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:70: $obSKU = new TSolution\SKU(
+$arParams);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:73:                 '=IBLOCK_ID' => $arParams
+['SKU_IBLOCK_ID'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:74:                 'CODE' => $arParams['SKU_
+TREE_PROPS']
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:75:         ]);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:76:         $arResult['SKU_CONFIG'] =
+$obSKU->config;
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:77:         $arResult['SKU_CONFIG']['A
+DD_PICT_PROP'] = $arParams['ADD_PICT_PROP'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:78:         $arResult['SKU_CONFIG']['S
+HOW_GALLERY'] = $arParams['SHOW_GALLERY'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:79: }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:80: /* */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:81:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:82: /* get sections images */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:83: $arSections = TSolution\Pro
+duct\Image::getSectionsImages([
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:84:         'ITEMS' => $arResult['ITEM
+S'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:85: ]);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:86: /* */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:87:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:88: $arNewItemsList = $arGoodsS
+ectionsIDs = [];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:89: foreach ($arResult['ITEMS']
+ as $key => $arItem) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:90:         if (is_array($arItem['PROP
+ERTIES']['CML2_ARTICLE']['VALUE'])) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:91:                 $arItem['PROPERTIES']['CM
+L2_ARTICLE']['VALUE'] = reset($arItem['PROPERTIES']['CML2_ARTICLE']['VALUE']);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:92:                 $arResult['ITEMS'][$key][
+'PROPERTIES']['CML2_ARTICLE']['VALUE'] = $arItem['PROPERTIES']['CML2_ARTICLE']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:93:                 if ($arItem['DISPLAY_PROP
+ERTIES']['CML2_ARTICLE']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:94:                         $arItem['DISPLAY_PROPERT
+IES']['CML2_ARTICLE']['VALUE'] = reset($arItem['DISPLAY_PROPERTIES']['CML2_ARTICLE']['VALUE']);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:95:                         $arResult['ITEMS'][$key]
+['DISPLAY_PROPERTIES']['CML2_ARTICLE']['VALUE'] = $arItem['DISPLAY_PROPERTIES']['CML2_ARTICLE']['VALUE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:96:                 }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:97:         }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:98:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:99:         if ($arItem['DISPLAY_PROPE
+RTIES']['DEMO_URL']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:100:                        $arProp = $arItem['DISPL
+AY_PROPERTIES']['DEMO_URL'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:101:                        $arItem['DISPLAY_PROPERT
+IES']['DEMO_URL']['DISPLAY_VALUE'] = '<a rel="nofollow noopener" href="'.$arProp["VALUE"].'" target="_blank">'.$arProp["VALUE"].'</a>';
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:102:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:103:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:104:                if (($arItem['DETAIL_PICT
+URE'] && $arItem['PREVIEW_PICTURE']) || (!$arItem['DETAIL_PICTURE'] && $arItem['PREVIEW_PICTURE'])) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:105:                        $arItem['DETAIL_PICTURE'
+] = $arItem['PREVIEW_PICTURE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:106:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:107:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:108:                $arItem['GALLERY'] = TSol
+ution\Functions::getSliderForItem([
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:109:                        'TYPE' => 'catalog_block
+',
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:110:                        'PROP_CODE' => $arParams
+['ADD_PICT_PROP'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:111:                        // 'ADD_DETAIL_SLIDER' =
+> false,
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:112:                        'ITEM' => $arItem,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:113:                        'PARAMS' => $arParams,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:114:                ]);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:115:                array_splice($arItem['GAL
+LERY'], $arParams['MAX_GALLERY_ITEMS']);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:116:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:117:                if (!empty($arItem['DISPL
+AY_PROPERTIES'])) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:118:                        foreach ($arItem['DISPLA
+Y_PROPERTIES'] as $propKey => $arDispProp) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:119:                           if ('F' == $arDispProp[
+'PROPERTY_TYPE']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:120:
+unset($arItem['DISPLAY
+_PROPERTIES'][$propKey]);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:121:                           }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:122:                        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:123:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:124:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:125:                $arItem['ARTICLE'] = fals
+e;
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:126:                $arItem['PROPS'] = [];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:127:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:128:                if (!empty($arItem['DISPL
+AY_PROPERTIES'])) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:129:                        foreach ($arItem['DISPLA
+Y_PROPERTIES'] as $propKey => $arDispProp) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:130:                           if ($propKey == "CML2_A
+RTICLE") {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:131:
+$arItem['ARTICLE'] = $
+arDispProp;
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:132:
+unset($arItem['DISPLAY
+_PROPERTIES'][$propKey]);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:133:                           }
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:134:                           if ('F' == $arDispProp[
+'PROPERTY_TYPE'] || $arDispProp["CODE"] == $arParams["STIKERS_PROP"]) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:135:
+unset($arItem['DISPLAY
+_PROPERTIES'][$propKey]);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:136:                           }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:137:                        }
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:138:                        $arItem['PROPS'] = TSolu
+tion::PrepareItemProps($arItem['DISPLAY_PROPERTIES']);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:139:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:140:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:141:                if ($arItem['IBLOCK_SECTI
+ON_ID']) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:142:                        if ($arParams['SHOW_SECT
+ION'] == 'Y' || $bShowHintTextItem) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:143:                           $resGroups = CIBlockEle
+ment::GetElementGroups($arItem['ID'], true, array('ID'));
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:144:                           while ($arGroup = $resG
+roups->Fetch()) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:145:
+$arItem['SECTIONS'][$a
+rGroup['ID']] = $arGroup['ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:146:
+$arGoodsSectionsIDs[$a
+rGroup['ID']] = $arGroup['ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:147:                           }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:148:                        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:149:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:150:                        /* get UF_INCLUDE_TEXT *
+/
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:151:                        if ($bShowHintTextItem)
+{
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:152:                           $sectionHelpText = '';
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:153:                           $sectionID = $arItem['S
+ECTIONS'] ? reset($arItem['SECTIONS']) : $arItem['IBLOCK_SECTION_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:154:                           $arSection = TSolution\
+Cache::CIBlockSection_GetList(array('CACHE' => array("MULTI" => "N", "TAG" => TSolution\Cache::GetIBlockCacheTag($arParams["IBLOCK_ID"]))), array('GLOBAL_ACTIVE' => 'Y', "ID" => $
+sectionID, "IBLOCK_ID" => $arParams["IBLOCK_ID"]), false, array("ID", "IBLOCK_ID", "IBLOCK_SECTION_ID", "DEPTH_LEVEL", "LEFT_MARGIN", "RIGHT_MARGIN", "UF_INCLUDE_TEXT"));
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:155:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:156:                           if (strlen($arSection['
+UF_INCLUDE_TEXT'])) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:157:
+$sectionHelpText = $ar
+Section['UF_INCLUDE_TEXT'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:158:                           }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:181:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:182:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:183:                if ($bShowHintTextItem) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:184:                        if ($arItem['DISPLAY_PRO
+PERTIES']['INCLUDE_TEXT']['~VALUE']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:185:                           $arItem['INCLUDE_TEXT']
+ = $arItem['DISPLAY_PROPERTIES']['INCLUDE_TEXT']['~VALUE']['TEXT'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:186:                        } elseif ($sectionHelpTe
+xt) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:187:                           $arItem['INCLUDE_TEXT']
+ = $sectionHelpText;
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:188:                        } elseif ($arResult['INC
+LUDE_TEXT_FILE']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:189:                           $arItem['INCLUDE_TEXT']
+ = $arResult['INCLUDE_TEXT'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:190:                        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:191:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:192:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:193:                $arItem['LAST_ELEMENT'] =
+ 'N';
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:194:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:195:                /* get SKU for item */
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:196:                $obSKU->setLinkedPropFrom
+DisplayProps($arItem['DISPLAY_PROPERTIES']);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:197:                $obSKU->getItemsByPropert
+y();
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:198:                $arItem['SKU'] = [
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:199:                        'CURRENT' => $obSKU->cur
+rentItem,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:200:                        'OFFERS' => $obSKU->item
+s,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:201:                        'PROPS' => $obSKU->treeP
+rops
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:202:                ];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:203:                /* */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:205:                /* replace no-image with
+section picture */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:206:                if (
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:207:                        $arParams["REPLACE_NOIMA
+GE_WITH_SECTION_PICTURE"]
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:208:                        && !$arItem['PREVIEW_PIC
+TURE'] && !$arItem['DETAIL_PICTURE']
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:209:                        && ($arSections[$arItem[
+'~IBLOCK_SECTION_ID']]['PICTURE']['src'] ?? false)
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:210:                ) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:211:                        $arPicture = TSolution\P
+roduct\Image::getPictureOrDetailPicture($arSections, $arItem);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:212:                        if (is_array($arPicture)
+) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:213:                           $arItem['NO_IMAGE'] = [
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:214:
+'ID' => $arPicture['id
+'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:215:
+'SRC' => $arPicture['s
+rc'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:216:                           ];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:217:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:218:                           if (isset($arItem['SKU'
+]['CURRENT'])) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:219:
+$arItem['SKU']['CURREN
+T']['NO_IMAGE'] = $arItem['NO_IMAGE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:220:                           }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:221:                        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:222:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:223:                /* */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:224:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:225:                $arNewItemsList[$key] = $
+arItem;
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:226:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:227:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:228:        $arNewItemsList[$key]['LAS
+T_ELEMENT'] = 'Y';
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:229:        $arResult['ITEMS'] = $arNe
+wItemsList;
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:230:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:231:        unset($arNewItemsList);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:232:        if ($arGoodsSectionsIDs) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:233:                $arGoodsSections = TSolut
+ion\Cache::CIBLockSection_GetList(array('CACHE' => array('TAG' => TSolution\Cache::GetIBlockCacheTag($arParams['IBLOCK_ID']), 'GROUP' => array('ID'), 'MULTI' => 'N', 'RESULT' => a
+rray('NAME'))), array('ID' => $arGoodsSectionsIDs), false, array('ID', 'NAME'));
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:234:                foreach ($arResult['ITEMS
+'] as $key => $arItem) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:235:                        if ($arItem['IBLOCK_SECT
+ION_ID']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:236:                           foreach ($arItem['SECTI
+ONS'] as $id => $name) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:237:
+$arResult['ITEMS'][$ke
+y]['SECTIONS'][$id] = $arGoodsSections[$id];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:238:                           }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:239:                        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:240:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:241:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:242:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:243:        $arResult['CUSTOM_RESIZE_O
+PTIONS'] = array();
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:244:        if ($arParams['USE_CUSTOM_
+RESIZE_LIST'] == 'Y') {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:245:                $arIBlockFields = CIBlock
+::GetFields($arParams["IBLOCK_ID"]);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:246:                if ($arIBlockFields['PREV
+IEW_PICTURE'] && $arIBlockFields['PREVIEW_PICTURE']['DEFAULT_VALUE']) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:247:                        if ($arIBlockFields['PRE
+VIEW_PICTURE']['DEFAULT_VALUE']['WIDTH'] && $arIBlockFields['PREVIEW_PICTURE']['DEFAULT_VALUE']['HEIGHT']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:248:                           $arResult['CUSTOM_RESIZ
+E_OPTIONS'] = $arIBlockFields['PREVIEW_PICTURE']['DEFAULT_VALUE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:249:                        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:250:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:251:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\result_modifier.php:252:}
+
+
+PS C:\WINDOWS\system32>

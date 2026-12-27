@@ -1,0 +1,195 @@
+PS C:\WINDOWS\system32> $root = "H:\WEB\OSPanel\home\promkorp.local\public_html"
+>> $file = "$root\ajax\js_item_detail.php"
+>>
+>> Write-Host "`n========== ВЫЗОВЫ UPDATE STATUS ==========" -ForegroundColor Cyan
+>>
+>> Select-String -LiteralPath $file `
+>>     -Pattern 'UpdateStatus|js-replace-status|obElement|json_encode' `
+>>     -Context 2,3
+>>
+>> Write-Host "`n========== КАРТОЧКА MAIN: НАЧАЛО ==========" -ForegroundColor Cyan
+>>
+>> $file = "$root\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php"
+>> $c = Get-Content -LiteralPath $file
+>>
+>> for ($i = 0; $i -lt [Math]::Min(75, $c.Count); $i++) {
+>>     "{0,4}: {1}" -f ($i + 1), $c[$i]
+>> }
+>>
+>> Write-Host "`n========== КАРТОЧКА MAIN5: НАЧАЛО ==========" -ForegroundColor Cyan
+>>
+>> $file = "$root\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php"
+>> $c = Get-Content -LiteralPath $file
+>>
+>> for ($i = 130; $i -lt [Math]::Min(175, $c.Count); $i++) {
+>>     "{0,4}: {1}" -f ($i + 1), $c[$i]
+>> }
+
+========== ВЫЗОВЫ UPDATE STATUS ==========
+
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:376:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:377:        if (-1 < index) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:378:            UpdateStatus(index, '.js-replace-status:first')
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:379:            UpdateStatus(index, '.js-popup-block-adaptive .js-replace-status:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:380:            UpdateArticle(index, '.js-replace-article:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:381:            UpdateArticle(index, '.js-popup-block-adaptive .js-replace-article:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:382:            UpdatePrice(index, '.js-popup-price:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:446:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:447:    }
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:448:    UpdateStatus = function (index, selector) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:449:        const $status = wrapper.find(selector);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:450:        if ($status.length) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:451:            let value = $status.data('value');
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:508:                } else {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:509:                    $("h1, .catalog-detail__title span").html(skuName);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:510:                    document.title = skuWindowTitle + "" + obElement.POSTFIX;
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:511:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:512:            }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:513:        } else {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:534:                    if (obOffers[index].PREVIEW_TEXT.length) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:535:                        $previewTextBlock.html(obOffers[index].PREVIEW_TEXT);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:536:                    } else if (obElement.PREVIEW_TEXT.length) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:537:                        $previewTextBlock.html(obElement.PREVIEW_TEXT);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:538:                    }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:539:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:540:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:542:                    if (obOffers[index].DETAIL_TEXT.length) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:543:                        $detailTextBlock.html(obOffers[index].DETAIL_TEXT);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:544:                    } else if (obElement.DETAIL_TEXT.length) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:545:                        $detailTextBlock.html(obElement.DETAIL_TEXT);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:546:                    }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:547:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:548:            <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:850:        selectedValues = JSON.parse('<?=$arSelectedProps;?>'),
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:851:        obOffers = <?=CUtil::PhpToJSObject($arItems, false, true);?>,
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:852:        obElement = <?=CUtil::PhpToJSObject($arElement, false, true);?>,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:853:        strPropValue = '<?=$arPost['VALUE'];?>',
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:854:        depth = '<?=$arPost['DEPTH'];?>',
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:855:        wrapper = $(containerClass).closest('.js-popup-block'),
+
+========== КАРТОЧКА MAIN: НАЧАЛО ==========
+   1: <?
+   2: if(!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+   3: $this->setFrameMode(true);
+   4:
+   5: global $arTheme;
+   6: use \Bitrix\Main\Localization\Loc;
+   7:
+   8: $bOrderViewBasket = $arParams['ORDER_VIEW'];
+   9: $basketURL = isset($arTheme['BASKET_PAGE_URL']) && strlen(trim($arTheme['BASKET_PAGE_URL']['VALUE'])) ? $arTheme['BASKET_PAGE_URL']['VALUE'] : SITE_DIR.'cart/';
+  10: $dataItem = $bOrderViewBasket ? TSolution::getDataItem($arResult) : false;
+  11: $bOrderButton = $arResult['PROPERTIES']['FORM_ORDER']['VALUE_XML_ID'] == 'YES';
+  12: $bAskButton = $arResult['PROPERTIES']['FORM_QUESTION']['VALUE_XML_ID'] == 'YES';
+  13: $bOcbButton = $arParams['SHOW_ONE_CLINK_BUY'] != 'N';
+  14: $cntVisibleChars = TSolution\Functions::getCountDisplayProperties($arParams['VISIBLE_PROP_COUNT']) ?: 6;
+  15: $breadcrumbsPosition = TSolution::getFrontParametrValue('PAGE_TITLE') == '2' ? 'top' : 'bottom';
+  16: /*set array props for component_epilog*/
+  17: $templateData = array(
+  18:   'DETAIL_PAGE_URL' => $arResult['DETAIL_PAGE_URL'],
+  19:   'ORDER' => $bOrderViewBasket,
+  20:   'TIZERS' => array(
+  21:           'IBLOCK_ID' => $arResult['PROPERTIES']['LINK_TIZERS']['LINK_IBLOCK_ID'],
+  22:           'VALUE' => $arResult['TIZERS'],
+  23:   ),
+  24:   'FAQ' => TSolution\Functions::getCrossLinkedItems($arResult, array('LINK_FAQ'), [], $arParams),
+  25:   'REVIEWS' => TSolution\Functions::getCrossLinkedItems($arResult, array('LINK_REVIEWS'), [], $arParams),
+  26:   'VACANCY' => TSolution\Functions::getCrossLinkedItems($arResult, array('LINK_VACANCY'), [], $arParams),
+  27:   'PARTNERS' => TSolution\Functions::getCrossLinkedItems($arResult, array('LINK_PARTNERS'), [], $arParams),
+  28:   'SALE' => TSolution\Functions::getCrossLinkedItems($arResult, array('LINK_SALE'), array('LINK_GOODS', 'LINK_GOODS_FILTER'), $arParams),
+  29:   'NEWS' => TSolution\Functions::getCrossLinkedItems($arResult, array('LINK_NEWS'), array('LINK_GOODS', 'LINK_GOODS_FILTER'), $arParams),
+  30:   'STAFF' => TSolution\Functions::getCrossLinkedItems($arResult, array('LINK_STAFF'), array('LINK_GOODS', 'LINK_GOODS_FILTER'), $arParams),
+  31:   'ARTICLES' => TSolution\Functions::getCrossLinkedItems($arResult, array('LINK_ARTICLES'), array('LINK_GOODS', 'LINK_GOODS_FILTER'), $arParams),
+  32:   'PROJECTS' => TSolution\Functions::getCrossLinkedItems($arResult, array('LINK_PROJECTS'), array('LINK_GOODS', 'LINK_GOODS_FILTER'), $arParams),
+  33:   'SERVICES' => TSolution\Functions::getCrossLinkedItems($arResult, array('LINK_SERVICES'), array('LINK_GOODS', 'LINK_GOODS_FILTER'), $arParams),
+  34:   'SKU' => TSolution\Functions::getCrossLinkedItems($arResult, array('LINK_SKU'), [], $arParams),
+  35:   'GOODS' => TSolution\Functions::getCrossLinkedItems($arResult, array('LINK_GOODS', 'LINK_GOODS_FILTER'), array('LINK_GOODS'), $arParams),
+  36:   'PRICES' => TSolution\Functions::getCrossLinkedItems($arResult, array('LINK_PRICES'), [], $arParams),
+  37:   'TARIFFS' => TSolution\Functions::getCrossLinkedItems($arResult, array('LINK_TARIF'), [], $arParams),
+  38:     'SHOW_CHARACTERISTICS' => false,
+  39: );
+  40:
+  41: $article = $arResult['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+  42: $status = $arResult['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+  43: $statusCode = $arResult['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  44:
+  45: /* sku replace start */
+  46: $arCurrentOffer = $arResult['SKU']['CURRENT'];
+  47:
+  48: if ($arCurrentOffer) {
+  49:   $oid = \Bitrix\Main\Config\Option::get(VENDOR_MODULE_ID, 'CATALOG_OID', 'oid');
+  50:   if ($oid) {
+  51:           $arResult['DETAIL_PAGE_URL'].= '?'.$oid.'='.$arCurrentOffer['ID'];
+  52:           $arCurrentOffer['DETAIL_PAGE_URL'] = $arResult['DETAIL_PAGE_URL'];
+  53:   }
+  54:
+  55:   if ($arCurrentOffer["DISPLAY_PROPERTIES"]["ARTICLE"]["VALUE"]) {
+  56:           $article = $arCurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+  57:   }
+  58:   if ($arCurrentOffer["DISPLAY_PROPERTIES"]["STATUS"]["VALUE"]) {
+  59:           $status = $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+  60:           $statusCode = $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  61:   }
+  62:
+  63:   $arResult["DISPLAY_PROPERTIES"]["FORM_ORDER"] = $arCurrentOffer["DISPLAY_PROPERTIES"]["FORM_ORDER"];
+  64:   $arResult["DISPLAY_PROPERTIES"]["PRICE"] = $arCurrentOffer["DISPLAY_PROPERTIES"]["PRICE"];
+  65:
+  66:   if ($arParams['SHOW_SKU_DESCRIPTION'] === 'Y') {
+  67:           if (strlen($arCurrentOffer["PREVIEW_TEXT"])) {
+  68:                   $arResult["PREVIEW_TEXT"] = $arCurrentOffer["PREVIEW_TEXT"];
+  69:                   $arResult["PREVIEW_TEXT_TYPE"] = $arCurrentOffer["PREVIEW_TEXT_TYPE"];
+  70:           }
+  71:
+  72:           if (strlen($arCurrentOffer["DETAIL_TEXT"])) {
+  73:                   $arResult["DETAIL_TEXT"] = $arCurrentOffer["DETAIL_TEXT"];
+  74:                   $arResult["DETAIL_TEXT_TYPE"] = $arCurrentOffer["DETAIL_TEXT_TYPE"];
+  75:           }
+
+========== КАРТОЧКА MAIN5: НАЧАЛО ==========
+ 131:                   ),
+ 132:                   'BUTTONS' => $bannerButtons,
+ 133:                   'ATTR' => array(
+ 134:                           'ALT' => $atrAlt,
+ 135:                           'TITLE' => $atrTitle,
+ 136:                   ),
+ 137:                   'TOP_IMG' => $bTopImg,
+ 138:             'BREADCRUMBS_POSITION' => $breadcrumbsPosition,
+ 139:           ),
+ 140:   )); ?>
+ 141:   <? $this->EndViewTarget(); ?>
+ 142: <? endif; ?>
+ 143:
+ 144: <?
+ 145: $article = $arResult['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+ 146: $status = $arResult['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+ 147: $statusCode = $arResult['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+ 148: $statusCode = $arResult['DISPLAY_PROPERTIES']['LINK_COMPLECT']['VALUE_XML_ID'];
+ 149:
+ 150: /* sku replace start */
+ 151: $arCurrentOffer = $arResult['SKU']['CURRENT'];
+ 152: if ($arCurrentOffer) {
+ 153:   $oid = \Bitrix\Main\Config\Option::get('aspro.allcorp3', 'CATALOG_OID', 'oid');
+ 154:   if ($oid) {
+ 155:           $arResult['DETAIL_PAGE_URL'] .= '?' . $oid . '=' . $arCurrentOffer['ID'];
+ 156:           $arCurrentOffer['DETAIL_PAGE_URL'] = $arResult['DETAIL_PAGE_URL'];
+ 157:   }
+ 158:
+ 159:   if ($arCurrentOffer["DISPLAY_PROPERTIES"]["ARTICLE"]["VALUE"]) {
+ 160:           $article = $arCurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+ 161:   }
+ 162:   if ($arCurrentOffer["DISPLAY_PROPERTIES"]["STATUS"]["VALUE"]) {
+ 163:           $status = $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+ 164:           $statusCode = $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+ 165:   }
+ 166:
+ 167:   $arResult["DISPLAY_PROPERTIES"]["FORM_ORDER"] = $arCurrentOffer["DISPLAY_PROPERTIES"]["FORM_ORDER"];
+ 168:   $arResult["DISPLAY_PROPERTIES"]["PRICE"] = $arCurrentOffer["DISPLAY_PROPERTIES"]["PRICE"];
+ 169:   // $arResult["NAME"] = $arCurrentOffer["NAME"];
+ 170:
+ 171:   $arResult['OFFER_PROP'] = CAllcorp3::PrepareItemProps($arCurrentOffer['DISPLAY_PROPERTIES']);
+ 172:
+ 173:   $dataItem = ($bOrderViewBasket ? CAllcorp3::getDataItem($arCurrentOffer) : false);
+ 174: }
+ 175:
+
+
+PS C:\WINDOWS\system32>

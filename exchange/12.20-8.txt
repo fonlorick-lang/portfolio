@@ -1,0 +1,1013 @@
+PS C:\WINDOWS\system32> $roots = @(
+>>     "H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3",
+>>     "H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3"
+>> )
+>>
+>> $patterns = @(
+>>     "data-code",
+>>     "data-value",
+>>     "data-state",
+>>     "status-icon",
+>>     "statusCode",
+>>     "STATUS",
+>>     "js-item",
+>>     "offer"
+>> )
+>>
+>> Write-Host "`n========== JS: STATUS / DATA / OFFERS ==========" -ForegroundColor Cyan
+>>
+>> foreach ($root in $roots) {
+>>     Get-ChildItem -LiteralPath $root -Recurse -Filter "*.js" -File -ErrorAction SilentlyContinue |
+>>         Where-Object {
+>>             $_.Name -notmatch '\.min\.js$' -and
+>>             $_.FullName -notmatch '\\(cache|vendor|node_modules)\\'
+>>         } |
+>>         Select-String -Pattern $patterns -Context 2,3 |
+>>         ForEach-Object {
+>>             Write-Host "`n--- $($_.Path):$($_.LineNumber) [$($_.Pattern)] ---" -ForegroundColor Yellow
+>>             $_.Context.PreContext
+>>             $_.Line
+>>             $_.Context.PostContext
+>>         }
+>> }
+
+========== JS: STATUS / DATA / OFFERS ==========
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\script.js:64 [offer] ---
+  };
+  const handler = function () {
+    $(document).on("mouseenter", ".catalog-block__wrapper.has-offers", function () {
+      const _this = $(this);
+      const parent = _this.parent();
+      const bHovered = _this.data("hovered");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\script.js:84 [offer] ---
+      _this.attr("data-hovered", true);
+    });
+    $(document).on("mouseleave", ".catalog-block__wrapper.has-offers", function () {
+      const _this = $(this);
+
+      _this.css("height", "");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\script.js:114 [offer] ---
+        if (action === "compare") {
+
+          //Replacing the offer ID with the product ID
+          for (var key in basketParams["items"]) {
+            id = basketParams["items"][key]["ID"];
+            configItemID = $(".catalog-table__info[data-id=" + id + "] [data-action=compare]").data("id");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:1041 [STATUS] ---
+              $megaFixedNlo.removeClass("nlo-loadings");
+            },
+            complete: function (jqXHR, textStatus) {
+              if (textStatus === "success" || jqXHR.status == 404) {
+                var ob = BX.processHTML($.trim(jqXHR.responseText));
+                BX.ajax.processScripts(ob.SCRIPT);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:1042 [STATUS] ---
+            },
+            complete: function (jqXHR, textStatus) {
+              if (textStatus === "success" || jqXHR.status == 404) {
+                var ob = BX.processHTML($.trim(jqXHR.responseText));
+                BX.ajax.processScripts(ob.SCRIPT);
+                $megaFixedNlo.replaceWith(ob.HTML);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:1204 [STATUS] ---
+                        $headerFixedNlo.removeClass("nlo-loadings");
+                      },
+                      complete: function (jqXHR, textStatus) {
+                        if (textStatus === "success" || jqXHR.status == 404) {
+                          // stop ya metrika webvisor DOM indexer
+                          pauseYmObserver();
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:1205 [STATUS] ---
+                      },
+                      complete: function (jqXHR, textStatus) {
+                        if (textStatus === "success" || jqXHR.status == 404) {
+                          // stop ya metrika webvisor DOM indexer
+                          pauseYmObserver();
+
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:2147 [offer] ---
+        item.find(".opener_icon").addClass("opened");
+        item.parents("tr").addClass("nb");
+        item.parents("tr").next(".offer_stores").find(".stores_block_wrap").slideDown(200);
+      }
+    }
+    $("html,body").animate({ scrollTop: topPos - 80 }, 150);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:3210 [STATUS] ---
+                  $mobileMenuNlo.removeClass("nlo-loadings");
+                },
+                complete: function (jqXHR, textStatus) {
+                  if (textStatus === "success" || jqXHR.status == 404) {
+                    var ob = BX.processHTML($.trim(jqXHR.responseText));
+                    BX.ajax.processScripts(ob.SCRIPT);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:3211 [STATUS] ---
+                },
+                complete: function (jqXHR, textStatus) {
+                  if (textStatus === "success" || jqXHR.status == 404) {
+                    var ob = BX.processHTML($.trim(jqXHR.responseText));
+                    BX.ajax.processScripts(ob.SCRIPT);
+                    $mobileMenuNlo.replaceWith(ob.HTML);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:3548 [STATUS] ---
+    "date",
+    function (value, element, param) {
+      var status = false;
+      if (!value || value.length <= 0) {
+        status = true;
+      } else {
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:3550 [STATUS] ---
+      var status = false;
+      if (!value || value.length <= 0) {
+        status = true;
+      } else {
+        var re = new RegExp("^([0-9]{2})(.)([0-9]{2})(.)([0-9]{4})$");
+        var matches = re.exec(value);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:3556 [STATUS] ---
+        if (matches) {
+          var composedDate = new Date(matches[5], matches[3] - 1, matches[1]);
+          status =
+            composedDate.getMonth() == matches[3] - 1 &&
+            composedDate.getDate() == matches[1] &&
+            composedDate.getFullYear() == matches[5];
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:3562 [STATUS] ---
+        }
+      }
+      return status;
+    },
+    BX.message("JS_DATE")
+  );
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:3570 [STATUS] ---
+    "datetime",
+    function (value, element, param) {
+      var status = false;
+      if (!value || value.length <= 0) {
+        status = true;
+      } else {
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:3572 [STATUS] ---
+      var status = false;
+      if (!value || value.length <= 0) {
+        status = true;
+      } else {
+        var re = new RegExp("^([0-9]{2})(.)([0-9]{2})(.)([0-9]{4}) ([0-9]{1,2}):([0-9]{1,2})$");
+        var matches = re.exec(value);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:3578 [STATUS] ---
+        if (matches) {
+          var composedDate = new Date(matches[5], matches[3] - 1, matches[1], matches[6], matches[7]);
+          status =
+            composedDate.getMonth() == matches[3] - 1 &&
+            composedDate.getDate() == matches[1] &&
+            composedDate.getFullYear() == matches[5] &&
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:3586 [STATUS] ---
+        }
+      }
+      return status;
+    },
+    BX.message("JS_DATETIME")
+  );
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:4677 [data-value] ---
+        }),
+      })
+        .attr("data-value", selectOption.eq(i).val())
+        .appendTo(selectList);
+    }
+
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:4702 [data-value] ---
+          $("select").val(chooseItem).attr("selected", "selected");
+          selectHead.text($(this).find("span").text());
+          selectHead.attr("data-value", $(this).attr("data-value"));
+          $(this).addClass("active");
+          var _this = $(this);
+          selectList.slideUp(150, function () {
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\general.js:5330 [js-item] ---
+    if (arAsproOptions["COMPARE_ITEMS"].length > 0) {
+      for (var key in arAsproOptions["COMPARE_ITEMS"]) {
+        $(".js-item-action[data-action='compare']").each(function () {
+          if ($(this).data("item_compare") && $(this).data("item_compare").ID == arAsproOptions["COMPARE_ITEMS"][key]) {
+            $(this).parent().addClass("active");
+            $(this).addClass("active");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\index-tabs.js:47 [STATUS] ---
+                        let responseObj = xhr.response;
+                        obConfig["context"].classList.remove("loading-state");
+                        if (xhr.status != 200) {
+                                obConfig["context"].innerHTML =
+                                        "Error " + xhr.status + ": " + xhr.statusText;
+                        } else {
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\index-tabs.js:49 [STATUS] ---
+                        if (xhr.status != 200) {
+                                obConfig["context"].innerHTML =
+                                        "Error " + xhr.status + ": " + xhr.statusText;
+                        } else {
+                                const obData = BX.processHTML(responseObj);
+                                obConfig["context"].innerHTML = obData.HTML;
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\index-tabs.js:86 [data-code] ---
+                                                        $tabContainer.querySelectorAll(".tab-content-block");
+                                                const $curTab = $tabContainer.querySelector(
+                                                        ".tab-content-block[data-code='" + tabCode + "']"
+                                                );
+
+                                                // remove all class nav link
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\item-action.js:2 [js-item] ---
+$(document).ready(function () {
+  $(document).on("click", ".js-item-action", function () {
+    const action = $(this).data("action");
+    const _this = $(this);
+
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\item-action.js:35 [js-item] ---
+
+      if (BX.util.in_array(id, arAsproOptions["COMPARE_ITEMS"])) {
+        $(".js-item-action[data-id=" + id + "]").addClass("active");
+        $(".js-item-action[data-id=" + id + "]")
+          .parent()
+          .addClass("active");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\item-action.js:36 [js-item] ---
+      if (BX.util.in_array(id, arAsproOptions["COMPARE_ITEMS"])) {
+        $(".js-item-action[data-id=" + id + "]").addClass("active");
+        $(".js-item-action[data-id=" + id + "]")
+          .parent()
+          .addClass("active");
+        $(".js-item-action[data-id=" + id + "]").attr(
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\item-action.js:39 [js-item] ---
+          .parent()
+          .addClass("active");
+        $(".js-item-action[data-id=" + id + "]").attr(
+          "title",
+          $(".js-item-action[data-id=" + id + "]").data("title_compared")
+        );
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\item-action.js:41 [js-item] ---
+        $(".js-item-action[data-id=" + id + "]").attr(
+          "title",
+          $(".js-item-action[data-id=" + id + "]").data("title_compared")
+        );
+      } else {
+        $(".js-item-action[data-id=" + id + "]").removeClass("active");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\item-action.js:44 [js-item] ---
+        );
+      } else {
+        $(".js-item-action[data-id=" + id + "]").removeClass("active");
+        $(".js-item-action[data-id=" + id + "]")
+          .parent()
+          .removeClass("active");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\item-action.js:45 [js-item] ---
+      } else {
+        $(".js-item-action[data-id=" + id + "]").removeClass("active");
+        $(".js-item-action[data-id=" + id + "]")
+          .parent()
+          .removeClass("active");
+        $(".js-item-action[data-id=" + id + "]").attr("title", $(".js-item-action[data-id=" + id + "]").data("title"));
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\item-action.js:48 [js-item] ---
+          .parent()
+          .removeClass("active");
+        $(".js-item-action[data-id=" + id + "]").attr("title", $(".js-item-action[data-id=" + id + "]").data("title"));
+      }
+      if ($(".js-item-action[data-id=" + id + "] .info-buttons__item-text").length) {
+        $(".js-item-action[data-id=" + id + "] .info-buttons__item-text").text(
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\item-action.js:50 [js-item] ---
+        $(".js-item-action[data-id=" + id + "]").attr("title", $(".js-item-action[data-id=" + id + "]").data("title"));
+      }
+      if ($(".js-item-action[data-id=" + id + "] .info-buttons__item-text").length) {
+        $(".js-item-action[data-id=" + id + "] .info-buttons__item-text").text(
+          $(".js-item-action[data-id=" + id + "]").attr("title")
+        );
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\item-action.js:51 [js-item] ---
+      }
+      if ($(".js-item-action[data-id=" + id + "] .info-buttons__item-text").length) {
+        $(".js-item-action[data-id=" + id + "] .info-buttons__item-text").text(
+          $(".js-item-action[data-id=" + id + "]").attr("title")
+        );
+      }
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\item-action.js:52 [js-item] ---
+      if ($(".js-item-action[data-id=" + id + "] .info-buttons__item-text").length) {
+        $(".js-item-action[data-id=" + id + "] .info-buttons__item-text").text(
+          $(".js-item-action[data-id=" + id + "]").attr("title")
+        );
+      }
+      var eventdata = { action: "loadCompare", items: [item[0]] };
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\jquery.autocomplete.js:583 [STATUS] ---
+                    that.processResponse(result, q, cacheKey);
+                    options.onSearchComplete.call(that.element, q, result.suggestions);
+                }).fail(function (jqXHR, textStatus, errorThrown) {
+                    options.onSearchError.call(that.element, q, jqXHR, textStatus, errorThrown);
+                });
+            } else {
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\jquery.autocomplete.js:584 [STATUS] ---
+                    options.onSearchComplete.call(that.element, q, result.suggestions);
+                }).fail(function (jqXHR, textStatus, errorThrown) {
+                    options.onSearchError.call(that.element, q, jqXHR, textStatus, errorThrown);
+                });
+            } else {
+                options.onSearchComplete.call(that.element, q, []);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\jquery.counterup.js:9 [data-value] ---
+* Date: Nov 26, 2013
+*/
+!function(t){"use strict";t.fn.counterUp=function(e){var n=t.extend({time:400,delay:10},e);return this.each(function(){var e=t(this),u=n,a=function(){var t=u.time/u.delay,n=e.attr("data-value"),a=[n],r=/[0-9]+,[0-9]+/.test(n);n=n.replace(/,/g,"");for(var o=(/^[0-9]+$/.test(n),/^[0-9]+\.[0-9]+$/.test(n)),c=o?(n.split(".")[1]||[]).length:0,d=t;d>=1;d--){var i=parseInt(n/t*d);if(o&&(i=parseFloat(n/t*d).toFixed(c)),r)for(;/(\d+)(\d{3})/.test(i.toString());)i=i.toString().replace(/(\d+)(\d{3})/,"$1,$2");a.unshift(i)}e.data("counterup-nums",a),e.text("0");var s=function(){e.text(e.data("counterup-nums").shift()),e.data("counterup-nums").length?setTimeout(e.data("counterup-func"),u.delay):(delete e.data("counterup-nums"),e.data("counterup-nums",null),e.data("counterup-func",null))};e.data("counterup-func",s),setTimeout(e.data("counterup-func"),u.delay)};e.waypoint(a,{offset:"100%",triggerOnce:!0})})}}(jQuery);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\jquery.fancybox.js:1747 [STATUS] ---
+            $.extend({}, slide.opts.ajax.settings, {
+              url: slide.src,
+              success: function (data, textStatus) {
+                if (textStatus === "success") {
+                  self.setContent(slide, data);
+                }
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\jquery.fancybox.js:1748 [STATUS] ---
+              url: slide.src,
+              success: function (data, textStatus) {
+                if (textStatus === "success") {
+                  self.setContent(slide, data);
+                }
+              },
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\jquery.fancybox.js:1752 [STATUS] ---
+                }
+              },
+              error: function (jqXHR, textStatus) {
+                if (jqXHR && textStatus !== "abort") {
+                  self.setError(slide);
+                }
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\jquery.fancybox.js:1753 [STATUS] ---
+              },
+              error: function (jqXHR, textStatus) {
+                if (jqXHR && textStatus !== "abort") {
+                  self.setError(slide);
+                }
+              }
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\jquery.mCustomScrollbar.js:536 [STATUS] ---
+      /*
+                        plugin update method
+                        updates content and scrollbar(s) values, events and status
+                        ----------------------------------------
+                        usage: $(selector).mCustomScrollbar("update");
+                        */
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\rating_likes.js:312 [status-icon] ---
+                                                                        avatarNode,
+                                                                        BX.create("SPAN", {
+                                                                                props: {className: "bx-ilike-popup-avatar-status-icon"}
+                                                                        })
+                                                                ]
+                                                        }),
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\sly.js:1823 [STATUS] ---
+                        last = {};
+
+                        // Reset initialized status and return the instance
+                        self.initialized = 0;
+                        return self;
+                };
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\blocks\selectOffer.js:2 [offer] ---
+/*sku change props*/
+if (!("SelectOfferProp" in window) && typeof window.SelectOfferProp != "function") {
+  SelectOfferProp = function () {
+    // return false;
+    var _this = $(this),
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\blocks\selectOffer.js:3 [offer] ---
+/*sku change props*/
+if (!("SelectOfferProp" in window) && typeof window.SelectOfferProp != "function") {
+  SelectOfferProp = function () {
+    // return false;
+    var _this = $(this),
+      obParams = {},
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\blocks\selectOffer.js:25 [offer] ---
+      PRICE_PARAMS: item.find(".js-popup-price").data("price-config"),
+      ID: container.data("item-id"),
+      OFFER_ID: container.data("offer-id"),
+      SITE_ID: container.data("site-id"),
+      IBLOCK_ID: container.data("iblockid"),
+      SKU_IBLOCK_ID: container.data("offer-iblockid"),
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\blocks\selectOffer.js:28 [offer] ---
+      SITE_ID: container.data("site-id"),
+      IBLOCK_ID: container.data("iblockid"),
+      SKU_IBLOCK_ID: container.data("offer-iblockid"),
+      DEPTH: _this.closest(".sku-props__inner").index(),
+      VALUE: _this.data("onevalue"),
+      SHOW_GALLERY: arAsproOptions["THEME"]["SHOW_CATALOG_GALLERY_IN_LIST"],
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\blocks\selectOffer.js:62 [offer] ---
+
+    /* get sku */
+    if (window.obOffers && typeofExt(obOffers) === "array" && isActiveContainer) {
+      //from /ajax/js_item_detail.php
+      selectedValues = obSelect;
+      strPropValue = obParams["VALUE"];
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\js\blocks\selectOffer.js:84 [offer] ---
+    }
+  };
+  $(document).on("click", ".sku-props__value:not(.sku-props__value--active)", SelectOfferProp);
+}
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\components\aspro\theme.allcorp3\templates\.default\script.js:512 [data-code] ---
+    var tab = _this.data("tab");
+    if (tab) {
+      var targetTab = $(".style-switcher .subsection-block[data-code=" + tab + "]");
+      if (targetTab.length) {
+        targetTab.trigger("click");
+
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\components\aspro\theme.allcorp3\templates\.default\script.js:526 [data-code] ---
+  $(document).on("click", ".style-switcher .switcher__back-button", function () {
+    var _this = $(this);
+    var targetTab = $(".style-switcher .subsection-block[data-code=HEADER]");
+    if (targetTab.length) {
+      _this.closest(".item").hide();
+      targetTab.trigger("click");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\components\aspro\theme.allcorp3\templates\.default\js\widget.js:12 [data-code] ---
+// select thematic
+var selectThematic = function (thematic, bShowPresets) {
+  var $thematic = ($thematic = $(".presets .thematik .item[data-code=" + thematic + "]"));
+  if ($thematic.length) {
+    if (typeof arAsproOptions.THEMATICS.LIST[thematic] === "object") {
+      // thematic found
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\components\aspro\theme.allcorp3\templates\.default\js\widget.js:559 [STATUS] ---
+      dataType: "json",
+      success: function (response) {
+        if ("STATUS" in response) {
+          if (!$(".save_config_status").length)
+            $('<div class="save_config_status" style="display:none"><span></span></div>').appendTo(_this.parent());
+          if (response.STATUS === "OK") $(".save_config_status").addClass("success");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\components\aspro\theme.allcorp3\templates\.default\js\widget.js:560 [STATUS] ---
+      success: function (response) {
+        if ("STATUS" in response) {
+          if (!$(".save_config_status").length)
+            $('<div class="save_config_status" style="display:none"><span></span></div>').appendTo(_this.parent());
+          if (response.STATUS === "OK") $(".save_config_status").addClass("success");
+          else $(".save_config_status").addClass("error");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\components\aspro\theme.allcorp3\templates\.default\js\widget.js:561 [STATUS] ---
+        if ("STATUS" in response) {
+          if (!$(".save_config_status").length)
+            $('<div class="save_config_status" style="display:none"><span></span></div>').appendTo(_this.parent());
+          if (response.STATUS === "OK") $(".save_config_status").addClass("success");
+          else $(".save_config_status").addClass("error");
+
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\components\aspro\theme.allcorp3\templates\.default\js\widget.js:562 [STATUS] ---
+          if (!$(".save_config_status").length)
+            $('<div class="save_config_status" style="display:none"><span></span></div>').appendTo(_this.parent());
+          if (response.STATUS === "OK") $(".save_config_status").addClass("success");
+          else $(".save_config_status").addClass("error");
+
+          $(".save_config_status span").text(BX.message(response.MESSAGE));
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\components\aspro\theme.allcorp3\templates\.default\js\widget.js:563 [STATUS] ---
+            $('<div class="save_config_status" style="display:none"><span></span></div>').appendTo(_this.parent());
+          if (response.STATUS === "OK") $(".save_config_status").addClass("success");
+          else $(".save_config_status").addClass("error");
+
+          $(".save_config_status span").text(BX.message(response.MESSAGE));
+
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\components\aspro\theme.allcorp3\templates\.default\js\widget.js:565 [STATUS] ---
+          else $(".save_config_status").addClass("error");
+
+          $(".save_config_status span").text(BX.message(response.MESSAGE));
+
+          $(".save_config_status").fadeIn(600, function () {
+            timerHide = setTimeout(function () {
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\components\aspro\theme.allcorp3\templates\.default\js\widget.js:567 [STATUS] ---
+          $(".save_config_status span").text(BX.message(response.MESSAGE));
+
+          $(".save_config_status").fadeIn(600, function () {
+            timerHide = setTimeout(function () {
+              // here delayed functions in event
+              $(".save_config_status").fadeOut(600, function () {
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\components\aspro\theme.allcorp3\templates\.default\js\widget.js:570 [STATUS] ---
+            timerHide = setTimeout(function () {
+              // here delayed functions in event
+              $(".save_config_status").fadeOut(600, function () {
+                $(this).remove();
+
+                $(".style-switcher .parametrs .action_block").removeClass('can_save');
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\js\core_tree.js:1159 [data-value] ---
+                                                },
+                                                attrs: {
+                                                        'bx-data-value': value
+                                                },
+                                                events: {
+                                                        click: BX.proxy(this.DeleteItem, this)
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\js\core_tree.js:1255 [data-value] ---
+
+        BX.remove(BX.findParent(srcElement, {className: 'condition-item', tagName: 'span'}, 3));
+        BX.remove(BX.findChild(this.parentContainer, {tagName: 'input', attribute: {name: this.name+'[]', value: srcElement.getAttribute('bx-data-value')}}, 3));
+
+        BX.PreventDefault(e);
+};
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\js\core_tree.js:1424 [data-value] ---
+                                                },
+                                                attrs: {
+                                                        'bx-data-value': value
+                                                },
+                                                events: {
+                                                        click: BX.proxy(this.DeleteItem, this)
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\js\core_tree.js:1599 [data-value] ---
+
+        BX.remove(BX.findParent(srcElement, {className: 'condition-item', tagName: 'span'}, 3));
+        BX.remove(BX.findChild(this.parentContainer, {tagName: 'input', attribute: {name: this.name+'[]', value: srcElement.getAttribute('bx-data-value')}}, 3));
+
+        BX.PreventDefault(e);
+};
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\js\modalconditions_control.js:191 [offer] ---
+                                {
+                                        name = current.controlId.split(':');
+                                        if (name[1] && name[1] != this.data.iblockId && name[1] != this.data.offersIblockId)
+                                        {
+                                                return true;
+                                        }
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\js\notice.js:235 [STATUS] ---
+      var content = {
+        title: BX.message("NOTICE_REQUEST_ERROR"),
+        detail: xhr.status + ' ' + xhr.statusText,
+        image: svgError,
+      };
+
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\js\property\customfilter_control.js:192 [offer] ---
+                                {
+                                        name = current.controlId.split(':');
+                                        if (name[1] && name[1] != this.data.iblockId && name[1] != this.data.offersIblockId)
+                                        {
+                                                return true;
+                                        }
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\js\property\modalconditions_control.js:190 [offer] ---
+                                {
+                                        name = current.controlId.split(':');
+                                        if (name[1] && name[1] != this.data.iblockId && name[1] != this.data.offersIblockId)
+                                        {
+                                                return true;
+                                        }
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\js\settings\dragdrop_order\script.js:98 [data-value] ---
+                                baseNode.appendChild(
+                                        BX.create('DIV', {
+                                                attrs: {'data-value': this.items[k].value},
+                                                props: {
+                                                        className: 'dnd-order-draggable-control dnd-order-draggable-item ' + this.dragItemClassName
+                                                },
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\js\settings\dragdrop_order\script.js:139 [data-value] ---
+                        if (items.hasOwnProperty(k))
+                        {
+                                arr.push(items[k].getAttribute('data-value'));
+                        }
+                }
+
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\js\sort\Sortable.js:1686 [STATUS] ---
+          relativeScrollOffset = PositionGhostAbsolutely && ghostRelativeParent && getRelativeScrollOffset(ghostRelativeParent),
+          dx = (touch.clientX - tapEvt.clientX + fallbackOffset.x) / (scaleX || 1) + (relativeScrollOffset ? relativeScrollOffset[0] - ghostRelativeParentInitialScroll[0] : 0) / (scaleX || 1),
+          dy = (touch.clientY - tapEvt.clientY + fallbackOffset.y) / (scaleY || 1) + (relativeScrollOffset ? relativeScrollOffset[1] - ghostRelativeParentInitialScroll[1] : 0) / (scaleY || 1); // only set the status to dragging, when we are actually dragging
+
+        if (!Sortable.active && !awaitingDragStarted) {
+          if (fallbackTolerance && Math.max(Math.abs(touch.clientX - this._lastX), Math.abs(touch.clientY - this._lastY)) < fallbackTolerance) {
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\script.js:64 [offer] ---
+  };
+  const handler = function () {
+    $(document).on("mouseenter", ".catalog-block__wrapper.has-offers", function () {
+      const _this = $(this);
+      const parent = _this.parent();
+      const bHovered = _this.data("hovered");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\script.js:84 [offer] ---
+      _this.attr("data-hovered", true);
+    });
+    $(document).on("mouseleave", ".catalog-block__wrapper.has-offers", function () {
+      const _this = $(this);
+
+      _this.css("height", "");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\script.js:114 [offer] ---
+        if (action === "compare") {
+
+          //Replacing the offer ID with the product ID
+          for (var key in basketParams["items"]) {
+            id = basketParams["items"][key]["ID"];
+            configItemID = $(".catalog-table__info[data-id=" + id + "] [data-action=compare]").data("id");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:1041 [STATUS] ---
+              $megaFixedNlo.removeClass("nlo-loadings");
+            },
+            complete: function (jqXHR, textStatus) {
+              if (textStatus === "success" || jqXHR.status == 404) {
+                var ob = BX.processHTML($.trim(jqXHR.responseText));
+                BX.ajax.processScripts(ob.SCRIPT);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:1042 [STATUS] ---
+            },
+            complete: function (jqXHR, textStatus) {
+              if (textStatus === "success" || jqXHR.status == 404) {
+                var ob = BX.processHTML($.trim(jqXHR.responseText));
+                BX.ajax.processScripts(ob.SCRIPT);
+                $megaFixedNlo.replaceWith(ob.HTML);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:1204 [STATUS] ---
+                        $headerFixedNlo.removeClass("nlo-loadings");
+                      },
+                      complete: function (jqXHR, textStatus) {
+                        if (textStatus === "success" || jqXHR.status == 404) {
+                          // stop ya metrika webvisor DOM indexer
+                          pauseYmObserver();
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:1205 [STATUS] ---
+                      },
+                      complete: function (jqXHR, textStatus) {
+                        if (textStatus === "success" || jqXHR.status == 404) {
+                          // stop ya metrika webvisor DOM indexer
+                          pauseYmObserver();
+
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:2147 [offer] ---
+        item.find(".opener_icon").addClass("opened");
+        item.parents("tr").addClass("nb");
+        item.parents("tr").next(".offer_stores").find(".stores_block_wrap").slideDown(200);
+      }
+    }
+    $("html,body").animate({ scrollTop: topPos - 80 }, 150);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:3210 [STATUS] ---
+                  $mobileMenuNlo.removeClass("nlo-loadings");
+                },
+                complete: function (jqXHR, textStatus) {
+                  if (textStatus === "success" || jqXHR.status == 404) {
+                    var ob = BX.processHTML($.trim(jqXHR.responseText));
+                    BX.ajax.processScripts(ob.SCRIPT);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:3211 [STATUS] ---
+                },
+                complete: function (jqXHR, textStatus) {
+                  if (textStatus === "success" || jqXHR.status == 404) {
+                    var ob = BX.processHTML($.trim(jqXHR.responseText));
+                    BX.ajax.processScripts(ob.SCRIPT);
+                    $mobileMenuNlo.replaceWith(ob.HTML);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:3548 [STATUS] ---
+    "date",
+    function (value, element, param) {
+      var status = false;
+      if (!value || value.length <= 0) {
+        status = true;
+      } else {
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:3550 [STATUS] ---
+      var status = false;
+      if (!value || value.length <= 0) {
+        status = true;
+      } else {
+        var re = new RegExp("^([0-9]{2})(.)([0-9]{2})(.)([0-9]{4})$");
+        var matches = re.exec(value);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:3556 [STATUS] ---
+        if (matches) {
+          var composedDate = new Date(matches[5], matches[3] - 1, matches[1]);
+          status =
+            composedDate.getMonth() == matches[3] - 1 &&
+            composedDate.getDate() == matches[1] &&
+            composedDate.getFullYear() == matches[5];
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:3562 [STATUS] ---
+        }
+      }
+      return status;
+    },
+    BX.message("JS_DATE")
+  );
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:3570 [STATUS] ---
+    "datetime",
+    function (value, element, param) {
+      var status = false;
+      if (!value || value.length <= 0) {
+        status = true;
+      } else {
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:3572 [STATUS] ---
+      var status = false;
+      if (!value || value.length <= 0) {
+        status = true;
+      } else {
+        var re = new RegExp("^([0-9]{2})(.)([0-9]{2})(.)([0-9]{4}) ([0-9]{1,2}):([0-9]{1,2})$");
+        var matches = re.exec(value);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:3578 [STATUS] ---
+        if (matches) {
+          var composedDate = new Date(matches[5], matches[3] - 1, matches[1], matches[6], matches[7]);
+          status =
+            composedDate.getMonth() == matches[3] - 1 &&
+            composedDate.getDate() == matches[1] &&
+            composedDate.getFullYear() == matches[5] &&
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:3586 [STATUS] ---
+        }
+      }
+      return status;
+    },
+    BX.message("JS_DATETIME")
+  );
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:4677 [data-value] ---
+        }),
+      })
+        .attr("data-value", selectOption.eq(i).val())
+        .appendTo(selectList);
+    }
+
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:4702 [data-value] ---
+          $("select").val(chooseItem).attr("selected", "selected");
+          selectHead.text($(this).find("span").text());
+          selectHead.attr("data-value", $(this).attr("data-value"));
+          $(this).addClass("active");
+          var _this = $(this);
+          selectList.slideUp(150, function () {
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\general.js:5330 [js-item] ---
+    if (arAsproOptions["COMPARE_ITEMS"].length > 0) {
+      for (var key in arAsproOptions["COMPARE_ITEMS"]) {
+        $(".js-item-action[data-action='compare']").each(function () {
+          if ($(this).data("item_compare") && $(this).data("item_compare").ID == arAsproOptions["COMPARE_ITEMS"][key]) {
+            $(this).parent().addClass("active");
+            $(this).addClass("active");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\index-tabs.js:47 [STATUS] ---
+                        let responseObj = xhr.response;
+                        obConfig["context"].classList.remove("loading-state");
+                        if (xhr.status != 200) {
+                                obConfig["context"].innerHTML =
+                                        "Error " + xhr.status + ": " + xhr.statusText;
+                        } else {
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\index-tabs.js:49 [STATUS] ---
+                        if (xhr.status != 200) {
+                                obConfig["context"].innerHTML =
+                                        "Error " + xhr.status + ": " + xhr.statusText;
+                        } else {
+                                const obData = BX.processHTML(responseObj);
+                                obConfig["context"].innerHTML = obData.HTML;
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\index-tabs.js:86 [data-code] ---
+                                                        $tabContainer.querySelectorAll(".tab-content-block");
+                                                const $curTab = $tabContainer.querySelector(
+                                                        ".tab-content-block[data-code='" + tabCode + "']"
+                                                );
+
+                                                // remove all class nav link
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\item-action.js:2 [js-item] ---
+$(document).ready(function () {
+  $(document).on("click", ".js-item-action", function () {
+    const action = $(this).data("action");
+    const _this = $(this);
+
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\item-action.js:35 [js-item] ---
+
+      if (BX.util.in_array(id, arAsproOptions["COMPARE_ITEMS"])) {
+        $(".js-item-action[data-id=" + id + "]").addClass("active");
+        $(".js-item-action[data-id=" + id + "]")
+          .parent()
+          .addClass("active");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\item-action.js:36 [js-item] ---
+      if (BX.util.in_array(id, arAsproOptions["COMPARE_ITEMS"])) {
+        $(".js-item-action[data-id=" + id + "]").addClass("active");
+        $(".js-item-action[data-id=" + id + "]")
+          .parent()
+          .addClass("active");
+        $(".js-item-action[data-id=" + id + "]").attr(
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\item-action.js:39 [js-item] ---
+          .parent()
+          .addClass("active");
+        $(".js-item-action[data-id=" + id + "]").attr(
+          "title",
+          $(".js-item-action[data-id=" + id + "]").data("title_compared")
+        );
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\item-action.js:41 [js-item] ---
+        $(".js-item-action[data-id=" + id + "]").attr(
+          "title",
+          $(".js-item-action[data-id=" + id + "]").data("title_compared")
+        );
+      } else {
+        $(".js-item-action[data-id=" + id + "]").removeClass("active");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\item-action.js:44 [js-item] ---
+        );
+      } else {
+        $(".js-item-action[data-id=" + id + "]").removeClass("active");
+        $(".js-item-action[data-id=" + id + "]")
+          .parent()
+          .removeClass("active");
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\item-action.js:45 [js-item] ---
+      } else {
+        $(".js-item-action[data-id=" + id + "]").removeClass("active");
+        $(".js-item-action[data-id=" + id + "]")
+          .parent()
+          .removeClass("active");
+        $(".js-item-action[data-id=" + id + "]").attr("title", $(".js-item-action[data-id=" + id + "]").data("title"));
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\item-action.js:48 [js-item] ---
+          .parent()
+          .removeClass("active");
+        $(".js-item-action[data-id=" + id + "]").attr("title", $(".js-item-action[data-id=" + id + "]").data("title"));
+      }
+      if ($(".js-item-action[data-id=" + id + "] .info-buttons__item-text").length) {
+        $(".js-item-action[data-id=" + id + "] .info-buttons__item-text").text(
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\item-action.js:50 [js-item] ---
+        $(".js-item-action[data-id=" + id + "]").attr("title", $(".js-item-action[data-id=" + id + "]").data("title"));
+      }
+      if ($(".js-item-action[data-id=" + id + "] .info-buttons__item-text").length) {
+        $(".js-item-action[data-id=" + id + "] .info-buttons__item-text").text(
+          $(".js-item-action[data-id=" + id + "]").attr("title")
+        );
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\item-action.js:51 [js-item] ---
+      }
+      if ($(".js-item-action[data-id=" + id + "] .info-buttons__item-text").length) {
+        $(".js-item-action[data-id=" + id + "] .info-buttons__item-text").text(
+          $(".js-item-action[data-id=" + id + "]").attr("title")
+        );
+      }
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\item-action.js:52 [js-item] ---
+      if ($(".js-item-action[data-id=" + id + "] .info-buttons__item-text").length) {
+        $(".js-item-action[data-id=" + id + "] .info-buttons__item-text").text(
+          $(".js-item-action[data-id=" + id + "]").attr("title")
+        );
+      }
+      var eventdata = { action: "loadCompare", items: [item[0]] };
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\jquery.autocomplete.js:583 [STATUS] ---
+                    that.processResponse(result, q, cacheKey);
+                    options.onSearchComplete.call(that.element, q, result.suggestions);
+                }).fail(function (jqXHR, textStatus, errorThrown) {
+                    options.onSearchError.call(that.element, q, jqXHR, textStatus, errorThrown);
+                });
+            } else {
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\jquery.autocomplete.js:584 [STATUS] ---
+                    options.onSearchComplete.call(that.element, q, result.suggestions);
+                }).fail(function (jqXHR, textStatus, errorThrown) {
+                    options.onSearchError.call(that.element, q, jqXHR, textStatus, errorThrown);
+                });
+            } else {
+                options.onSearchComplete.call(that.element, q, []);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\jquery.counterup.js:9 [data-value] ---
+* Date: Nov 26, 2013
+*/
+!function(t){"use strict";t.fn.counterUp=function(e){var n=t.extend({time:400,delay:10},e);return this.each(function(){var e=t(this),u=n,a=function(){var t=u.time/u.delay,n=e.attr("data-value"),a=[n],r=/[0-9]+,[0-9]+/.test(n);n=n.replace(/,/g,"");for(var o=(/^[0-9]+$/.test(n),/^[0-9]+\.[0-9]+$/.test(n)),c=o?(n.split(".")[1]||[]).length:0,d=t;d>=1;d--){var i=parseInt(n/t*d);if(o&&(i=parseFloat(n/t*d).toFixed(c)),r)for(;/(\d+)(\d{3})/.test(i.toString());)i=i.toString().replace(/(\d+)(\d{3})/,"$1,$2");a.unshift(i)}e.data("counterup-nums",a),e.text("0");var s=function(){e.text(e.data("counterup-nums").shift()),e.data("counterup-nums").length?setTimeout(e.data("counterup-func"),u.delay):(delete e.data("counterup-nums"),e.data("counterup-nums",null),e.data("counterup-func",null))};e.data("counterup-func",s),setTimeout(e.data("counterup-func"),u.delay)};e.waypoint(a,{offset:"100%",triggerOnce:!0})})}}(jQuery);
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\jquery.fancybox.js:1747 [STATUS] ---
+            $.extend({}, slide.opts.ajax.settings, {
+              url: slide.src,
+              success: function (data, textStatus) {
+                if (textStatus === "success") {
+                  self.setContent(slide, data);
+                }
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\jquery.fancybox.js:1748 [STATUS] ---
+              url: slide.src,
+              success: function (data, textStatus) {
+                if (textStatus === "success") {
+                  self.setContent(slide, data);
+                }
+              },
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\jquery.fancybox.js:1752 [STATUS] ---
+                }
+              },
+              error: function (jqXHR, textStatus) {
+                if (jqXHR && textStatus !== "abort") {
+                  self.setError(slide);
+                }
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\jquery.fancybox.js:1753 [STATUS] ---
+              },
+              error: function (jqXHR, textStatus) {
+                if (jqXHR && textStatus !== "abort") {
+                  self.setError(slide);
+                }
+              }
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\jquery.mCustomScrollbar.js:536 [STATUS] ---
+      /*
+                        plugin update method
+                        updates content and scrollbar(s) values, events and status
+                        ----------------------------------------
+                        usage: $(selector).mCustomScrollbar("update");
+                        */
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\rating_likes.js:312 [status-icon] ---
+                                                                        avatarNode,
+                                                                        BX.create("SPAN", {
+                                                                                props: {className: "bx-ilike-popup-avatar-status-icon"}
+                                                                        })
+                                                                ]
+                                                        }),
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\sly.js:1823 [STATUS] ---
+                        last = {};
+
+                        // Reset initialized status and return the instance
+                        self.initialized = 0;
+                        return self;
+                };
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\blocks\selectOffer.js:2 [offer] ---
+/*sku change props*/
+if (!("SelectOfferProp" in window) && typeof window.SelectOfferProp != "function") {
+  SelectOfferProp = function () {
+    // return false;
+    var _this = $(this),
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\blocks\selectOffer.js:3 [offer] ---
+/*sku change props*/
+if (!("SelectOfferProp" in window) && typeof window.SelectOfferProp != "function") {
+  SelectOfferProp = function () {
+    // return false;
+    var _this = $(this),
+      obParams = {},
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\blocks\selectOffer.js:25 [offer] ---
+      PRICE_PARAMS: item.find(".js-popup-price").data("price-config"),
+      ID: container.data("item-id"),
+      OFFER_ID: container.data("offer-id"),
+      SITE_ID: container.data("site-id"),
+      IBLOCK_ID: container.data("iblockid"),
+      SKU_IBLOCK_ID: container.data("offer-iblockid"),
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\blocks\selectOffer.js:28 [offer] ---
+      SITE_ID: container.data("site-id"),
+      IBLOCK_ID: container.data("iblockid"),
+      SKU_IBLOCK_ID: container.data("offer-iblockid"),
+      DEPTH: _this.closest(".sku-props__inner").index(),
+      VALUE: _this.data("onevalue"),
+      SHOW_GALLERY: arAsproOptions["THEME"]["SHOW_CATALOG_GALLERY_IN_LIST"],
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\blocks\selectOffer.js:62 [offer] ---
+
+    /* get sku */
+    if (window.obOffers && typeofExt(obOffers) === "array" && isActiveContainer) {
+      //from /ajax/js_item_detail.php
+      selectedValues = obSelect;
+      strPropValue = obParams["VALUE"];
+
+--- H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\modules\aspro.allcorp3\install\wizards\aspro\allcorp3\site\templates\aspro-allcorp3\js\blocks\selectOffer.js:84 [offer] ---
+    }
+  };
+  $(document).on("click", ".sku-props__value:not(.sku-props__value--active)", SelectOfferProp);
+}
+PS C:\WINDOWS\system32>

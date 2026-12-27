@@ -1,0 +1,352 @@
+PS C:\WINDOWS\system32> $root = "H:\WEB\OSPanel\home\promkorp.local\public_html"
+>>
+>> $dir = "$root\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element"
+>>
+>> Write-Host "`n========== ФОРМИРОВАНИЕ СТАТУСА ==========" -ForegroundColor Cyan
+>>
+>> Get-ChildItem -LiteralPath $dir -Recurse -Filter "*.php" -File |
+>>     Select-String -Pattern '\$statusCode\s*=|\$status\s*=' -Context 5,8
+>>
+>> Write-Host "`n========== СТАТУС В AJAX ==========" -ForegroundColor Cyan
+>>
+>> $file = "$root\ajax\js_item_detail.php"
+>>
+>> Select-String -LiteralPath $file `
+>>     -Pattern 'STATUS|statusCode|UpdateStatus|obElement' `
+>>     -Context 3,5
+
+========== ФОРМИРОВАНИЕ СТАТУСА ==========
+
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:19: 'ORDER' => $bOrderViewBasket,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:20: 'SKU' => TSolution\Functions::getCr
+ossLinkedItems($arResult, array('LINK_SKU'), [], $arParams),
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:21:);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:22:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:23:$article = $arResult['DISPLAY_PROPER
+TIES']['ARTICLE']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:24:$status = $arResult['DISPLAY_PROPERT
+IES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:25:$statusCode = $arResult['DISPLAY_PRO
+PERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:26:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:27:/* sku replace start */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:28:$arCurrentOffer = $arResult['SKU']['
+CURRENT'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:29:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:30:if ($arCurrentOffer) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:31: $oid = \Bitrix\Main\Config\Option::
+get(VENDOR_MODULE_ID, 'CATALOG_OID', 'oid');
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:32: if ($oid) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:33:         $arResult['DETAIL_PAGE_URL'].= '?'
+.$oid.'='.$arCurrentOffer['ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:36:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:37: if ($arCurrentOffer["DISPLAY_PROPER
+TIES"]["ARTICLE"]["VALUE"]) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:38:         $article = $arCurrentOffer['DISPLA
+Y_PROPERTIES']['ARTICLE']['VALUE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:39: }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:40: if ($arCurrentOffer["DISPLAY_PROPER
+TIES"]["STATUS"]["VALUE"]) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:41:         $status = $arCurrentOffer['DISPLAY
+_PROPERTIES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:42:         $statusCode = $arCurrentOffer['DIS
+PLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:43: }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:44:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:45: $arResult["DISPLAY_PROPERTIES"]["FO
+RM_ORDER"] = $arCurrentOffer["DISPLAY_PROPERTIES"]["FORM_ORDER"];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:46: $arResult["DISPLAY_PROPERTIES"]["PR
+ICE"] = $arCurrentOffer["DISPLAY_PROPERTIES"]["PRICE"];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:47:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:48: if ($arParams['SHOW_SKU_DESCRIPTION
+'] === 'Y') {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:49:         if (strlen($arCurrentOffer["PREVIE
+W_TEXT"])) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\fast_view_1\template.php:50:                 $arResult["PREVIEW_TEXT"] = $arCu
+rrentOffer["PREVIEW_TEXT"];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:37:        'TARIFFS' => TSolution\Functions::getCross
+LinkedItems($arResult, array('LINK_TARIF'), [], $arParams),
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:38:    'SHOW_CHARACTERISTICS' => false,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:39:);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:40:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:41:$article = $arResult['DISPLAY_PROPERTIES'][
+'ARTICLE']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:42:$status = $arResult['DISPLAY_PROPERTIES']['
+STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:43:$statusCode = $arResult['DISPLAY_PROPERTIES
+']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:44:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:45:/* sku replace start */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:46:$arCurrentOffer = $arResult['SKU']['CURRENT
+'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:47:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:48:if ($arCurrentOffer) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:49:        $oid = \Bitrix\Main\Config\Option::get(VEN
+DOR_MODULE_ID, 'CATALOG_OID', 'oid');
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:50:        if ($oid) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:51:                $arResult['DETAIL_PAGE_URL'].= '?'.$oid.'
+='.$arCurrentOffer['ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:54:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:55:        if ($arCurrentOffer["DISPLAY_PROPERTIES"][
+"ARTICLE"]["VALUE"]) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:56:                $article = $arCurrentOffer['DISPLAY_PROPE
+RTIES']['ARTICLE']['VALUE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:57:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:58:        if ($arCurrentOffer["DISPLAY_PROPERTIES"][
+"STATUS"]["VALUE"]) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:59:                $status = $arCurrentOffer['DISPLAY_PROPER
+TIES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:60:                $statusCode = $arCurrentOffer['DISPLAY_PR
+OPERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:61:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:62:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:63:        $arResult["DISPLAY_PROPERTIES"]["FORM_ORDE
+R"] = $arCurrentOffer["DISPLAY_PROPERTIES"]["FORM_ORDER"];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:64:        $arResult["DISPLAY_PROPERTIES"]["PRICE"] =
+ $arCurrentOffer["DISPLAY_PROPERTIES"]["PRICE"];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:65:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:66:        if ($arParams['SHOW_SKU_DESCRIPTION'] ===
+'Y') {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:67:                if (strlen($arCurrentOffer["PREVIEW_TEXT"
+])) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main\template.php:68:                        $arResult["PREVIEW_TEXT"] = $arCurrentOf
+fer["PREVIEW_TEXT"];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:37:       'PRICES' => TSolution\Functions::getCross
+LinkedItems($arResult, array('LINK_PRICES'), [], $arParams),
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:38:       'TARIFFS' => TSolution\Functions::getCros
+sLinkedItems($arResult, array('LINK_TARIF'), [], $arParams),
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:39:);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:40:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:41:$article = $arResult['DISPLAY_PROPERTIES']
+['ARTICLE']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:42:$status = $arResult['DISPLAY_PROPERTIES'][
+'STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:43:$statusCode = $arResult['DISPLAY_PROPERTIE
+S']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:44:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:45:/* sku replace start */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:46:$arCurrentOffer = $arResult['SKU']['CURREN
+T'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:47:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:48:if ($arCurrentOffer) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:49:       $oid = \Bitrix\Main\Config\Option::get(VE
+NDOR_MODULE_ID, 'CATALOG_OID', 'oid');
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:50:       if ($oid) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:51:               $arResult['DETAIL_PAGE_URL'].= '?'.$oid.
+'='.$arCurrentOffer['ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:54:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:55:       if ($arCurrentOffer["DISPLAY_PROPERTIES"]
+["ARTICLE"]["VALUE"]) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:56:               $article = $arCurrentOffer['DISPLAY_PROP
+ERTIES']['ARTICLE']['VALUE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:57:       }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:58:       if ($arCurrentOffer["DISPLAY_PROPERTIES"]
+["STATUS"]["VALUE"]) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:59:               $status = $arCurrentOffer['DISPLAY_PROPE
+RTIES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:60:               $statusCode = $arCurrentOffer['DISPLAY_P
+ROPERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:61:       }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:62:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:63:       $arResult["DISPLAY_PROPERTIES"]["FORM_ORD
+ER"] = $arCurrentOffer["DISPLAY_PROPERTIES"]["FORM_ORDER"];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:64:       $arResult["DISPLAY_PROPERTIES"]["PRICE"]
+= $arCurrentOffer["DISPLAY_PROPERTIES"]["PRICE"];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:65:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:66:       if ($arParams['SHOW_SKU_DESCRIPTION'] ===
+ 'Y') {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:67:               if (strlen($arCurrentOffer["PREVIEW_TEXT
+"])) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main2\template.php:68:                       $arResult["PREVIEW_TEXT"] = $arCurrentO
+ffer["PREVIEW_TEXT"];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:36:       'PRICES' => TSolution\Functions::getCross
+LinkedItems($arResult, array('LINK_PRICES'), [], $arParams),
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:37:       'TARIFFS' => TSolution\Functions::getCros
+sLinkedItems($arResult, array('LINK_TARIF'), [], $arParams),
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:38:);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:39:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:40:$article = $arResult['DISPLAY_PROPERTIES']
+['ARTICLE']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:41:$status = $arResult['DISPLAY_PROPERTIES'][
+'STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:42:$statusCode = $arResult['DISPLAY_PROPERTIE
+S']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:43:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:44:/* sku replace start */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:45:$arCurrentOffer = $arResult['SKU']['CURREN
+T'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:46:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:47:if ($arCurrentOffer) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:48:       $oid = \Bitrix\Main\Config\Option::get(VE
+NDOR_MODULE_ID, 'CATALOG_OID', 'oid');
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:49:       if ($oid) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:50:               $arResult['DETAIL_PAGE_URL'].= '?'.$oid.
+'='.$arCurrentOffer['ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:53:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:54:       if ($arCurrentOffer["DISPLAY_PROPERTIES"]
+["ARTICLE"]["VALUE"]) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:55:               $article = $arCurrentOffer['DISPLAY_PROP
+ERTIES']['ARTICLE']['VALUE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:56:       }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:57:       if ($arCurrentOffer["DISPLAY_PROPERTIES"]
+["STATUS"]["VALUE"]) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:58:               $status = $arCurrentOffer['DISPLAY_PROPE
+RTIES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:59:               $statusCode = $arCurrentOffer['DISPLAY_P
+ROPERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:60:       }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:61:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:62:       $arResult["DISPLAY_PROPERTIES"]["FORM_ORD
+ER"] = $arCurrentOffer["DISPLAY_PROPERTIES"]["FORM_ORDER"];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:63:       $arResult["DISPLAY_PROPERTIES"]["PRICE"]
+= $arCurrentOffer["DISPLAY_PROPERTIES"]["PRICE"];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:64:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:65:       if ($arParams['SHOW_SKU_DESCRIPTION'] ===
+ 'Y') {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:66:               if (strlen($arCurrentOffer["PREVIEW_TEXT
+"])) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main3\template.php:67:                       $arResult["PREVIEW_TEXT"] = $arCurrentO
+ffer["PREVIEW_TEXT"];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main4\template.php:141:      <?$this->EndViewTarget();?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main4\template.php:142:<?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main4\template.php:143:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main4\template.php:144:<?
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main4\template.php:145:$article = $arResult['DISPLAY_PROPERTIES'
+]['ARTICLE']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main4\template.php:146:$status = $arResult['DISPLAY_PROPERTIES']
+['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main4\template.php:147:$statusCode = $arResult['DISPLAY_PROPERTI
+ES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main4\template.php:148:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main4\template.php:149:?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main4\template.php:150:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main4\template.php:151:<?// detail description
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main4\template.php:152:?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main4\template.php:153:<?$templateData['DETAIL_TEXT'] = boolval(
+strlen($arResult['DETAIL_TEXT']));?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main4\template.php:154:<?if (strlen($arResult['DETAIL_TEXT'])):?
+>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main4\template.php:155:      <?$this->SetViewTarget('PRODUCT_DETAIL_T
+EXT_INFO');?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:141:      <? $this->EndViewTarget(); ?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:142:<? endif; ?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:143:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:144:<?
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:145:$article = $arResult['DISPLAY_PROPERTIES'
+]['ARTICLE']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:146:$status = $arResult['DISPLAY_PROPERTIES']
+['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:147:$statusCode = $arResult['DISPLAY_PROPERTI
+ES']['STATUS']['VALUE_XML_ID'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:148:$statusCode = $arResult['DISPLAY_PROPERTI
+ES']['LINK_COMPLECT']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:149:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:150:/* sku replace start */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:151:$arCurrentOffer = $arResult['SKU']['CURRE
+NT'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:152:if ($arCurrentOffer) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:153:      $oid = \Bitrix\Main\Config\Option::get('
+aspro.allcorp3', 'CATALOG_OID', 'oid');
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:154:      if ($oid) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:155:              $arResult['DETAIL_PAGE_URL'] .= '?' . $
+oid . '=' . $arCurrentOffer['ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:156:              $arCurrentOffer['DETAIL_PAGE_URL'] = $a
+rResult['DETAIL_PAGE_URL'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:158:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:159:      if ($arCurrentOffer["DISPLAY_PROPERTIES"
+]["ARTICLE"]["VALUE"]) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:160:              $article = $arCurrentOffer['DISPLAY_PRO
+PERTIES']['ARTICLE']['VALUE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:161:      }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:162:      if ($arCurrentOffer["DISPLAY_PROPERTIES"
+]["STATUS"]["VALUE"]) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:163:              $status = $arCurrentOffer['DISPLAY_PROP
+ERTIES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:164:              $statusCode = $arCurrentOffer['DISPLAY_
+PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:165:      }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:166:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:167:      $arResult["DISPLAY_PROPERTIES"]["FORM_OR
+DER"] = $arCurrentOffer["DISPLAY_PROPERTIES"]["FORM_ORDER"];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:168:      $arResult["DISPLAY_PROPERTIES"]["PRICE"]
+ = $arCurrentOffer["DISPLAY_PROPERTIES"]["PRICE"];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:169:      // $arResult["NAME"] = $arCurrentOffer["
+NAME"];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:170:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:171:      $arResult['OFFER_PROP'] = CAllcorp3::Pre
+pareItemProps($arCurrentOffer['DISPLAY_PROPERTIES']);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.element\main5\template.php:172:
+
+========== СТАТУС В AJAX ==========
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:375:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:376:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:377:        if (-1 < index) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:378:            UpdateStatus(index, '.js-replace-status:first')
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:379:            UpdateStatus(index, '.js-popup-block-adaptive .js-replace-status:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:380:            UpdateArticle(index, '.js-replace-article:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:381:            UpdateArticle(index, '.js-popup-block-adaptive .js-replace-article:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:382:            UpdatePrice(index, '.js-popup-price:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:383:            UpdatePrice(index, '.js-popup-block-adaptive .js-popup-price:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:384:            UpdateItemInfoForBasket(index, '[data-item]:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:445:            }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:446:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:447:    }
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:448:    UpdateStatus = function (index, selector) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:449:        const $status = wrapper.find(selector);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:450:        if ($status.length) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:451:            let value = $status.data('value');
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:452:            let code = $status.data('code');
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:453:            let state = $status.data('state');
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:454:            $status.removeClass(state);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:455:            if (obOffers[index]['DISPLAY_PROPERTIES']['STATUS']['VALUE']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:456:                value = obOffers[index]['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:457:                state = obOffers[index]['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:458:            }
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:459:            $status.text(value);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:460:            $status.data('state', state);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:461:            $status.addClass(state);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:462:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:463:    }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:464:    UpdateArticle = function (index, selector) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:465:        const $article = wrapper.find(selector);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:466:        if ($article.length) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:507:                    wrapper.find('.js-popup-title').html(skuName);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:508:                } else {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:509:                    $("h1, .catalog-detail__title span").html(skuName);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:510:                    document.title = skuWindowTitle + "" + obElement.POSTFIX;
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:511:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:512:            }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:513:        } else {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:514:            if (arAsproOptions.THEME.CHANGE_TITLE_ITEM_LIST === 'Y') {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:515:                let skuName = typeof obOffers[index].IPROPERTY_VALUES === 'object' && obOffers[index].
+IPROPERTY_VALUES.ELEMENT_PAGE_TITLE ? obOffers[index].IPROPERTY_VALUES.ELEMENT_PAGE_TITLE : obOffers[index].NAME;
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:533:                if ($previewTextBlock.length) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:534:                    if (obOffers[index].PREVIEW_TEXT.length) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:535:                        $previewTextBlock.html(obOffers[index].PREVIEW_TEXT);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:536:                    } else if (obElement.PREVIEW_TEXT.length) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:537:                        $previewTextBlock.html(obElement.PREVIEW_TEXT);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:538:                    }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:539:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:540:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:541:                if ($detailTextBlock.length) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:542:                    if (obOffers[index].DETAIL_TEXT.length) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:543:                        $detailTextBlock.html(obOffers[index].DETAIL_TEXT);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:544:                    } else if (obElement.DETAIL_TEXT.length) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:545:                        $detailTextBlock.html(obElement.DETAIL_TEXT);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:546:                    }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:547:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:548:            <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:549:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:550:    }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:849:        arCanBuyValues = [],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:850:        selectedValues = JSON.parse('<?=$arSelectedProps;?>'),
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:851:        obOffers = <?=CUtil::PhpToJSObject($arItems, false, true);?>,
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:852:        obElement = <?=CUtil::PhpToJSObject($arElement, false, true);?>,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:853:        strPropValue = '<?=$arPost['VALUE'];?>',
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:854:        depth = '<?=$arPost['DEPTH'];?>',
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:855:        wrapper = $(containerClass).closest('.js-popup-block'),
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:856:        arFilter = {},
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:857:        tmpFilter = [];
+
+
+PS C:\WINDOWS\system32>

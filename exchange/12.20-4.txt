@@ -1,0 +1,385 @@
+PS C:\WINDOWS\system32> $root = "H:\WEB\OSPanel\home\promkorp.local\public_html"
+>> $base = "$root\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section"
+>>
+>> $files = @(
+>>     "$base\catalog_block\template.php",
+>>     "$base\catalog_list\template.php",
+>>     "$base\catalog_list_front\template.php",
+>>     "$base\catalog_table\template.php"
+>> )
+>>
+>> foreach ($file in $files) {
+>>     Write-Host "`n========== $file ==========" -ForegroundColor Cyan
+>>
+>>     Select-String -LiteralPath $file `
+>>         -Pattern '\$status\s*=|\$statusCode\s*=|showSchemaAvailabilityMeta|js-replace-status|data-state=|data-code=|data-value=' `
+>>         -Context 3,4
+>> }
+
+========== H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php ==========
+
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:130:    <div class="catalog-items <?=
+$templateName;?>_template <?=$arParams['IS_COMPACT_SLIDER'] ? 'compact-catalog-slider' : '';?> <?=$arParams['PICTURE_RATIO'] && $arParams['PICTURE_RATIO'] !== 'normal' ? 'ratio--'
+.$arParams['PICTURE_RATIO'] : '';?>">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:131:        <template class="props-te
+mplate"><?TSolution\Product\Template::showPropView(['VIEW' => TSolution\Product\Template::VIEW_BLOCK]);?></template>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:132:        <div class="fast_view_par
+ams" data-params="<?=urlencode(serialize($arTransferParams));?>"></div>
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:133:        <?if ($arResult['SKU_CONF
+IG']):?><div class="js-sku-config" data-value='<?=str_replace('\'', '"', CUtil::PhpToJSObject($arResult['SKU_CONFIG'], false, true));?>'></div><?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:134:        <div class="catalog-block
+ relative slide-nav-offset" <?if ($bUseSchema):?>itemscope itemtype="http://schema.org/ItemList"<?endif;?> >
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:135:            <?if ($bSlider):?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:136:                <?$sliderOptions
+= [
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:137:                    'loop' => $ar
+Params['SLIDER_LOOP'] === 'Y',
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:185:            $dataItem = ($bOrderV
+iewBasket ? TSolution::getDataItem($arItem) : false);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:186:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:187:            $article = $arItem['D
+ISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:188:            $status = $arItem['DI
+SPLAY_PROPERTIES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:189:            $statusCode = $arItem
+['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:190:            $bShowDetailLink = (!
+strlen($arItem['DETAIL_TEXT']) ? !$arResult['HIDE_LINK_WHEN_NO_DETAIL'] : true);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:191:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:192:            /* sku replace start
+*/
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:193:            $arCurrentOffer = $ar
+Item['SKU']['CURRENT'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:247:                    $article = $a
+rCurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:248:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:249:                if ($arCurrentOff
+er['DISPLAY_PROPERTIES']['STATUS']['VALUE']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:250:                    $status = $ar
+CurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:251:                    $statusCode =
+ $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:252:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:253:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:254:                $arItem['DISPLAY_
+PROPERTIES']['FORM_ORDER'] = $arCurrentOffer['DISPLAY_PROPERTIES']['FORM_ORDER'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:255:                $arItem['DISPLAY_
+PROPERTIES']['PRICE'] = $arCurrentOffer['DISPLAY_PROPERTIES']['PRICE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:375:
+               <?if (strlen($status)):?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:376:
+                   <div class="line-block__item font_13">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:377:
+                       <?if ($bUseSchema):?>
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:378:
+                           <?=TSolution\Functions::showSchemaAvailabilityMeta($statusCode);?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:379:
+                       <?endif;?>
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:380:
+                       <span class="status-icon <?=$statusCode;?> js-replace-status"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:381:
+                           data-state="<?=$statusCode;?>"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:382:
+                           data-code="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];?>"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:383:
+                           data-value="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE'];?>"
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:384:
+                           ><?=$status;?></span>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:385:
+                   </div>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:386:
+               <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:387:
+               <?// element article?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:389:
+                   <div class="line-block__item font_13 color_999">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:390:
+                       <span class="article"><?=GetMessage('S_ARTICLE');?>&nbsp;<span
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:391:
+                           class="js-replace-article"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:392:
+                           data-value="<?=$arItem['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];?>"
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:393:
+                           ><?=$article;?></span></span>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:394:
+                   </div>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:395:
+               <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_block\template.php:396:
+           </div>
+
+========== H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php ==========
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:60:    <div class="catalog-items <?=$t
+emplateName;?>_template <?=$arParams['IS_COMPACT_SLIDER'] ? 'compact-catalog-slider' : '';?>">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:61:        <template class="props-temp
+late"><?TSolution\Product\Template::showPropView(['VIEW' => TSolution\Product\Template::VIEW_LIST]);?></template>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:62:        <div class="fast_view_param
+s" data-params="<?=urlencode(serialize($arTransferParams));?>"></div>
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:63:        <?if ($arResult['SKU_CONFIG
+']):?><div class="js-sku-config" data-value='<?=str_replace('\'', '"', CUtil::PhpToJSObject($arResult['SKU_CONFIG'], false, true));?>'></div><?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:64:        <div class="catalog-list" <
+?if ($bUseSchema):?>itemscope itemtype="http://schema.org/ItemList"<?endif;?> >
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:65:            <div class="js_append a
+jax_load list <?=$gridClass;?>">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:66:    <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:67:        <?foreach ($arResult['ITEMS
+'] as $arItem):?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:80:            $dataItem = ($bOrderVie
+wBasket ? TSolution::getDataItem($arItem) : false);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:81:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:82:            $article = $arItem['DIS
+PLAY_PROPERTIES']['ARTICLE']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:83:            $status = $arItem['DISP
+LAY_PROPERTIES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:84:            $statusCode = $arItem['
+DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:85:            $bShowDetailLink = (!st
+rlen($arItem['DETAIL_TEXT']) ? !$arResult['HIDE_LINK_WHEN_NO_DETAIL'] : true);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:86:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:87:            /* sku replace start */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:88:            $arCurrentOffer = $arIt
+em['SKU']['CURRENT'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:143:                    $article = $ar
+CurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:144:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:145:                if ($arCurrentOffe
+r['DISPLAY_PROPERTIES']['STATUS']['VALUE']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:146:                    $status = $arC
+urrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:147:                    $statusCode =
+$arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:148:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:149:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:150:                $arItem['DISPLAY_P
+ROPERTIES']['FORM_ORDER'] = $arCurrentOffer['DISPLAY_PROPERTIES']['FORM_ORDER'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:151:                $arItem['DISPLAY_P
+ROPERTIES']['PRICE'] = $arCurrentOffer['DISPLAY_PROPERTIES']['PRICE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:239:
+              <?if (strlen($status)):?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:240:
+                  <div class="line-block__item font_13">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:241:
+                      <?if ($bUseSchema):?>
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:242:
+                          <?=TSolution\Functions::showSchemaAvailabilityMeta($statusCode);?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:243:
+                      <?endif;?>
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:244:
+                      <span class="status-icon <?=$statusCode;?> js-replace-status"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:245:
+                          data-state="<?=$statusCode;?>"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:246:
+                          data-code="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];?>"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:247:
+                          data-value="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE'];?>"
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:248:
+                          ><?=$status;?></span>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:249:
+                  </div>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:250:
+              <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:251:
+              <?// element article?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:253:
+                  <div class="line-block__item font_13 color_999">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:254:
+                      <span class="article"><?=GetMessage('S_ARTICLE');?>&nbsp;<span
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:255:
+                          class="js-replace-article"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:256:
+                          data-value="<?=$arItem['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];?>"
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:257:
+                          ><?=$article;?></span></span>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:258:
+                  </div>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:259:
+              <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list\template.php:260:
+          </div>
+
+========== H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php ==========
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:67:    <div class="catalog-items
+ catalog-items-long catalog-items-long--<?=$arParams['IMAGES_POSITION'];?> <?=$templateName;?>_template <?=$arParams['IS_COMPACT_SLIDER'] ? 'compact-catalog-slider' : '';?>">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:68:        <template class="prop
+s-template"><?TSolution\Product\Template::showPropView(['VIEW' => TSolution\Product\Template::VIEW_LIST]);?></template>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:69:        <div class="fast_view
+_params" data-params="<?=urlencode(serialize($arTransferParams));?>"></div>
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:70:        <?if ($arResult['SKU_
+CONFIG']):?><div class="js-sku-config" data-value='<?=str_replace('\'', '"', CUtil::PhpToJSObject($arResult['SKU_CONFIG'], false, true));?>'></div><?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:71:        <div class="catalog-l
+ist" <?if ($bUseSchema):?>itemscope itemtype="http://schema.org/ItemList"<?endif;?> >
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:72:            <div class="js_ap
+pend ajax_load list <?=$gridClass;?>">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:73:    <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:74:        <?foreach ($arResult[
+'ITEMS'] as $key => $arItem):?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:87:            $dataItem = ($bOr
+derViewBasket ? TSolution::getDataItem($arItem) : false);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:88:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:89:            $article = $arIte
+m['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:90:            $status = $arItem
+['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:91:            $statusCode = $ar
+Item['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:92:            $bShowDetailLink
+= (!strlen($arItem['DETAIL_TEXT']) ? !$arResult['HIDE_LINK_WHEN_NO_DETAIL'] : true);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:93:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:94:            /* sku replace st
+art */
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:95:            $arCurrentOffer =
+ $arItem['SKU']['CURRENT'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:150:                    $article
+ = $arCurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:151:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:152:                if ($arCurre
+ntOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:153:                    $status
+= $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:154:                    $statusC
+ode = $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:155:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:156:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:157:                $arItem['DIS
+PLAY_PROPERTIES']['FORM_ORDER'] = $arCurrentOffer['DISPLAY_PROPERTIES']['FORM_ORDER'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:158:                $arItem['DIS
+PLAY_PROPERTIES']['PRICE'] = $arCurrentOffer['DISPLAY_PROPERTIES']['PRICE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:247:
+                        <?if (strlen($status)):?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:248:
+                            <div class="line-block__item font_13">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:249:
+                                <?if ($bUseSchema):?>
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:250:
+                                    <?=TSolution\Functions::showSchemaAvailabilityMeta($statusCode);?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:251:
+                                <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:252:
+                                <span
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:253:
+                                    class="status-icon <?=$statusCode;?> js-replace-status"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:254:
+                                    data-state="<?=$statusCode;?>"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:255:
+                                    data-code="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];?>"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:256:
+                                    data-value="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE'];?>"
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:257:
+                                    ><?=$status;?></span>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:258:
+                            </div>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:259:
+                        <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:260:
+                        <?// element article?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:262:
+                            <div class="line-block__item font_13 color_999">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:263:
+                                <span class="article"><?=GetMessage('S_ARTICLE');?>&nbsp;<span
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:264:
+                                    class="js-replace-article"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:265:
+                                    data-value="<?=$arItem['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];?>"
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:266:
+                                    ><?=$article;?></span></span>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:267:
+                            </div>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:268:
+                        <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_list_front\template.php:269:
+                    </div>
+
+========== H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php ==========
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:75:    <div class="catalog-items <?=$
+templateName;?>_template <?=$arParams['IS_COMPACT_SLIDER'] ? 'compact-catalog-slider' : '';?>">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:76:        <template class="props-tem
+plate"><?TSolution\Product\Template::showPropView(['VIEW' => TSolution\Product\Template::VIEW_TABLE]);?></template>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:77:        <div class="fast_view_para
+ms" data-params="<?=urlencode(serialize($arTransferParams));?>"></div>
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:78:        <?if ($arResult['SKU_CONFI
+G']):?><div class="js-sku-config" data-value='<?=str_replace('\'', '"', CUtil::PhpToJSObject($arResult['SKU_CONFIG'], false, true));?>'></div><?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:79:        <div class="catalog-table
+<?= $bColProps ? ' catalog-table--hidden' : '';?>" <?if ($bUseSchema):?>itemscope itemtype="http://schema.org/ItemList"<?endif;?> >
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:80:            <?if ($bOptBuy):?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:81:                <div class="produc
+t-info-headnote opt-buy bordered rounded-4">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:82:                    <div class="li
+ne-block flexbox--justify-beetwen flex-1">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:163:            $dataItem = ($bOrderV
+iewBasket ? TSolution::getDataItem($arItem) : false);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:164:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:165:            $article = $arItem['D
+ISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:166:            $status = $arItem['DI
+SPLAY_PROPERTIES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:167:            $statusCode = $arItem
+['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:168:            $bShowDetailLink = (!
+strlen($arItem['DETAIL_TEXT']) ? !$arResult['HIDE_LINK_WHEN_NO_DETAIL'] : true);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:169:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:170:            /* sku replace start
+*/
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:171:            $arCurrentOffer = $ar
+Item['SKU']['CURRENT'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:226:                    $article = $a
+rCurrentOffer['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:227:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:228:                if ($arCurrentOff
+er['DISPLAY_PROPERTIES']['STATUS']['VALUE']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:229:                    $status = $ar
+CurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:230:                    $statusCode =
+ $arCurrentOffer['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:231:                }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:232:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:233:                $arItem['DISPLAY_
+PROPERTIES']['FORM_ORDER'] = $arCurrentOffer['DISPLAY_PROPERTIES']['FORM_ORDER'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:234:                $arItem['DISPLAY_
+PROPERTIES']['PRICE'] = $arCurrentOffer['DISPLAY_PROPERTIES']['PRICE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:323:
+                   <?if (strlen($status)):?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:324:
+                       <div class="line-block__item font_13">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:325:
+                           <?if ($bUseSchema):?>
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:326:
+                               <?=TSolution\Functions::showSchemaAvailabilityMeta($statusCode);?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:327:
+                           <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:328:
+                           <span
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:329:
+                            class="status-icon <?=$statusCode;?> js-replace-status"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:330:
+                            data-state="<?=$statusCode;?>"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:331:
+                            data-code="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];?>"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:332:
+                            data-value="<?=$arItem['DISPLAY_PROPERTIES']['STATUS']['VALUE'];?>"
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:333:
+                           ><?=$status;?></span>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:334:
+                       </div>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:335:
+                   <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:336:
+                   <?// element article?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:338:
+                       <div class="line-block__item font_13 color_999">
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:339:
+                           <span class="article"><?=GetMessage('S_ARTICLE');?>&nbsp;<span
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:340:
+                            class="js-replace-article"
+> H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:341:
+                            data-value="<?=$arItem['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];?>"
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:342:
+                           ><?=$article;?></span></span>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:343:
+                       </div>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:344:
+                   <?endif;?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\bitrix\templates\aspro-allcorp3\components\bitrix\catalog.section\catalog_table\template.php:345:
+               </div>
+
+
+PS C:\WINDOWS\system32>

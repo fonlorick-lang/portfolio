@@ -1,0 +1,202 @@
+PS C:\WINDOWS\system32> $file = "H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php"
+>>
+>> Select-String -LiteralPath $file `
+>>     -Pattern 'arElement|arItems|DISPLAY_PROPERTIES|STATUS|PROPERTY_CODE|GetProperties' `
+>>     -Context 3,5
+
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:80:}
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:81:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:82:/* get element */
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:83:$arElement = TSolution\Cache::CIBlockElement_GetList(
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:84:    [
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:85:        'CACHE' => [
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:86:            'TAG' => TSolution\Cache::GetIBlockCacheTag($arPost['IBLOCK_ID']),
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:87:            'MULTI' => 'N',
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:88:        ],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:109:);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:110:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:111:if (
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:112:    ($arElement['DETAIL_PICTURE'] && $arElement['PREVIEW_PICTURE'])
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:113:    || (!$arElement['DETAIL_PICTURE'] && $arElement['PREVIEW_PICTURE'])
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:114:) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:115:    $arElement['DETAIL_PICTURE'] = $arElement['PREVIEW_PICTURE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:116:}
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:117:if ($arElement['PROPERTY_'.$arPost['ADD_PICT_PROP'].'_VALUE']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:118:    $arElement['PROPERTIES'][$arPost['ADD_PICT_PROP']]['PROPERTY_TYPE'] = 'F';
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:119:    foreach ((array) $arElement['PROPERTY_'.$arPost['ADD_PICT_PROP'].'_VALUE'] as $value) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:120:        $arElement['PROPERTIES'][$arPost['ADD_PICT_PROP']]['VALUE'][] = $value;
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:121:    }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:122:}
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:123:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:124:// site name postfix
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:125:$arElement['POSTFIX'] = '';
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:126:if (
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:127:    $arSite
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:128:    && TSolution::GetFrontParametrValue('HIDE_SITE_NAME_TITLE') == 'N'
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:129:) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:130:    $arElement['POSTFIX'] = ' - '.$arSite['SITE_NAME'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:131:}
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:132:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:133:$obSKU->setLinkedPropFromArray($arLinkedProp);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:134:$obSKU->getItemsByProperty();
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:135:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:144:    ];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:145:}
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:146:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:147:$arItems = [];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:148:foreach ($obSKU->items as $arItem) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:149:    if ($arElement['DETAIL_PAGE_URL']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:150:        $arItem['DETAIL_PAGE_URL'] = $arElement['DETAIL_PAGE_URL'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:151:        if ($arPost['OID']) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:152:            $arItem['DETAIL_PAGE_URL'] .= '?'.$arPost['OID'].'='.$arItem['ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:153:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:154:    }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:155:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:160:                'ITEM' => $arItem,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:161:                'SHOW_SCHEMA' => false,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:162:                'RETURN' => true,
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:163:                'CATALOG_IBLOCK_ID' => $arElement['IBLOCK_ID'],
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:164:                'ITEM_ID' => $arElement['ID'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:165:            ],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:166:            $arAdditionalPriceParams
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:167:        )
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:168:    );
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:169:    $arItem['BASKET_HTML'] = TSolution\Functions::showBasketButton(
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:172:            [
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:173:                'ITEM' => $arItem,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:174:                'PARAMS' => $obSKU->config,
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:175:                'ORDER_BTN' => ($arItem['DISPLAY_PROPERTIES']['FORM_ORDER']['VALUE_XML_ID'] == 'YES'),
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:176:                'SHOW_COUNTER' => (isset($arPost['PARAMS']['SHOW_COUNTER']) && $arPost['PARAMS']['SHOW
+_COUNTER'] == 'Y'),
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:177:                'RETURN' => true,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:178:            ]
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:179:        )
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:180:    );
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:188:    if ($pictureID) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:189:        $arItem['PICTURE_SRC'] = CFile::GetPath($pictureID);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:190:    } else {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:191:        if ($arElement['PREVIEW_PICTURE']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:192:            $arItem['PREVIEW_PICTURE'] = $arElement['PREVIEW_PICTURE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:193:        } else {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:194:            if ($arPost['IMG_PARAMS']['NO_IMAGE']) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:195:                $arItem['NO_IMAGE'] = $arPost['IMG_PARAMS']['NO_IMAGE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:196:            }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:197:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:204:            'TYPE' => 'catalog_block',
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:205:            'PROP_CODE' => $arPost['ADD_PICT_PROP'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:206:            // 'ADD_DETAIL_SLIDER' => false,
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:207:            'ITEM' => $arElement,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:208:            'PARAMS' => $arParams,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:209:        ]);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:210:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:211:        if ($pictureID) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:212:            $arPicture = CFile::GetFileArray($pictureID);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:213:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:214:            $alt = $arPicture['DESCRIPTION'] ?: $arPicture['ALT'] ?: ($bChangeTitle ? $arItem['NAME']
+: $arElement['NAME']);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:215:            $title = $arPicture['DESCRIPTION'] ?: $arPicture['TITLE'] ?: ($bChangeTitle ? $arItem['NAM
+E'] : $arElement['NAME']);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:216:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:217:            $arPicture['TITLE'] = $title;
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:218:            $arPicture['ALT'] = $alt;
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:219:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:220:            array_unshift($arItem['GALLERY'], $arPicture);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:236:                    'ITEM' => $arItem,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:237:                    'PARAMS' => $arPost['PARAMS'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:238:                    'RETURN' => true,
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:239:                    'CATALOG_IBLOCK_ID' => $arElement['IBLOCK_ID'],
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:240:                    'ITEM_ID' => $arElement['ID'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:241:                ]
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:242:            )
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:243:        );
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:244:    } else {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:245:        $arItem['ICONS_HTML'] = TSolution\Functions::showSideIcons([
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:246:            'ITEM' => $arItem,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:247:            'PARAMS' => $arPost['PARAMS'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:248:            'RETURN' => true,
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:249:            'CATALOG_IBLOCK_ID' => $arElement['IBLOCK_ID'],
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:250:            'ITEM_ID' => $arElement['ID'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:251:        ]);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:252:    }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:253:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:254:    $arItem['BASKET_JSON'] = TSolution::getDataItem($arItem, false);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:255:    if ($arItem['DETAIL_PAGE_URL']) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:256:        $arItem['BASKET_JSON']['DETAIL_PAGE_URL'] = $arItem['DETAIL_PAGE_URL'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:257:    }
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:258:    $arItem['OFFER_PROP'] = TSolution::PrepareItemProps($arItem['DISPLAY_PROPERTIES']);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:259:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:260:    // grupper
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:261:    if ($isDetail) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:262:        $grupperProps = TSolution\Grupper::get($arPost['SITE_ID']);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:263:        if ($grupperProps) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:290:                'aspro:props.group.'.TSolution::themesSolutionName,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:291:                '',
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:292:                [
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:293:                    'DISPLAY_PROPERTIES' => $arItem['OFFER_PROP'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:294:                    'IBLOCK_ID' => $arPost['SKU_IBLOCK_ID'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:295:                    'MODULE_ID' => TSolution::moduleID,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:296:                    'SHOW_HINTS' => $arPost['PARAMS']['SHOW_HINTS'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:297:                    'OFFERS_MODE' => 'Y',
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:298:                    'PROPERTIES_DISPLAY_TYPE' => $arPost['PARAMS']['PROPERTIES_DISPLAY_TYPE'],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:305:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:306:    }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:307:
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:308:    $arItems[] = $arItem;
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:309:}
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:310:?>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:311:<script>
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:312:    GetRowValues = function (arFilter, index) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:313:        var i = 0,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:375:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:376:
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:377:        if (-1 < index) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:378:            UpdateStatus(index, '.js-replace-status:first')
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:379:            UpdateStatus(index, '.js-popup-block-adaptive .js-replace-status:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:380:            UpdateArticle(index, '.js-replace-article:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:381:            UpdateArticle(index, '.js-popup-block-adaptive .js-replace-article:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:382:            UpdatePrice(index, '.js-popup-price:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:383:            UpdatePrice(index, '.js-popup-block-adaptive .js-popup-price:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:384:            UpdateItemInfoForBasket(index, '[data-item]:first')
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:445:            }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:446:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:447:    }
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:448:    UpdateStatus = function (index, selector) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:449:        const $status = wrapper.find(selector);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:450:        if ($status.length) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:451:            let value = $status.data('value');
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:452:            let code = $status.data('code');
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:453:            let state = $status.data('state');
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:454:            $status.removeClass(state);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:455:            if (obOffers[index]['DISPLAY_PROPERTIES']['STATUS']['VALUE']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:456:                value = obOffers[index]['DISPLAY_PROPERTIES']['STATUS']['VALUE'];
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:457:                state = obOffers[index]['DISPLAY_PROPERTIES']['STATUS']['VALUE_XML_ID'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:458:            }
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:459:            $status.text(value);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:460:            $status.data('state', state);
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:461:            $status.addClass(state);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:462:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:463:    }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:464:    UpdateArticle = function (index, selector) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:465:        const $article = wrapper.find(selector);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:466:        if ($article.length) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:467:            let value = $article.data('value');
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:468:            if (obOffers[index]['DISPLAY_PROPERTIES']['ARTICLE']['VALUE']) {
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:469:                value = obOffers[index]['DISPLAY_PROPERTIES']['ARTICLE']['VALUE'];
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:470:            }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:471:            $article.text(value);
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:472:        }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:473:    }
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:474:    UpdatePrice = function (index, selector) {
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:848:        containerClass = '.sku-props.js-selected',
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:849:        arCanBuyValues = [],
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:850:        selectedValues = JSON.parse('<?=$arSelectedProps;?>'),
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:851:        obOffers = <?=CUtil::PhpToJSObject($arItems, false, true);?>,
+> H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:852:        obElement = <?=CUtil::PhpToJSObject($arElement, false, true);?>,
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:853:        strPropValue = '<?=$arPost['VALUE'];?>',
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:854:        depth = '<?=$arPost['DEPTH'];?>',
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:855:        wrapper = $(containerClass).closest('.js-popup-block'),
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:856:        arFilter = {},
+  H:\WEB\OSPanel\home\promkorp.local\public_html\ajax\js_item_detail.php:857:        tmpFilter = [];
+
+
+PS C:\WINDOWS\system32>
