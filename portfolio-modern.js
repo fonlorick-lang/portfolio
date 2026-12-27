@@ -29,6 +29,8 @@
   let visible = true;
   let touching = false;
   let period = 0;
+  let mouseDrag = null;
+  let suppressClick = false;
 
   const copies = originals.map(tile => {
     const copy = tile.cloneNode(true);
@@ -64,6 +66,65 @@
   viewport.addEventListener("touchend", endTouch, { passive: true });
   viewport.addEventListener("touchcancel", endTouch, { passive: true });
 
+
+  function moveTo(next) {
+    const max = viewport.scrollWidth - viewport.clientWidth;
+    position = !motion.matches && period > 0
+      ? ((next % period) + period) % period
+      : Math.max(0, Math.min(max, next));
+    viewport.scrollLeft = position;
+  }
+
+  viewport.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "mouse" || event.button !== 0 || !event.isPrimary) return;
+    suppressClick = false;
+    mouseDrag = { id: event.pointerId, x: event.clientX, start: viewport.scrollLeft, moved: false };
+  });
+
+  window.addEventListener("pointermove", event => {
+    if (!mouseDrag || event.pointerId !== mouseDrag.id) return;
+    const dx = event.clientX - mouseDrag.x;
+    if (!mouseDrag.moved && Math.abs(dx) < 6) return;
+    if (!mouseDrag.moved) {
+      mouseDrag.moved = true;
+      viewport.classList.add("pf-is-dragging");
+      viewport.setPointerCapture(event.pointerId);
+    }
+    event.preventDefault();
+    moveTo(mouseDrag.start - dx);
+  }, { passive: false });
+
+  function endDrag(event) {
+    if (!mouseDrag || (event.type !== "blur" && event.pointerId !== mouseDrag.id)) return;
+    if (mouseDrag.moved) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 250);
+    }
+    mouseDrag = null;
+    viewport.classList.remove("pf-is-dragging");
+    previousTime = null;
+  }
+
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+  window.addEventListener("blur", endDrag);
+  viewport.addEventListener("lostpointercapture", endDrag);
+  viewport.addEventListener("dragstart", event => event.preventDefault());
+  viewport.addEventListener("click", event => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+  viewport.addEventListener("wheel", event => {
+    if (!event.shiftKey || event.ctrlKey) return;
+    const delta = event.deltaX || event.deltaY;
+    if (!delta) return;
+    event.preventDefault();
+    const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientWidth : 1;
+    moveTo(viewport.scrollLeft + delta * scale);
+  }, { passive: false });
+
   function advance(time) {
     const elapsed = previousTime === null ? 0 : Math.min(time - previousTime, 50);
     previousTime = time;
@@ -71,7 +132,7 @@
     const keyboardFocus = viewport.contains(element) && element.matches(":focus-visible");
     const actual = viewport.scrollLeft;
     if (Math.abs(actual - position) > 2) position = actual;
-    if (!motion.matches && visible && !touching && !keyboardFocus && !document.hidden && period > 0) {
+    if (!motion.matches && visible && !touching && !mouseDrag && !keyboardFocus && !document.hidden && period > 0) {
       position = (position + elapsed * speed / 1000) % period;
       viewport.scrollLeft = position;
     }

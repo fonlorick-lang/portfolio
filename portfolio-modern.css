@@ -317,3 +317,11 @@ main > section.section:nth-of-type(even) { background: #eeeee5; }
   animation-delay: .27s;
 }
 .pf-focus-areas span { color: #c3d8a9; }
+
+@media (pointer: fine) {
+  .pf-gallery-window, .pf-gallery .pf-tile { cursor: grab; }
+  .pf-gallery-window.pf-is-dragging, .pf-gallery-window.pf-is-dragging .pf-tile {
+    cursor: grabbing;
+    user-select: none;
+  }
+}
