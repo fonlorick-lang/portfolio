@@ -360,3 +360,46 @@ main > section.section:nth-of-type(even) { background: #eeeee5; }
 }
 .pf-channel-overview img { display: block; width: 100%; height: auto; border-radius: 4px; cursor: auto; }
 .pf-channel-overview figcaption { padding: 8px 8px 2px; color: var(--muted); font-size: 12px !important; text-align: right; }
+
+/* Click-to-zoom images share a restrained, context-specific light effect. */
+img.pf-zoomable { cursor: zoom-in !important; }
+img.pf-zoomable:focus-visible { outline: 2px solid #79934d; outline-offset: -3px; }
+.project:has(img.pf-zoomable)::after { content: none !important; }
+.pf-image-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+  --glow-color: #fffce9;
+  --glow-angle: 117deg;
+  --glow-duration: 950ms;
+}
+.pf-image-glow[data-variant="screen"] {
+  --glow-color: #eaf5ff;
+  --glow-angle: 135deg;
+  --glow-duration: 800ms;
+}
+.pf-image-glow[data-variant="art"] {
+  --glow-color: #f0f9dc;
+  --glow-angle: 107deg;
+  --glow-duration: 1050ms;
+}
+.pf-image-glow::before,
+.pf-image-glow::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.pf-image-glow::before {
+  background: linear-gradient(var(--glow-angle), transparent 25%, color-mix(in srgb, var(--glow-color) 45%, transparent) 46%, transparent 65%);
+  transform: translateX(-120%);
+  animation: pf-image-sheen var(--glow-duration) cubic-bezier(.22,.62,.27,1) both;
+}
+.pf-image-glow::after {
+  background: radial-gradient(ellipse at 86% 9%, color-mix(in srgb,var(--glow-color) 31%, transparent), transparent 44%);
+  animation: pf-image-glint var(--glow-duration) ease-out both;
+}
+@keyframes pf-image-sheen { to { transform: translateX(120%); } }
+@keyframes pf-image-glint { 0%, 100% { opacity: 0; } 38% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .pf-image-glow::before { display: none; }
+  .pf-image-glow::after { animation: none; opacity: .48; }
+}

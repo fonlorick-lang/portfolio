@@ -141,3 +141,78 @@
 
   requestAnimationFrame(advance);
 })();
+
+(() => {
+  const images = document.querySelectorAll("img.pf-zoomable");
+  if (!images.length) return;
+  const overlay = document.createElement("span");
+  overlay.setAttribute("aria-hidden", "true");
+  let active = null;
+  let clipping = [];
+  let tick = 0;
+  let until = 0;
+
+  function draw(time) {
+    tick = 0;
+    if (!active) return;
+    const rect = active.getBoundingClientRect();
+    let top = Math.max(0, -rect.top);
+    let right = Math.max(0, rect.right - innerWidth);
+    let bottom = Math.max(0, rect.bottom - innerHeight);
+    let left = Math.max(0, -rect.left);
+    for (const [ancestor, clipX, clipY] of clipping) {
+      const area = ancestor.getBoundingClientRect();
+      if (clipX) { left = Math.max(left, area.left - rect.left); right = Math.max(right, rect.right - area.right); }
+      if (clipY) { top = Math.max(top, area.top - rect.top); bottom = Math.max(bottom, rect.bottom - area.bottom); }
+    }
+    overlay.style.width = rect.width + "px";
+    overlay.style.height = rect.height + "px";
+    overlay.style.transform = "translate(" + rect.left + "px," + rect.top + "px)";
+    overlay.style.clipPath = "inset(" + [top, right, bottom, left].map(value=>value+"px").join(" ") + ")";
+    if (time < until) queue();
+  }
+
+  function queue() {
+    if (active && !tick) tick = requestAnimationFrame(draw);
+  }
+
+  function show(img) {
+    if (active === img || document.getElementById("lightbox")?.classList.contains("open")) return;
+    active = img;
+    if (tick) cancelAnimationFrame(tick);
+    tick = 0;
+    overlay.remove();
+    overlay.className = "pf-image-glow";
+    overlay.dataset.variant = img.closest(".web-case-screen, .certificate-preview") ? "screen"
+      : img.closest(".infographic-gallery, .ai-generated-gallery, #ai, #print, #promo") ? "art" : "photo";
+    overlay.style.borderRadius = getComputedStyle(img).borderRadius;
+    clipping = [];
+    for (let parent = img.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+      const style = getComputedStyle(parent);
+      const clipX = style.overflowX !== "visible", clipY = style.overflowY !== "visible";
+      if (clipX || clipY) clipping.push([parent, clipX, clipY]);
+    }
+    document.body.append(overlay);
+    until = performance.now() + 1080;
+    draw(performance.now());
+  }
+
+  function hide(img) {
+    if (active !== img) return;
+    active = null;
+    if (tick) cancelAnimationFrame(tick);
+    tick = 0;
+    overlay.remove();
+  }
+
+  for (const img of images) {
+    img.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") show(img); });
+    img.addEventListener("pointerleave", () => { if (!img.matches(":focus-visible")) hide(img); });
+    img.addEventListener("focus", () => { if (img.matches(":focus-visible")) show(img); });
+    img.addEventListener("blur", () => hide(img));
+    img.addEventListener("click", () => hide(img));
+    img.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") hide(img); });
+  }
+  window.addEventListener("scroll", queue, { passive: true, capture: true });
+  window.addEventListener("resize", queue, { passive: true });
+})();
