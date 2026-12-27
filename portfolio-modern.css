@@ -325,3 +325,38 @@ main > section.section:nth-of-type(even) { background: #eeeee5; }
     user-select: none;
   }
 }
+
+/* Video channel case */
+.pf-channel-head {
+  display: grid;
+  grid-template-columns: clamp(58px, 8vw, 95px) minmax(0, 1fr);
+  gap: clamp(14px, 2.4vw, 25px);
+  align-items: start;
+}
+.pf-channel-logo {
+  display: block;
+  width: 100%; height: auto;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.pf-channel-shot--overview img {
+  aspect-ratio: 1166 / 449;
+  object-fit: cover;
+  object-position: center bottom;
+}
+.pf-channel-shot img { cursor: zoom-in; }
+@media (max-width: 450px) {
+  .pf-channel-head { grid-template-columns: 58px minmax(0, 1fr); gap: 12px; }
+  .pf-channel-head h3 { font-size: 21px; }
+}
+
+.pf-channel-overview {
+  margin: 24px 0 26px; padding: 8px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 9px;
+  background: rgba(255,255,255,.78);
+  box-shadow: 0 12px 28px rgba(32,33,30,.12);
+}
+.pf-channel-overview img { display: block; width: 100%; height: auto; border-radius: 4px; cursor: auto; }
+.pf-channel-overview figcaption { padding: 8px 8px 2px; color: var(--muted); font-size: 12px !important; text-align: right; }
