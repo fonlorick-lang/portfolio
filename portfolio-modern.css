@@ -150,7 +150,7 @@ main > section.section .project img { border-radius: 9px; }
 }
 .pf-gallery .pf-tile:hover, .pf-gallery .pf-tile:focus-visible { transform: none; box-shadow: none; }
 .pf-gallery .pf-tile:focus-visible { outline-offset: -3px; }
-.pf-gallery .pf-tile img { aspect-ratio: 1.75; }
+.pf-gallery .pf-tile img { height: auto; aspect-ratio: 1.75; }
 .pf-gallery [data-pf-copy][hidden] { display: none !important; }
 #projects.skills { background: var(--paper2); }
 main > section.section {
