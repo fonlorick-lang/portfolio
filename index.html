@@ -445,6 +445,13 @@ body :where(p,li,a,span,small,figcaption,.tag,.section-index,.eyebrow,
 #media-pr .media-project-copy .project-description{max-width:none}
 @media(max-width:760px){#media-pr .media-project-list{gap:36px}#media-pr .media-project-row{flex-direction:column!important;flex-wrap:nowrap!important;gap:18px}#media-pr .media-project-row>.media-project-copy,#media-pr .media-project-row>.media-project-visual{flex:0 0 auto!important;width:100%!important;max-width:100%!important}#media-pr .media-project-gallery{gap:7px}}
 </style>
+
+<style>
+@media (min-width: 761px) {
+  #photo-video .ai-generated-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+#photo-video .ai-generated-gallery .project img { aspect-ratio: 3 / 2; object-fit: cover; cursor: zoom-in; }
+</style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -681,6 +688,12 @@ body :where(p,li,a,span,small,figcaption,.tag,.section-index,.eyebrow,
 <figure class="project"><img alt="" src="./assets/infographic-stool-15.jpg"/></figure>
 
 <figure class="project"><img alt="" src="./assets/infographic-stool-17.jpg"/></figure>
+</div>
+<div class="subsection-head" id="ai-generated"><h3>Генерация в ИИ</h3></div>
+<div class="photo-gallery project-grid ai-generated-gallery" aria-labelledby="ai-generated">
+  <figure class="project"><img alt="Камера компьютерного зрения контролирует детали на производственной линии" loading="lazy" src="./assets/ai-visual/kompyuternoe-zrenie.jpg"/></figure>
+  <figure class="project"><img alt="Инженерная команда обсуждает чертёж" loading="lazy" src="./assets/ai-visual/pochemu.jpg"/></figure>
+  <figure class="project"><img alt="Автоматизированная лабораторная станция с пробирками" loading="lazy" src="./assets/ai-visual/festo-lab-automation-pcr-process.jpg"/></figure>
 </div>
 </section>
 <section class="section" id="catalogues">
